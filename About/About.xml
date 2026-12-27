@@ -3,7 +3,52 @@
   <Name>Gardens</Name>
   <Author>Murk</Author>
   <Version>0.0.1</Version>
-  <Description>Test build: a planting mound watered by the water lying in its grid cell, and a gravel floor to build it on; print the two kits in the Autolathe (1 iron each), place, then add gravel by hand.
-Requires StationeersLaunchPad. The gravel pieces appear only with Regolith installed, and take the world's stone colour.</Description>
-  <InGameDescription><![CDATA[Test build: a planting bed watered from the floor.]]></InGameDescription>
+  <Description>[h1]Somewhere green, a long way from home[/h1]
+Build garden spaces inside your base: plants that trail and tower, water you can hear, and screens to walk behind.
+
+[h2]Plants[/h2]
+Five new plants, with seed packs sold by the Hydroponics Trader:
+[list]
+[*][b]Sweet potato[/b]: a trailing vine. Its vines hang where there is a metre of space below, and run along the ground where there is not. Don't eat it raw.
+[*][b]Dwarf banana[/b]: give it a room two storeys high and it grows big and fruits. Under a low ceiling it stays an ornamental plant.
+[*][b]Nasturtium[/b]: trailing or spreading, with edible leaves and flowers.
+[*][b]Dwarf lemon[/b]: a small tree that flowers, fruits and fruits again.
+[*][b]Clumping bamboo[/b]: a fast green screen up to 2.5 m tall, harvested for canes.
+[/list]
+
+[h2]Water[/h2]
+[list]
+[*][b]Sprinkler[/b]: fits a liquid pipe and sprays at 1, 5 or 20 litres a minute. It stops at 50 litres lying below it and starts again under 40. It sprays whatever is in the pipe, so mind what you feed it.
+[*][b]Garden fountain[/b]: a 1 m basin with a bubbler or a single jet (low or full), changed with a screwdriver or by logic. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe, evaporates into the room faster when the water is warm or the air is dry, and trades heat with the air. Let it freeze and it takes damage: repair it with duct tape.
+[/list]
+
+[h2]A place to recover[/h2]
+A running fountain and four living plants in one room make a refuge. While you are in it, being dirty takes no mood away and your mood comes back.
+
+[h2]Building[/h2]
+[list]
+[*][b]Bamboo screen[/b]: your own canes in a frame. You can see between them, and air passes through.
+[*][b]Gravel floor and planting mound[/b] (needs Regolith): spread gravel over a floor, in your world's stone colour, and pile mounds on it to plant in. A mound's plant drinks the water lying in its grid cell.
+[/list]
+
+[h2]Works with[/h2]
+[list]
+[*][b]Regolith[/b] (optional): adds the gravel floor and planting mound.
+[*][b]Plants and Nutrition[/b] (optional): the new plants take on its longer growth times and its needs.
+[/list]
+
+[h2]Work in progress[/h2]
+[b]Use at your own risk, and back up your save.[/b]
+[list]
+[*]Not yet tested in multiplayer. Every player needs the mod.
+[*]English only for now.
+[*]If you remove the mod, everything from it disappears from your save.
+[/list]
+
+[i]Requires StationeersLaunchPad.[/i]
+
+The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
+  <ChangeLog>First release.</ChangeLog>
+  <IsBetaProgramMod>false</IsBetaProgramMod>
+  <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain and bamboo screens. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
 </ModMetadata>

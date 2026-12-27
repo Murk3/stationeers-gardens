@@ -57,7 +57,7 @@
 		<RecordThing>
 			<Key>StructureGardenFountain</Key>
 			<Value>Garden Fountain (Small)</Value>
-			<Description>A 1 m basin with a bubbler or a single jet, low or full: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet) from logic. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off.</Description>
+			<Description>A 1 m basin with a bubbler or a single jet, low or full: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet) from logic. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off. Running in a room with four living plants it makes a refuge: being dirty takes no mood there, and mood comes back.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemKitGardenFountain</Key>
@@ -106,6 +106,10 @@
 		</RecordThing>
 	</Things>
 	<Interface>
+		<Record>
+			<Key>GardenRefuge</Key>
+			<Value>Resting in a garden</Value>
+		</Record>
 		<Record>
 			<Key>SellDataGardenSweetPotatoPack</Key>
 			<Value>Sweet Potato Seed Pack</Value>

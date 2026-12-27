@@ -193,6 +193,7 @@ namespace Murk.Gardens
         {
             var tank = head.InternalAtmosphere;
             if (tank == null) return;
+            Refuge.Fountains.TryAdd(head, true);
 
             var pipe = head.InputNetwork?.Atmosphere;
             double room = FillLitres - tank.TotalVolumeLiquids.ToDouble();
@@ -345,7 +346,8 @@ namespace Murk.Gardens
     {
         private Device _self;
         private Transform _water;
-        private Material _surface;
+        private Material _surface, _lit, _iceSheet;
+        private static Texture2D _iceTexture;
         private readonly Matrix4x4[] _at = new Matrix4x4[1];
         private readonly Vector4[] _tinted = new Vector4[1], _still = new Vector4[1];
         private MaterialPropertyBlock _block;
@@ -356,12 +358,18 @@ namespace Murk.Gardens
         private ParticleSystem _ripples;
         private static Material _ringMaterial;
 
+        private void OnDestroy()
+        {
+            if (_self != null) Refuge.Fountains.TryRemove(_self, out _);
+        }
+
         private void Update()
         {
             if (_self == null) _self = GetComponent<Device>();
             if (_self == null || _self.IsCursor || _self.ReferenceId == 0L) return;
             // a save from before the outlet check was dropped can still carry the pump's error
             if (GameManager.RunSimulation && _self.Error == 1) OnServer.Interact(_self.InteractError, 0);
+            Refuge.Fountains.TryAdd(_self, true);
             if (GameManager.IsBatchMode) return; // a dedicated server has nobody to see or hear the rest
             double held = Fountain.Held(_self);
             bool running = Fountain.Running(_self);
@@ -416,17 +424,77 @@ namespace Murk.Gardens
             }
             _water.localPosition = new Vector3(FountainArt.Nozzle.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), FountainArt.Nozzle.z);
             renderer.enabled = true;
+            if (_lit == null) _lit = renderer.sharedMaterial; // the basin's own lit material, as the art gave it
+            if (frozen)
+            {
+                // solid, lit ice: a see-through sheet over dark water hardly showed
+                if (_iceSheet == null) _iceSheet = IceMaterial(_lit);
+                _water.localPosition += Vector3.up * 0.004f;
+                // drawn directly, as the liquid water is: nothing the game does to the fountain's renderers can hide it
+                renderer.enabled = false;
+                Graphics.DrawMesh(_water.GetComponent<MeshFilter>().sharedMesh, _water.localToWorldMatrix, _iceSheet, gameObject.layer);
+                return;
+            }
             if (_surface == null)
             {
                 var droplets = SprayEffect.Droplets();
                 if (droplets == null) return;
                 _surface = new Material(droplets) { mainTexture = Texture2D.whiteTexture };
-                renderer.sharedMaterial = _surface;
             }
-            // ice: a pale, nearly solid sheet (this shader doubles its tint)
-            var tint = frozen ? new Color(0.41f, 0.45f, 0.48f, 0.45f) : new Color(colour.r, colour.g, colour.b, 0.45f);
+            renderer.sharedMaterial = _surface;
+            var tint = new Color(colour.r, colour.g, colour.b, 0.45f);
             if (_surface.HasProperty("_Color")) _surface.SetColor("_Color", tint);
             if (_surface.HasProperty("_TintColor")) _surface.SetColor("_TintColor", tint);
+        }
+
+        private static Material IceMaterial(Material source)
+        {
+            if (_iceTexture == null) _iceTexture = Ice();
+            var m = new Material(source);
+            if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", _iceTexture);
+            if (m.HasProperty("_Color")) m.SetColor("_Color", Color.white);
+            // the source's other maps are laid out for its own colour atlas
+            foreach (var p in new[] { "_Normal", "_BumpMap" })
+                if (m.HasProperty(p)) m.SetTexture(p, null);
+            foreach (var p in new[] { "_Emissive", "_EmissionMap" })
+                if (m.HasProperty(p)) m.SetTexture(p, Texture2D.blackTexture);
+            if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.6f);
+            if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
+            return m;
+        }
+
+        /// <summary>Pale mottled ice crossed by white cracks, drawn here so that no picture file is needed.</summary>
+        private static Texture2D Ice()
+        {
+            const int n = 256;
+            var pixels = new Color[n * n];
+            var deep = new Color(0.62f, 0.76f, 0.86f);
+            var frost = new Color(0.90f, 0.95f, 0.98f);
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float cloud = Mathf.PerlinNoise(x * 0.022f, y * 0.022f) * 0.75f + Mathf.PerlinNoise(x * 0.11f, y * 0.11f) * 0.25f;
+                    pixels[y * n + x] = Color.Lerp(deep, frost, Mathf.Clamp01((cloud - 0.25f) * 1.7f));
+                }
+            var random = new System.Random(7); // the same cracks every time
+            for (int crack = 0; crack < 9; crack++)
+            {
+                float x = (float)random.NextDouble() * n, y = (float)random.NextDouble() * n;
+                float way = (float)random.NextDouble() * Mathf.PI * 2f;
+                for (int step = 0; step < 90; step++)
+                {
+                    way += ((float)random.NextDouble() - 0.5f) * 0.5f;
+                    x += Mathf.Cos(way);
+                    y += Mathf.Sin(way);
+                    int px = (int)x, py = (int)y;
+                    if (px < 0 || py < 0 || px >= n - 1 || py >= n - 1) break;
+                    pixels[py * n + px] = pixels[py * n + px + 1] = Color.white;
+                }
+            }
+            var texture = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp };
+            texture.SetPixels(pixels);
+            texture.Apply();
+            return texture;
         }
 
         /// <summary>Rings on the water, spreading from the centrepiece and fading out before the basin's edge.</summary>
