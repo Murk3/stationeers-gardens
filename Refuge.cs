@@ -13,7 +13,7 @@ using UnityEngine;
 namespace Murk.Gardens
 {
     /// <summary>
-    /// A garden is a refuge: in a room with a running fountain and at least four living plants, mood behaves as if the
+    /// A garden is a refuge: in a room with running water (a fountain or an open nozzle) and at least four living plants, mood behaves as if the
     /// player were clean. Being dirty takes none away, and it comes back at the game's own rate for good hygiene.
     /// </summary>
     internal static class Refuge
@@ -23,7 +23,7 @@ namespace Murk.Gardens
         private const float CleanGain = 0.0016666667f, RoomGain = 0.00083333335f;
         private static readonly int TooltipKey = Animator.StringToHash("GardenRefuge");
 
-        /// <summary>Every placed fountain, noted by its tick on the host and its effect on a player's own machine.</summary>
+        /// <summary>Every placed fountain and open nozzle, noted by its tick on the host and its effect on a player's own machine.</summary>
         public static readonly ConcurrentDictionary<Device, bool> Fountains = new ConcurrentDictionary<Device, bool>();
 
         public static bool Around(Human human)
@@ -38,7 +38,11 @@ namespace Murk.Gardens
                 var fountain = pair.Key;
                 if (fountain == null) { Fountains.TryRemove(fountain, out _); continue; }
                 // a structure's own point lies on the floor: look a little above it
-                if (Fountain.Running(fountain) && world.GetRoom(fountain.Position + Vector3.up * 0.3f) == room) { water = true; break; }
+                // a nozzle is running while water is coming out of it, and may be mounted any way up
+                bool nozzle = fountain.PrefabHash == Nozzle.Hash;
+                bool running = nozzle ? fountain.Activate == 1 : Fountain.Running(fountain);
+                var above = nozzle ? fountain.ThingTransformPosition + fountain.ThingTransform.up * 0.3f : fountain.Position + Vector3.up * 0.3f;
+                if (running && world.GetRoom(above) == room) { water = true; break; }
             }
             if (!water) return false;
 

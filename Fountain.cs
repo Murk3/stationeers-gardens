@@ -1,3 +1,4 @@
+using Assets.Scripts.GridSystem;
 using Assets.Scripts.Objects.Motherboards;
 using Assets.Scripts.Localization2;
 using Assets.Scripts.Objects.Electrical;
@@ -330,6 +331,19 @@ namespace Murk.Gardens
             var shape = Fountain.Of(__instance);
             __instance.Bounds = new Bounds(shape.Centre, new Vector3(shape.Half * 2f, 0.5f, shape.Half * 2f));
             __instance.GridBounds = new GridBounds(__instance);
+            // the game's rounding drops the last row and column of a two metre footprint: list the cells ourselves,
+            // two to the metre each way from the first one
+            int across = Mathf.RoundToInt(shape.Half * 4f);
+            var first = __instance.GridBounds._gridsSmall[0];
+            var cells = new Grid3[across * across];
+            for (int i = 0; i < across; i++)
+                for (int k = 0; k < across; k++)
+                {
+                    var cell = new Grid3(i * 5f, 0f, k * 5f);
+                    cell += first;
+                    cells[i * across + k] = cell;
+                }
+            __instance.GridBounds._gridsSmall = cells;
             Plugin.Log.LogInfo($"[Gardens] Fountain cells: {__instance.GridBounds._gridsSmall.Length} small.");
         }
     }
@@ -572,7 +586,7 @@ namespace Murk.Gardens
             float across = _shape.Inside - 0.01f;
             if (_centre == FountainCentre.Spout && _wall != null)
             {
-                at = new Vector3(_shape.Centre.x, level, SpoutMouth().z - Flows.SpoutSpeed * Flows.FallTime(SpoutMouth().y - level)); // where it lands
+                at = new Vector3(_shape.Centre.x, level, SpoutMouth().z + SpoutWay.z * Flows.SpoutSpeed * SpoutFall(SpoutMouth().y - level)); // where it lands
                 across = 0.45f;
             }
             _ripples.transform.localPosition = at;
@@ -699,6 +713,15 @@ namespace Murk.Gardens
         }
 
         private const float SpoutHeight = 0.65f, SpoutReach = 0.16f;
+        // the model's mouth points 20 degrees below level, out from the wall
+        private static readonly Vector3 SpoutWay = new Vector3(0f, -0.342f, -0.940f);
+
+        /// <summary>Seconds a drop takes from the spout to the water, already heading down as it leaves.</summary>
+        private static float SpoutFall(float drop)
+        {
+            float down = -SpoutWay.y * Flows.SpoutSpeed, gravity = Flows.Gravity;
+            return (Mathf.Sqrt(down * down + 2f * gravity * Mathf.Max(0.02f, drop)) - down) / gravity;
+        }
 
         public bool HasWall => _wall != null;
 
@@ -755,7 +778,7 @@ namespace Murk.Gardens
                 _flows.Add(Flows.Curtain(transform, new Vector3(nozzle.x, _shape.LowerHeight, nozzle.z), _shape.LowerRim, _shape.LowerHeight - FountainArt.FullY));
             }
             else if (_centre == FountainCentre.Spout)
-                _flows.Add(Flows.Spout(transform, SpoutMouth(), Vector3.back, SpoutMouth().y - FountainArt.FullY));
+                _flows.Add(Flows.Spout(transform, SpoutMouth(), SpoutWay, SpoutFall(SpoutMouth().y - FountainArt.FullY)));
             else if (_centre == FountainCentre.JetLow || _centre == FountainCentre.JetFull)
             {
                 _flows.Add(Flows.Jet(transform, FountainArt.JetTip(_shape), _centre == FountainCentre.JetLow));

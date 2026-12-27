@@ -110,6 +110,7 @@ namespace Murk.Gardens
         {
             if (_self == null) _self = GetComponent<Structure>();
             if (_self == null || _self.IsCursor || _self.ReferenceId == 0L || GameManager.IsBatchMode) return;
+            if (_self is Device device) Refuge.Fountains.TryAdd(device, true);
             bool on = _self.Activate == 1;
             var sound = _self.GetAudioEvent(Sprinkler.SoundHash);
             if (sound != null)
@@ -130,13 +131,18 @@ namespace Murk.Gardens
                 if (!on) return;
                 var mouth = SprinklerArt.Nozzle + Vector3.up * 0.03f; // just clear of the fitting's own collider
                 _flow = _shape == 0 ? Flows.Bubble(transform, mouth)
-                    : _shape == 3 ? Flows.Spout(transform, mouth, Vector3.left, 0.5f) // away from the dial
+                    : _shape == 3 ? Flows.Spout(transform, mouth, Vector3.left, Flows.FallTime(0.5f)) // away from the dial
                     : Flows.Jet(transform, mouth, _shape == 1);
                 Flows.Collide(_flow);
             }
             if (on) Colour();
             if (on && !_flow.isEmitting) _flow.Play();
             else if (!on && _flow.isEmitting) _flow.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        private void OnDestroy()
+        {
+            if (_self is Device device) Refuge.Fountains.TryRemove(device, out _);
         }
 
         /// <summary>The colour of whatever is in the pipe, as the sprinkler shows it.</summary>

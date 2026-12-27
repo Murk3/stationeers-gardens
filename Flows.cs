@@ -76,13 +76,13 @@ namespace Murk.Gardens
             return system;
         }
 
-        /// <summary>A stream pouring out sideways and falling for as long as the drop below takes.</summary>
-        public static ParticleSystem Spout(Transform owner, Vector3 mouth, Vector3 towards, float drop)
+        /// <summary>A stream pouring from a spout, each drop lasting as long as it takes to land.</summary>
+        public static ParticleSystem Spout(Transform owner, Vector3 mouth, Vector3 towards, float seconds)
         {
             var system = Flow(owner, "GardenSpout", mouth, Quaternion.LookRotation(towards));
             var main = system.main;
             main.startSpeed = SpoutSpeed;
-            main.startLifetime = FallTime(drop);
+            main.startLifetime = seconds;
             main.startSize = new ParticleSystem.MinMaxCurve(0.014f, 0.024f);
             Cone(system, 300f, 1.5f, 0.012f, 600);
             Stretch(system);

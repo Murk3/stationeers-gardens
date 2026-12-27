@@ -174,7 +174,11 @@ namespace Murk.Gardens
     {
         private static bool Prefix(PassiveLiquidDrain __instance)
         {
-            if (__instance.PrefabHash == Nozzle.Hash) Sprinkler.Tick(__instance, Nozzle.Flow(__instance));
+            if (__instance.PrefabHash == Nozzle.Hash)
+            {
+                Refuge.Fountains.TryAdd(__instance, true);
+                Sprinkler.Tick(__instance, Nozzle.Flow(__instance));
+            }
             else if (__instance.PrefabHash == Sprinkler.Hash) Sprinkler.Tick(__instance, Sprinkler.Setting(__instance));
             else return true;
             return false;

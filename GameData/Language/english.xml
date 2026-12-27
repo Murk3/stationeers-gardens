@@ -57,7 +57,7 @@
 		<RecordThing>
 			<Key>StructureGardenNozzle</Key>
 			<Value>Open Nozzle</Value>
-			<Description>For water features of your own. Fits a liquid pipe: turn the dial for off, 1, 5 or 20 litres a minute, and use a screwdriver on the tip for a bubbler, a jet (low or full) or a spout. The water falls into the room, so build it a pool. It stops at 50 litres lying below it and starts again under 40.</Description>
+			<Description>For water features of your own. Fits a liquid pipe: turn the dial for off, 1, 5 or 20 litres a minute, and use a screwdriver on the tip for a bubbler, a jet (low or full) or a spout. The water falls into the room, so build it a pool. It stops at 50 litres lying below it and starts again under 40. While water is coming out, in a room with four living plants, it makes a refuge as a fountain does.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemKitGardenNozzle</Key>
