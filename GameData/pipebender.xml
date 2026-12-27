@@ -10,5 +10,14 @@
         <Copper>2</Copper>
       </Recipe>
     </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKitGardenNozzle</PrefabName>
+      <Recipe>
+        <Time>10</Time>
+        <Energy>500</Energy>
+        <Iron>5</Iron>
+        <Copper>2</Copper>
+      </Recipe>
+    </RecipeData>
   </HydraulicPipeBenderRecipes>
 </GameData>

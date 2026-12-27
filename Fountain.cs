@@ -27,11 +27,39 @@ namespace Murk.Gardens
         public const string KitName = "ItemKitGardenFountain";
         public static readonly int Hash = Animator.StringToHash(Name);
 
-        public const double FillLitres = 100.0;
-        private const double TankLitres = 125.0;     // room above the water for the air it exchanges
-        private const double FillPerTick = 1.0;      // pipe litres a tick: full from empty in under a minute
-        public const double PumpNeedsLitres = 20.0;  // the pump stands in the water
-        public const float Watts = 10f;
+        public const string LargeName = "StructureGardenFountainLarge";
+        private const double FillPerTick = 1.0; // pipe litres a tick
+        private const int KitsForLarge = 3;
+
+        /// <summary>What differs between the two sizes. Both keep the pump, inlet, cable port and switch in the same corner.</summary>
+        internal sealed class Shape
+        {
+            public string Name, Basin, Stones, Water, Bowls;
+            public Vector3 Centre;              // of the basin, at floor level
+            public double Fill, Tank, Needs;    // litres
+            public float Watts, Area, Inside, Half;
+            public float LowerRim, LowerHeight, UpperRim, UpperHeight, Finial; // the tiered bowls
+        }
+
+        public static readonly Shape Small = new Shape
+        {
+            Name = Name, Basin = "Fountain_Basin", Stones = "Fountain_Bubbler", Water = "Fountain_Water", Bowls = "Fountain_Bowls",
+            Centre = new Vector3(0.25f, 0f, 0.25f), Fill = 100, Tank = 125, Needs = 20, Watts = 10f, Area = 1f, Inside = 0.79f, Half = 0.5f,
+            LowerRim = 0.18f, LowerHeight = 0.36f, UpperRim = 0.10f, UpperHeight = 0.52f, Finial = 0.58f
+        };
+
+        public static readonly Shape Large = new Shape
+        {
+            Name = LargeName, Basin = "Fountain_Large_Basin", Stones = "Fountain_Large_Bubbler", Water = "Fountain_Large_Water",
+            Bowls = "Fountain_Large_Bowls",
+            Centre = new Vector3(0.75f, 0f, 0.75f), Fill = 400, Tank = 500, Needs = 80, Watts = 80f, Area = 4f, Inside = 1.79f, Half = 1f,
+            LowerRim = 0.34f, LowerHeight = 0.45f, UpperRim = 0.20f, UpperHeight = 0.72f, Finial = 0.80f
+        };
+
+        private static readonly int LargeHash = Animator.StringToHash(LargeName);
+
+        public static Shape Of(Thing thing) =>
+            thing == null ? null : thing.PrefabHash == Hash ? Small : thing.PrefabHash == LargeHash ? Large : null;
 
         public static void Register(List<Thing> sources, System.Func<List<Thing>, string, string, Thing> clone)
         {
@@ -44,22 +72,40 @@ namespace Murk.Gardens
                 Plugin.Log.LogError($"[Gardens] No liquid volume pump and kit to build the fountain from (pump {donor?.PrefabName ?? "none"}).");
                 return;
             }
+            bool large = Art.HasFountainModel(Large.Basin);
+            // the mousewheel needs a kit that offers several things: if the pump's does not, copy one that does
+            if (large && !(donorKit is MultiConstructor))
+                donorKit = sources.OfType<MultiConstructor>().FirstOrDefault(p => p.PrefabName.StartsWith("ItemKit")) ?? donorKit;
+
             var head = clone(sources, donor.PrefabName, Name) as VolumePump;
+            var big = large ? clone(sources, donor.PrefabName, LargeName) as VolumePump : null;
             var kit = clone(sources, donorKit.PrefabName, KitName);
             if (head == null || kit == null) return;
-            if (kit is Constructor single) single.BuildStructure = head;
-            else if (kit is MultiConstructor multi) multi.Constructables = new List<Structure> { head };
-            if (head.BuildStates != null && head.BuildStates.Count > 0 && head.BuildStates[0].Tool != null && kit is Item item)
-                head.BuildStates[0].Tool.ToolEntry = item;
 
-            Ports(head);
-            Switch(head);
-            Choice(head);
-            Unlit(head);
-            Art.Fountain(head, kit, sources, FountainArt.Button);
-            Sprinkler.AddSound(head, sources, FountainArt.Nozzle);
-            head.gameObject.AddComponent<FountainEffect>();
-            Plugin.Log.LogInfo($"[Gardens] Registered {Name} (from {donor.PrefabName}) and {KitName} (from {donorKit.PrefabName}).");
+            var built = new List<Structure> { head };
+            if (big != null && kit is MultiConstructor) built.Add(big);
+            else if (large) Plugin.Log.LogError("[Gardens] No kit with a choice of pieces: no large fountain.");
+            if (kit is Constructor single) single.BuildStructure = head;
+            else if (kit is MultiConstructor multi) multi.Constructables = built;
+            if (kit is Stackable stack && stack.MaxQuantity < KitsForLarge) stack.MaxQuantity = 10;
+
+            foreach (VolumePump piece in built)
+            {
+                var shape = Of(piece);
+                if (piece.BuildStates != null && piece.BuildStates.Count > 0 && piece.BuildStates[0].Tool != null && kit is Item item)
+                {
+                    piece.BuildStates[0].Tool.ToolEntry = item;
+                    piece.BuildStates[0].Tool.EntryQuantity = shape == Large ? KitsForLarge : 1;
+                }
+                Ports(piece);
+                Switch(piece, shape);
+                Choice(piece, shape);
+                Unlit(piece);
+                Art.Fountain(piece, shape == Small ? kit : null, sources, FountainArt.Button, shape);
+                Sprinkler.AddSound(piece, sources, FountainArt.Nozzle(shape));
+                piece.gameObject.AddComponent<FountainEffect>();
+            }
+            Plugin.Log.LogInfo($"[Gardens] Registered {string.Join(" and ", built.Select(b => b.PrefabName))} (from {donor.PrefabName}) and {KitName} (from {donorKit.PrefabName}, {kit.GetType().Name}).");
         }
 
         /// <summary>
@@ -95,14 +141,14 @@ namespace Murk.Gardens
         /// The centrepiece is the saved, networked "Mode" state, so logic can set it; by hand it takes a screwdriver on the
         /// centrepiece.
         /// </summary>
-        private static void Choice(VolumePump head)
+        private static void Choice(VolumePump head, Shape shape)
         {
             var go = new GameObject("GardenCentrepiece");
             go.layer = head.gameObject.layer;
             go.transform.SetParent(head.transform, false);
             var box = go.AddComponent<BoxCollider>();
             // stands a little proud of the basin's box, or that would take every click
-            box.center = new Vector3(FountainArt.Nozzle.x, -0.06f + FountainArt.Lift, FountainArt.Nozzle.z);
+            box.center = new Vector3(shape.Centre.x, -0.06f + FountainArt.Lift, shape.Centre.z);
             box.size = new Vector3(0.3f, 0.16f, 0.3f);
             head.Interactables.RemoveAll(i => i.Action == InteractableType.Mode || i.Action == InteractableType.Activate);
             head.Interactables.Add(Sprinkler.State(head, InteractableType.Mode, box));
@@ -120,13 +166,13 @@ namespace Murk.Gardens
         }
 
         /// <summary>The pump's own colliders give way to the basin's box and a click area on the on/off button.</summary>
-        private static void Switch(VolumePump head)
+        private static void Switch(VolumePump head, Shape shape)
         {
             var ports = new HashSet<Collider>(head.OpenEnds.Where(c => c.Collider != null).Select(c => c.Collider));
             foreach (var old in head.GetComponentsInChildren<Collider>(true))
                 if (!ports.Contains(old)) old.enabled = false;
 
-            Box("GardenBasin", new Vector3(0.25f, -0.14f + FountainArt.Lift, 0.25f), new Vector3(0.92f, 0.22f, 0.92f));
+            Box("GardenBasin", new Vector3(shape.Centre.x, -0.14f + FountainArt.Lift, shape.Centre.z), new Vector3(shape.Half * 2f - 0.08f, 0.22f, shape.Half * 2f - 0.08f));
             Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f, 0.32f));
             var button = Box("GardenSwitch", FountainArt.Button, new Vector3(0.14f, 0.1f, 0.06f));
             var onOff = head.Interactables.FirstOrDefault(i => i.Action == InteractableType.OnOff);
@@ -145,11 +191,11 @@ namespace Murk.Gardens
             }
         }
 
-        public static bool Is(Thing thing) => thing != null && thing.PrefabHash == Hash;
+        public static bool Is(Thing thing) => Of(thing) != null;
 
         public static double Held(Thing head) => head.InternalAtmosphere?.TotalVolumeLiquids.ToDouble() ?? 0;
 
-        public static bool Running(Device head) => head.OnOff && head.Powered && Held(head) >= PumpNeedsLitres && !Frozen(head) && !Damaged(head);
+        public static bool Running(Device head) => head.OnOff && head.Powered && Held(head) >= (Of(head)?.Needs ?? 0) && !Frozen(head) && !Damaged(head);
 
         /// <summary>Half health, taken by each freeze; it stays off until repaired, and a second freeze finishes it.</summary>
         private const float FreezeDamage = 0.5f;
@@ -196,7 +242,8 @@ namespace Murk.Gardens
             Refuge.Fountains.TryAdd(head, true);
 
             var pipe = head.InputNetwork?.Atmosphere;
-            double room = FillLitres - tank.TotalVolumeLiquids.ToDouble();
+            var shape = Of(head);
+            double room = shape.Fill - tank.TotalVolumeLiquids.ToDouble();
             bool frozen = Judge(head, tank);
             if (!frozen && pipe != null && room > 0.01 && pipe.GasMixture.GetTotalMolesLiquids > MoleQuantity.Zero)
                 AtmosphereHelper.MoveLiquidVolume(pipe, tank, new VolumeLitres(System.Math.Min(room, FillPerTick)));
@@ -212,24 +259,25 @@ namespace Murk.Gardens
 
             double day = OrbitalSimulation.GetDayLengthSeconds();
             if (day <= 0) return;
-            Warm(tank, air, day);
-            if (!frozen) Evaporate(tank, air, (!frozen && Running(head) ? RunningTimes : 1.0) * StillLitresADay, day);
+            Warm(tank, air, day, shape.Area);
+            if (!frozen) Evaporate(tank, air, (Running(head) ? Times[FountainCentre.Chosen(head)] : 1.0) * StillLitresADay * shape.Area, day);
         }
 
         private static readonly PressurekPa VentPerTick = new PressurekPa(500.0);
         /// <summary>Litres a game day from still water at 20 °C into dry air, and how much faster with the pump running.</summary>
-        private const double StillLitresADay = 3.0, RunningTimes = 1.5;
+        private const double StillLitresADay = 3.0; // a square metre of basin
+        private static readonly double[] Times = { 1.5, 1.5, 1.5, 2.0, 1.2 }; // running, by setting
         private const double MolesPerLitre = 55.5;
         private static readonly TemperatureKelvin Reference = new TemperatureKelvin(293.15);
         // still air over 0.6 m2 of water, about 10 W/m2K: per real second, so it is squeezed into the game's day as evaporation is
         private const double WattsPerKelvin = 6.0;
 
         /// <summary>The water and the room's air trade heat towards one temperature.</summary>
-        private static void Warm(Atmosphere tank, Atmosphere air, double day)
+        private static void Warm(Atmosphere tank, Atmosphere air, double day, float area)
         {
             double difference = air.Temperature.ToDouble() - tank.Temperature.ToDouble();
             if (air.Temperature.ToDouble() <= 0 || System.Math.Abs(difference) < 0.01) return;
-            double joules = WattsPerKelvin * (86400.0 / day) * difference * GameManager.GameTickSpeedSeconds;
+            double joules = WattsPerKelvin * area * (86400.0 / day) * difference * GameManager.GameTickSpeedSeconds;
             air.GasMixture.TransferEnergyTo(ref tank.GasMixture, new MoleEnergy(joules)); // never past equal
         }
 
@@ -262,7 +310,7 @@ namespace Murk.Gardens
         public static void MakeTank(Thing head)
         {
             if (Is(head) && !head.IsCursor && head.InternalAtmosphere == null)
-                head.InternalAtmosphere = new Atmosphere(head, new VolumeLitres(TankLitres), 0L);
+                head.InternalAtmosphere = new Atmosphere(head, new VolumeLitres(Of(head).Tank), 0L);
         }
     }
 
@@ -279,7 +327,8 @@ namespace Murk.Gardens
         private static void Postfix(Structure __instance)
         {
             if (!Fountain.Is(__instance)) return;
-            __instance.Bounds = new Bounds(new Vector3(0.25f, 0f, 0.25f), new Vector3(1f, 0.5f, 1f));
+            var shape = Fountain.Of(__instance);
+            __instance.Bounds = new Bounds(shape.Centre, new Vector3(shape.Half * 2f, 0.5f, shape.Half * 2f));
             __instance.GridBounds = new GridBounds(__instance);
             Plugin.Log.LogInfo($"[Gardens] Fountain cells: {__instance.GridBounds._gridsSmall.Length} small.");
         }
@@ -301,7 +350,7 @@ namespace Murk.Gardens
     {
         private static void Postfix(VolumePump __instance, ref float __result)
         {
-            if (Fountain.Is(__instance) && __result >= 0f) __result = __instance.OnOff && !Fountain.Frozen(__instance) && !Fountain.Damaged(__instance) ? Fountain.Watts : 0f;
+            if (Fountain.Is(__instance) && __result >= 0f) __result = __instance.OnOff && !Fountain.Frozen(__instance) && !Fountain.Damaged(__instance) ? Fountain.Of(__instance).Watts : 0f;
         }
     }
 
@@ -337,7 +386,7 @@ namespace Murk.Gardens
         private static void Postfix(object __instance, ref StringBuilder __result)
         {
             if (__instance is Thing thing && Fountain.Is(thing))
-                __result.AppendLine($"Water {Fountain.Held(thing):0} of {Fountain.FillLitres:0} L, {FountainCentre.Names[FountainCentre.Chosen(thing)]}{(Fountain.Frozen(thing) ? ", frozen" : "")}{(Fountain.Damaged(thing) ? ", damaged: repair with duct tape" : "")}");
+                __result.AppendLine($"Water {Fountain.Held(thing):0} of {Fountain.Of(thing).Fill:0} L, {FountainCentre.Names[FountainCentre.Chosen(thing)]}{(Fountain.Frozen(thing) ? ", frozen" : "")}{(Fountain.Damaged(thing) ? ", damaged: repair with duct tape" : "")}");
         }
     }
 
@@ -352,7 +401,12 @@ namespace Murk.Gardens
         private readonly Vector4[] _tinted = new Vector4[1], _still = new Vector4[1];
         private MaterialPropertyBlock _block;
         private Color _liquid = new Color(0.2f, 0.4f, 0.8f, 0.5f);
-        private ParticleSystem _bubbles;
+        private readonly List<ParticleSystem> _flows = new List<ParticleSystem>();
+        private Fountain.Shape _shape;
+        private Vector3? _wall;
+        private float _nextWallLook;
+        private int _noWall;
+        private Mesh _bowls, _spout;
         private bool _ownSound;
         private int _centre = -1;
         private ParticleSystem _ripples;
@@ -367,6 +421,8 @@ namespace Murk.Gardens
         {
             if (_self == null) _self = GetComponent<Device>();
             if (_self == null || _self.IsCursor || _self.ReferenceId == 0L) return;
+            if (_shape == null) _shape = Fountain.Of(_self);
+            LookForWall();
             // a save from before the outlet check was dropped can still carry the pump's error
             if (GameManager.RunSimulation && _self.Error == 1) OnServer.Interact(_self.InteractError, 0);
             Refuge.Fountains.TryAdd(_self, true);
@@ -383,19 +439,23 @@ namespace Murk.Gardens
 
             Surface(held, colour);
             int chosen = FountainCentre.Chosen(_self);
+            if (chosen == FountainCentre.Spout && _wall == null) chosen = FountainCentre.Bubbler;
             if (chosen != _centre)
             {
                 _centre = chosen;
-                if (_bubbles != null) { Destroy(_bubbles.gameObject); _bubbles = null; _nextLook = 0f; }
+                foreach (var old in _flows) if (old != null) Destroy(old.gameObject);
+                _flows.Clear();
+                _nextLook = 0f;
             }
+            Furnish();
 
-            if (_bubbles == null && running) _bubbles = Make();
-            if (_bubbles != null)
+            if (_flows.Count == 0 && running) MakeFlows();
+            foreach (var flow in _flows)
             {
-                var main = _bubbles.main;
+                var main = flow.main;
                 main.startColor = colour;
-                if (running && !_bubbles.isEmitting) _bubbles.Play();
-                else if (!running && _bubbles.isEmitting) _bubbles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                if (running && !flow.isEmitting) flow.Play();
+                else if (!running && flow.isEmitting) flow.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             }
 
             Ceiling();
@@ -415,14 +475,14 @@ namespace Murk.Gardens
             var renderer = _water.GetComponent<MeshRenderer>();
             renderer.enabled = held > 0.5;
             if (!renderer.enabled) return;
-            float full = Mathf.Clamp01((float)(held / Fountain.FillLitres));
+            float full = Mathf.Clamp01((float)(held / _shape.Fill));
             bool frozen = Fountain.Frozen(_self);
             if (!frozen && RoomWater(Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), colour))
             {
                 renderer.enabled = false;
                 return;
             }
-            _water.localPosition = new Vector3(FountainArt.Nozzle.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), FountainArt.Nozzle.z);
+            _water.localPosition = new Vector3(_shape.Centre.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), _shape.Centre.z);
             renderer.enabled = true;
             if (_lit == null) _lit = renderer.sharedMaterial; // the basin's own lit material, as the art gave it
             if (frozen)
@@ -506,8 +566,18 @@ namespace Murk.Gardens
                 _ripples = MakeRipples();
                 if (_ripples == null) return;
             }
-            float full = Mathf.Clamp01((float)(held / Fountain.FillLitres));
-            _ripples.transform.localPosition = new Vector3(FountainArt.Nozzle.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full) + 0.004f, FountainArt.Nozzle.z);
+            float full = Mathf.Clamp01((float)(held / _shape.Fill));
+            float level = Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full) + 0.004f;
+            var at = new Vector3(_shape.Centre.x, level, _shape.Centre.z);
+            float across = _shape.Inside - 0.01f;
+            if (_centre == FountainCentre.Spout && _wall != null)
+            {
+                at = new Vector3(_shape.Centre.x, level, SpoutMouth().z - Flows.SpoutSpeed * Flows.FallTime(SpoutMouth().y - level)); // where it lands
+                across = 0.45f;
+            }
+            _ripples.transform.localPosition = at;
+            var rings = _ripples.main;
+            rings.startSize = across;
             if (running && !_ripples.isEmitting) _ripples.Play();
             else if (!running && _ripples.isEmitting) _ripples.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
@@ -530,7 +600,7 @@ namespace Murk.Gardens
             main.playOnAwake = false;
             main.startLifetime = 2.4f;
             main.startSpeed = 0f;
-            main.startSize = FountainArt.Inside - 0.01f;
+            main.startSize = _shape.Inside - 0.01f;
             main.startColor = new Color(0.9f, 0.96f, 1f, 0.8f);
             main.maxParticles = 12;
             var emission = system.emission;
@@ -584,8 +654,8 @@ namespace Murk.Gardens
             var material = solver == null ? null : WaterMaterial?.GetValue(solver) as Material;
             var mesh = solver == null ? null : WaterMesh?.GetValue(solver) as Mesh;
             if (material == null || mesh == null) return false;
-            var size = new Vector3(FountainArt.Inside, Mathf.Max(0.005f, level - FountainArt.FloorY), FountainArt.Inside);
-            var centre = new Vector3(FountainArt.Nozzle.x, FountainArt.FloorY + size.y * 0.5f, FountainArt.Nozzle.z);
+            var size = new Vector3(_shape.Inside, Mathf.Max(0.005f, level - FountainArt.FloorY), _shape.Inside);
+            var centre = new Vector3(_shape.Centre.x, FountainArt.FloorY + size.y * 0.5f, _shape.Centre.z);
             var own = mesh.bounds.size;
             var scale = new Vector3(size.x / own.x, size.y / own.y, size.z / own.z);
             _at[0] = transform.localToWorldMatrix * Matrix4x4.TRS(centre - Vector3.Scale(mesh.bounds.center, scale), Quaternion.identity, scale);
@@ -597,7 +667,6 @@ namespace Murk.Gardens
             return true;
         }
 
-        private const float JetHeight = 0.35f;
         private Transform _ceiling;
         private float _nextLook;
 
@@ -607,10 +676,10 @@ namespace Murk.Gardens
         /// </summary>
         private void Ceiling()
         {
-            if (_bubbles == null || Time.time < _nextLook) return;
+            if (_flows.Count == 0 || (_centre != FountainCentre.JetLow && _centre != FountainCentre.JetFull) || Time.time < _nextLook) return;
             _nextLook = Time.time + 1f;
-            var collision = _bubbles.collision;
-            var from = transform.TransformPoint(FountainArt.JetTip + Vector3.up * 0.1f); // above its own boxes
+            var collision = _flows[0].collision;
+            var from = transform.TransformPoint(FountainArt.JetTip(_shape) + Vector3.up * 0.1f); // above its own boxes
             if (!Physics.Raycast(from, Vector3.up, out var hit, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 collision.enabled = false;
@@ -629,60 +698,78 @@ namespace Murk.Gardens
             collision.lifetimeLoss = 1f;
         }
 
-        private ParticleSystem Make()
+        private const float SpoutHeight = 0.65f, SpoutReach = 0.16f;
+
+        public bool HasWall => _wall != null;
+
+        private Vector3 SpoutMouth() => _wall.Value + new Vector3(0f, 0f, -SpoutReach);
+
+        /// <summary>The wall spout needs a wall (or frame) just behind the basin, on the side away from the switch.</summary>
+        private void LookForWall()
         {
-            var go = new GameObject("GardenBubbler");
-            go.transform.SetParent(transform, false);
-            go.transform.localPosition = FountainArt.Nozzle;
-            go.transform.localRotation = Quaternion.LookRotation(Vector3.up);
-            var system = go.AddComponent<ParticleSystem>();
-            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = system.main;
-            main.loop = true;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(0.15f, 0.3f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 0.9f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.015f, 0.035f);
-            main.gravityModifier = 0.6f;
-            main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = 200;
-            var emission = system.emission;
-            emission.rateOverTime = 180f;
-            var shape = system.shape;
-            shape.shapeType = ParticleSystemShapeType.Cone;
-            shape.angle = 25f;
-            shape.radius = 0.03f;
-            var renderer = go.GetComponent<ParticleSystemRenderer>();
-            var material = SprayEffect.Droplets();
-            if (material != null) renderer.sharedMaterial = material;
-            if (_centre != 0)
+            if (Time.time < _nextWallLook) return;
+            _nextWallLook = Time.time + 1f;
+            var from = transform.TransformPoint(new Vector3(_shape.Centre.x, SpoutHeight, _shape.Centre.z));
+            float best = float.MaxValue;
+            _wall = null;
+            foreach (var hit in Physics.RaycastAll(from, transform.forward, _shape.Half + 0.35f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
-                // one thin column, about 0.35 m high, falling back on itself
-                go.transform.localPosition = FountainArt.JetTip;
-                // full: the pump's one speed, so the height goes with the world's gravity (0.35 m in Earth's, 0.9 on Mars, 2 on the
-                // Moon). Low: throttled to reach 0.35 m anywhere. Either way the drops live as long as they take to fall back.
-                float g = Mathf.Max(1f, -Physics.gravity.y);
-                float speed = Mathf.Sqrt(2f * 9.81f * JetHeight);
-                if (_centre == FountainCentre.JetLow) speed = Mathf.Min(speed, Mathf.Sqrt(2f * g * JetHeight));
-                main.startSpeed = new ParticleSystem.MinMaxCurve(speed * 0.97f, speed * 1.03f);
-                main.startLifetime = 2f * speed / g;
-                main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.022f);
-                main.gravityModifier = 1f;
-                main.maxParticles = 1200;
-                emission.rateOverTime = 320f;
-                shape.angle = 2f;
-                shape.radius = 0.004f;
-                renderer.renderMode = ParticleSystemRenderMode.Stretch;
-                renderer.lengthScale = 2f;
+                if (hit.distance >= best || hit.collider.GetComponentInParent<LargeStructure>() == null) continue;
+                best = hit.distance;
+                _wall = transform.InverseTransformPoint(hit.point);
             }
-            return system;
+            _noWall = _wall == null ? _noWall + 1 : 0;
+            // the wall has gone (or logic asked for a spout with none): back to the bubbler. Not at once, as walls may still be loading
+            if (GameManager.RunSimulation && _noWall >= 3 && FountainCentre.Chosen(_self) == FountainCentre.Spout && _self.InteractMode != null)
+                OnServer.Interact(_self.InteractMode, FountainCentre.Bubbler);
+        }
+
+        /// <summary>The bowls and the spout stand only while chosen; drawn directly, like the ice.</summary>
+        private void Furnish()
+        {
+            if (_lit == null)
+            {
+                var centre = transform.Find("GardenCentre");
+                if (centre != null) _lit = centre.GetComponent<MeshRenderer>().sharedMaterial;
+                if (_lit == null) return;
+            }
+            if (_centre == FountainCentre.TieredBowls)
+            {
+                if (_bowls == null) _bowls = Art.FountainModel(_shape.Bowls, FountainArt.Lift);
+                if (_bowls != null) Graphics.DrawMesh(_bowls, transform.localToWorldMatrix, _lit, gameObject.layer);
+            }
+            else if (_centre == FountainCentre.Spout && _wall != null)
+            {
+                if (_spout == null) _spout = Art.FountainModel("Fountain_Spout", 0f);
+                if (_spout != null) Graphics.DrawMesh(_spout, transform.localToWorldMatrix * Matrix4x4.Translate(_wall.Value), _lit, gameObject.layer);
+            }
+        }
+
+        private void MakeFlows()
+        {
+            var nozzle = FountainArt.Nozzle(_shape);
+            if (_centre == FountainCentre.TieredBowls)
+            {
+                _flows.Add(Flows.Bubble(transform, new Vector3(nozzle.x, _shape.Finial, nozzle.z)));
+                _flows.Add(Flows.Curtain(transform, new Vector3(nozzle.x, _shape.UpperHeight, nozzle.z), _shape.UpperRim, _shape.UpperHeight - _shape.LowerHeight));
+                _flows.Add(Flows.Curtain(transform, new Vector3(nozzle.x, _shape.LowerHeight, nozzle.z), _shape.LowerRim, _shape.LowerHeight - FountainArt.FullY));
+            }
+            else if (_centre == FountainCentre.Spout)
+                _flows.Add(Flows.Spout(transform, SpoutMouth(), Vector3.back, SpoutMouth().y - FountainArt.FullY));
+            else if (_centre == FountainCentre.JetLow || _centre == FountainCentre.JetFull)
+            {
+                _flows.Add(Flows.Jet(transform, FountainArt.JetTip(_shape), _centre == FountainCentre.JetLow));
+                Ceiling(); // switches its collision on if there is a ceiling in the way
+            }
+            else _flows.Add(Flows.Bubble(transform, nozzle));
         }
     }
 
-    /// <summary>How the water is set: 0 bubbler, 1 jet (low), 2 jet (full), as logic reads and writes Mode.</summary>
+    /// <summary>How the water is set: 0 bubbler, 1 jet (low), 2 jet (full), 3 tiered bowls, 4 wall spout, as logic reads and writes Mode.</summary>
     internal static class FountainCentre
     {
-        public const int JetLow = 1, JetFull = 2;
-        public static readonly string[] Names = { "Bubbler", "Jet (low)", "Jet (full)" };
+        public const int Bubbler = 0, JetLow = 1, JetFull = 2, TieredBowls = 3, Spout = 4;
+        public static readonly string[] Names = { "Bubbler", "Jet (low)", "Jet (full)", "Tiered bowls", "Wall spout" };
 
         public static int Chosen(Thing head) => Mathf.Clamp(head.InteractMode?.State ?? 0, 0, Names.Length - 1);
     }
@@ -742,6 +829,8 @@ namespace Murk.Gardens
         {
             if (!Fountain.Is(__instance) || interactable.Action != InteractableType.Mode) return true;
             int next = (FountainCentre.Chosen(__instance) + 1) % FountainCentre.Names.Length;
+            var effect = __instance.GetComponent<FountainEffect>();
+            if (next == FountainCentre.Spout && (effect == null || !effect.HasWall)) next = FountainCentre.Bubbler; // no wall behind
             __result = new Thing.DelayedActionInstance { Duration = 0f, ActionMessage = FountainCentre.Names[next] + " (screwdriver)" };
             if (!(interaction.SourceSlot?.Get() is Screwdriver)) __result = __result.Fail();
             else
@@ -761,9 +850,8 @@ namespace Murk.Gardens
         // The models are drawn with the floor at y -0.25, but the game's small grid points lie on the floor itself.
         public const float Lift = 0.25f;
         public static readonly Vector3 Button = new Vector3(0.5f, -0.1f + Lift, -0.24f);
-        public static readonly Vector3 Nozzle = new Vector3(0.25f, -0.03f + Lift, 0.25f);
+        public static Vector3 Nozzle(Fountain.Shape shape) => new Vector3(shape.Centre.x, -0.03f + Lift, shape.Centre.z);
         public const float FloorY = -0.2f + Lift, FullY = -0.05f + Lift;
-        public const float Inside = 0.79f;
-        public static readonly Vector3 JetTip = new Vector3(0.25f, -0.02f + Lift, 0.25f);
+        public static Vector3 JetTip(Fountain.Shape shape) => new Vector3(shape.Centre.x, -0.02f + Lift, shape.Centre.z);
     }
 }

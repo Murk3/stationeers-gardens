@@ -55,14 +55,29 @@
 			<Description>Fits a sprinkler to a liquid pipe.</Description>
 		</RecordThing>
 		<RecordThing>
+			<Key>StructureGardenNozzle</Key>
+			<Value>Open Nozzle</Value>
+			<Description>For water features of your own. Fits a liquid pipe: turn the dial for off, 1, 5 or 20 litres a minute, and use a screwdriver on the tip for a bubbler, a jet (low or full) or a spout. The water falls into the room, so build it a pool. It stops at 50 litres lying below it and starts again under 40.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenNozzle</Key>
+			<Value>Kit (Open Nozzle)</Value>
+			<Description>Fits an open nozzle to a liquid pipe.</Description>
+		</RecordThing>
+		<RecordThing>
 			<Key>StructureGardenFountain</Key>
 			<Value>Garden Fountain (Small)</Value>
-			<Description>A 1 m basin with a bubbler or a single jet, low or full: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet) from logic. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off. Running in a room with four living plants it makes a refuge: being dirty takes no mood there, and mood comes back.</Description>
+			<Description>A 1 m basin with a bubbler, a jet (low or full), tiered bowls or a wall spout: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet, 3 bowls, 4 spout) from logic. The spout needs a wall behind the basin, on the side away from the switch. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off. Running in a room with four living plants it makes a refuge: being dirty takes no mood there, and mood comes back.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainLarge</Key>
+			<Value>Garden Fountain (Large)</Value>
+			<Description>A 2 m basin holding 400 litres, built from three fountain kits. Its pump draws 80 W and needs at least 80 litres. It is set and looked after as {THING:StructureGardenFountain} is.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemKitGardenFountain</Key>
 			<Value>Kit (Garden Fountain)</Value>
-			<Description>Builds a small garden fountain.</Description>
+			<Description>Builds a garden fountain: one kit for the small one, three for the large (mousewheel).</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenNasturtium</Key>

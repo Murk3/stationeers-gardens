@@ -40,6 +40,7 @@ namespace Murk.Gardens
             Timing.Mark("holder");
 
             Sprinkler.Register(sources, (list, from, to) => Clone<Thing>(list, from, to)); // needs no gravel
+            Nozzle.Register(sources, (list, from, to) => Clone<Thing>(list, from, to));
             Timing.Mark("sprinkler art");
             Fountain.Register(sources, (list, from, to) => Clone<Thing>(list, from, to));
             Timing.Mark("fountain");

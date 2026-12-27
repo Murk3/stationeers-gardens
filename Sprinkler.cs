@@ -149,10 +149,10 @@ namespace Murk.Gardens
             return litres;
         }
 
-        public static void Tick(PassiveLiquidDrain head)
+        public static void Tick(PassiveLiquidDrain head, int setting)
         {
             var pipe = head.NetworkAtmosphere;
-            float rate = LitresPerMinute[Setting(head)];
+            float rate = LitresPerMinute[setting];
             var full = Full.GetOrCreateValue(head);
             double lying = Lying(head);
             full.Value = lying >= HoldLitres || (full.Value && lying >= RestartLitres);
@@ -174,8 +174,9 @@ namespace Murk.Gardens
     {
         private static bool Prefix(PassiveLiquidDrain __instance)
         {
-            if (__instance.PrefabHash != Sprinkler.Hash) return true;
-            Sprinkler.Tick(__instance);
+            if (__instance.PrefabHash == Nozzle.Hash) Sprinkler.Tick(__instance, Nozzle.Flow(__instance));
+            else if (__instance.PrefabHash == Sprinkler.Hash) Sprinkler.Tick(__instance, Sprinkler.Setting(__instance));
+            else return true;
             return false;
         }
     }
@@ -199,8 +200,10 @@ namespace Murk.Gardens
     {
         private static void Postfix(PassiveLiquidDrain __instance, ref StringBuilder __result)
         {
-            if (__instance.PrefabHash != Sprinkler.Hash) return;
-            int setting = Sprinkler.Setting(__instance);
+            bool nozzle = __instance.PrefabHash == Nozzle.Hash;
+            if (!nozzle && __instance.PrefabHash != Sprinkler.Hash) return;
+            if (nozzle) __result.AppendLine(Nozzle.Shapes[Nozzle.Shape(__instance)]);
+            int setting = nozzle ? Nozzle.Flow(__instance) : Sprinkler.Setting(__instance);
             __result.AppendLine(setting == 0 ? "Off" : $"{Sprinkler.LitresPerMinute[setting]} L/min{(__instance.Activate == 1 ? ", spraying" : ", waiting")}");
         }
     }

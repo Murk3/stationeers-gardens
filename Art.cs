@@ -81,11 +81,14 @@ namespace Murk.Gardens
         public const string KnobName = "GardenKnob";
 
         /// <summary>The sprinkler's head, its turning knob, kit and icons (Art/Sprinkler), in the game's flat-colour palette.</summary>
-        public static void Sprinkler(Structure head, Thing kit, List<Thing> sources, Vector3 knobAt)
+        public static void Sprinkler(Structure head, Thing kit, List<Thing> sources, Vector3 knobAt, string headFile = "Sprinkler_Head", string knobFile = "Sprinkler_Dial")
         {
             var folder = Path.Combine(Path.GetDirectoryName(Folder), "Sprinkler");
-            var headModel = Path.Combine(folder, "Sprinkler_Head.obj");
-            var knobModel = Path.Combine(folder, "Sprinkler_Dial.obj");
+            var headModel = Path.Combine(folder, headFile + ".obj");
+            var knobModel = Path.Combine(folder, knobFile + ".obj");
+            // until the nozzle's own models are there it borrows the sprinkler's
+            if (!File.Exists(headModel)) headModel = Path.Combine(folder, "Sprinkler_Head.obj");
+            if (!File.Exists(knobModel)) knobModel = Path.Combine(folder, "Sprinkler_Dial.obj");
             var palette = Palette(sources);
             if (!File.Exists(headModel) || !File.Exists(knobModel) || palette == null)
             {
@@ -127,17 +130,40 @@ namespace Murk.Gardens
         public const string WaterName = "GardenWater";
 
         /// <summary>The basin, its water surface, button, kit and icons (Art/Fountain) over the copied pump.</summary>
-        public static void Fountain(Structure head, Thing kit, List<Thing> sources, Vector3 buttonAt)
+        public static bool HasFountainModel(string name) => File.Exists(FountainPath(name));
+
+        private static string FountainPath(string name) => Path.Combine(Path.GetDirectoryName(Folder), "Fountain", name + ".obj");
+
+        private static readonly Dictionary<string, Mesh> FountainModels = new Dictionary<string, Mesh>();
+
+        /// <summary>A fountain part by name, raised by the lift, read once. Null (and said once) if the file is not there.</summary>
+        public static Mesh FountainModel(string name, float lift)
+        {
+            if (FountainModels.TryGetValue(name, out var mesh)) return mesh;
+            var path = FountainPath(name);
+            if (!File.Exists(path)) Plugin.Log.LogError($"[Gardens] No model {path}.");
+            else
+            {
+                mesh = ReadObj(path, name);
+                mesh.vertices = mesh.vertices.Select(v => v + Vector3.up * lift).ToArray();
+                mesh.RecalculateBounds();
+                mesh.RecalculateTangents();
+            }
+            FountainModels[name] = mesh;
+            return mesh;
+        }
+
+        public static void Fountain(Structure head, Thing kit, List<Thing> sources, Vector3 buttonAt, Fountain.Shape shape)
         {
             var folder = Path.Combine(Path.GetDirectoryName(Folder), "Fountain");
-            var basin = Path.Combine(folder, "Fountain_Basin.obj");
+            var basin = Path.Combine(folder, shape.Basin + ".obj");
             var palette = Palette(sources);
             if (!File.Exists(basin) || palette == null)
             {
                 Plugin.Log.LogWarning($"[Gardens] {head.PrefabName} keeps the pump's look (basin model {File.Exists(basin)}, palette {palette != null}).");
                 return;
             }
-            var mesh = ReadObj(basin, "Fountain_Basin");
+            var mesh = ReadObj(basin, shape.Basin);
             mesh.vertices = mesh.vertices.Select(v => v + Vector3.up * FountainArt.Lift).ToArray();
             mesh.RecalculateBounds();
             var root = head.transform;
@@ -161,9 +187,9 @@ namespace Murk.Gardens
             var centre = new GameObject("GardenCentre");
             centre.layer = head.gameObject.layer;
             centre.transform.SetParent(root, false);
-            centre.AddComponent<MeshFilter>().sharedMesh = Lifted(Path.Combine(folder, "Fountain_Bubbler.obj"), "Fountain_Bubbler");
+            centre.AddComponent<MeshFilter>().sharedMesh = FountainModel(shape.Stones, FountainArt.Lift);
             centre.AddComponent<MeshRenderer>().sharedMaterial = palette;
-            var water = Part(WaterName, Path.Combine(folder, "Fountain_Water.obj"), Vector3.zero, palette);
+            var water = Part(WaterName, Path.Combine(folder, shape.Water + ".obj"), Vector3.zero, palette);
             if (water != null)
             {
                 water.sharedMesh.colors = Enumerable.Repeat(Color.white, water.sharedMesh.vertexCount).ToArray();
@@ -173,17 +199,7 @@ namespace Murk.Gardens
             Preview(head, mesh);
             var icon = Path.Combine(folder, head.PrefabName + ".png");
             if (File.Exists(icon)) Icon(head, icon);
-            Kit(kit, sources);
-
-            Mesh Lifted(string path, string name)
-            {
-                if (!File.Exists(path)) { Plugin.Log.LogError($"[Gardens] No model {path}."); return null; }
-                var part = ReadObj(path, name);
-                part.vertices = part.vertices.Select(v => v + Vector3.up * FountainArt.Lift).ToArray();
-                part.RecalculateBounds();
-                part.RecalculateTangents();
-                return part;
-            }
+            if (kit != null) Kit(kit, sources);
 
             MeshFilter Part(string name, string path, Vector3 at, Material material)
             {
