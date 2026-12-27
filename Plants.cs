@@ -22,6 +22,16 @@ namespace Murk.Gardens
         public const string Nasturtium = "ItemGardenNasturtium";
         public const string Lemon = "ItemGardenLemon";
         public const string Bamboo = "ItemGardenBamboo";
+        public const string Ivy = "ItemGardenIvy";
+        public const string Lavender = "ItemGardenLavender";
+        public const string Maple = "ItemGardenMaple";
+        public const string Hydrangea = "ItemGardenHydrangea";
+        public const string Petunia = "ItemGardenPetunia";
+        public const string Sunflower = "ItemGardenSunflower";
+        public const string Basil = "ItemGardenBasil";
+
+        /// <summary>The later flowers, and the seconds each of their timed stages takes.</summary>
+        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900) };
 
         // The mesh of each growth stage in the order of plants.xml; a plant seeds with its mature shape.
         private static readonly Dictionary<string, (string Stem, string[] Stages)> Drawn = new Dictionary<string, (string, string[])>
@@ -29,6 +39,13 @@ namespace Murk.Gardens
             { SweetPotato, ("Art/Plants/SweetPotato/SweetPotatoStage", new[] { "00", "01", "02", "03", "04", "Dead" }) },
             { Banana, ("Art/Plants/DwarfBanana/BananaStage", new[] { "00", "01", "02", "03", "04", "05", "06", "Dead" }) },
             { Nasturtium, ("Art/Plants/Nasturtium/NasturtiumStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Ivy, ("Art/Plants/Ivy/IvyStage", new[] { "00", "01", "02", "03", "04", "Dead" }) },
+            { Lavender, ("Art/Plants/Lavender/LavenderStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Maple, ("Art/Plants/JapaneseMaple/MapleStage", new[] { "00", "01", "02", "03", "04", "05", "Dead" }) },
+            { Hydrangea, ("Art/Plants/Hydrangea/HydrangeaStage", new[] { "00", "01", "02", "03", "04", "04", "04Purple", "04Purple", "04Blue", "04Blue", "Dead" }) },
+            { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Basil, ("Art/Plants/Basil/BasilStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Bamboo, ("Art/Plants/ClumpingBamboo/BambooStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Lemon, ("Art/Plants/DwarfLemon/LemonStage", new[] { "00", "01", "02", "03", "04", "05", "06", "06", "Dead" }) },
         };
@@ -36,6 +53,7 @@ namespace Murk.Gardens
         // Stage numbers as the plant counts them: one more than the order in plants.xml.
         private const int BananaCrown = 4;
         private const int BambooTall = 4;
+        private const int MapleSmall = 3; // the tallest a maple gets under a low ceiling; drawn by MapleStage02
 
         private static bool _timed;
 
@@ -48,19 +66,38 @@ namespace Murk.Gardens
                 var nasturtium = Prefab.Find<Plant>(Nasturtium);
                 var lemon = Prefab.Find<Plant>(Lemon);
                 var bamboo = Prefab.Find<Plant>(Bamboo);
-                if (potato == null || banana == null || nasturtium == null || lemon == null || bamboo == null) return; // not loaded yet
+                var ivy = Prefab.Find<Plant>(Ivy);
+                var lavender = Prefab.Find<Plant>(Lavender);
+                var maple = Prefab.Find<Plant>(Maple);
+                if (lavender == null || maple == null || ivy == null || potato == null || banana == null || nasturtium == null || lemon == null || bamboo == null) return; // not loaded yet
                 Shape(potato);
                 Shape(banana);
                 Shape(nasturtium);
                 Shape(lemon);
                 Shape(bamboo);
+                Shape(ivy);
+                Shape(lavender);
+                Shape(maple);
+                var flowers = new List<Plant>();
+                foreach (var (name, _) in Flowers)
+                {
+                    var flower = Prefab.Find<Plant>(name);
+                    if (flower == null) return;
+                    flowers.Add(flower);
+                    Shape(flower);
+                    Sell("SeedBag_Garden" + name.Substring("ItemGarden".Length), "SellDataGarden" + name.Substring("ItemGarden".Length) + "Pack");
+                }
+                RetimeFlowers(flowers);
                 Screen.HoldCanes(bamboo);
-                PlantsAndNutrition(potato, banana, nasturtium, lemon, bamboo);
+                PlantsAndNutrition(potato, banana, nasturtium, lemon, bamboo, ivy, lavender, maple);
                 Sell("SeedBag_GardenSweetPotato", "SellDataGardenSweetPotatoPack");
                 Sell("SeedBag_GardenBanana", "SellDataGardenBananaPack");
                 Sell("SeedBag_GardenNasturtium", "SellDataGardenNasturtiumPack");
                 Sell("SeedBag_GardenLemon", "SellDataGardenLemonPack");
                 Sell("SeedBag_GardenBamboo", "SellDataGardenBambooPack");
+                Sell("SeedBag_GardenIvy", "SellDataGardenIvyPack");
+                Sell("SeedBag_GardenLavender", "SellDataGardenLavenderPack");
+                Sell("SeedBag_GardenMaple", "SellDataGardenMaplePack");
             }
             catch (Exception e) { Plugin.Log.LogError($"[Gardens] Plants not set up: {e}"); }
         }
@@ -78,6 +115,8 @@ namespace Murk.Gardens
                 // under a low ceiling: the banana's crown (where it is held), the bamboo from where it would outgrow the room
                 if (plant.PrefabName == Banana && stage == BananaCrown || plant.PrefabName == Bamboo && stage >= BambooTall && drawn.Stages[i] != "Dead")
                     Forms(meshes, stage, true, drawn.Stem + "02Low");
+                if (plant.PrefabName == Maple && stage > MapleSmall && drawn.Stages[i] != "Dead")
+                    Forms(meshes, stage, true, drawn.Stem + "02");
                 if (GrowsTall(plant) && drawn.Stages[i] == "Dead") Forms(meshes, stage, true, drawn.Stem + "DeadLow");
                 // the trailing plants run along the ground from the stage that would start to hang
                 if (Trails(plant) && stage >= 3) Forms(meshes, stage, true, drawn.Stem + drawn.Stages[i] + "Ground");
@@ -86,9 +125,12 @@ namespace Murk.Gardens
             Plugin.Log.LogInfo($"[Gardens] {plant.PrefabName}: {plant.GrowthStates.Count} stages, {meshes.Count} alternative shape(s).");
         }
 
-        public static bool Trails(Plant plant) => plant.PrefabName == SweetPotato || plant.PrefabName == Nasturtium;
+        public static bool Trails(Plant plant) => plant.PrefabName == SweetPotato || plant.PrefabName == Nasturtium || plant.PrefabName == Ivy || plant.PrefabName == Petunia;
 
-        public static bool GrowsTall(Plant plant) => plant.PrefabName == Banana || plant.PrefabName == Bamboo;
+        public static bool GrowsTall(Plant plant) => plant.PrefabName == Banana || plant.PrefabName == Bamboo || plant.PrefabName == Maple;
+
+        /// <summary>The stage a plant under a low ceiling stops at, or none.</summary>
+        public static int HeldAt(Plant plant) => plant.PrefabName == Banana ? BananaCrown : plant.PrefabName == Maple ? MapleSmall : -1;
 
         /// <summary>A shape's open form (the stage's own mesh when not cramped), and its wall and corner forms where drawn.</summary>
         private static void Forms(Dictionary<(int, bool, int), Mesh> meshes, int stage, bool cramped, string stem)
@@ -103,7 +145,7 @@ namespace Murk.Gardens
         }
 
         /// <summary>Plants and Nutrition only retimes the plants it lists, so ours are retimed here the same way.</summary>
-        private static void PlantsAndNutrition(Plant potato, Plant banana, Plant nasturtium, Plant lemon, Plant bamboo)
+        private static void PlantsAndNutrition(Plant potato, Plant banana, Plant nasturtium, Plant lemon, Plant bamboo, Plant ivy, Plant lavender, Plant maple)
         {
             var config = Types.Find("PlantsnNutritionRebalance.Scripts.ConfigFile");
             if (config == null || _timed) return;
@@ -114,6 +156,9 @@ namespace Murk.Gardens
             Retime(banana, multiplier, 1, 3000, 4500, 5100, 5100, 6300, 4800);
             Retime(nasturtium, multiplier, 1, 1800, 1800, 1800, 1800, 1800);
             Retime(lemon, multiplier, 1, 7500, 7500, 7500, 3200, 3200, 3200, 3200);
+            Retime(ivy, multiplier, 1, 1800, 1800, 1800, 1800);
+            Retime(lavender, multiplier, 1, 900, 900, 900, 900, 900);
+            Retime(maple, multiplier, 1, 2880, 2880, 2880, 2880, 2880);
             Retime(bamboo, multiplier, 1, 1400, 1400, 1400, 1800, 1800);
             bamboo.LifeRequirementsId = "LifeRequirementsItemGardenBambooPnN";
             banana.LifeRequirementsId = "LifeRequirementsItemGardenBananaPnN";
@@ -121,6 +166,24 @@ namespace Murk.Gardens
             lemon.LifeRequirementsId = "LifeRequirementsItemGardenLemonPnN";
             _timed = true;
             Plugin.Log.LogInfo($"[Gardens] Plants and Nutrition times used (x{multiplier}).");
+        }
+
+        private static bool _flowersTimed;
+
+        private static void RetimeFlowers(List<Plant> flowers)
+        {
+            var config = Types.Find("PlantsnNutritionRebalance.Scripts.ConfigFile");
+            if (config == null || _flowersTimed) return;
+            var value = AccessTools.Field(config, "PlantGrowthTimeMultiplier")?.GetValue(null);
+            float multiplier = value is float f && f > 0f ? f : 1f;
+            for (int i = 0; i < flowers.Count; i++)
+            {
+                // every timed stage is the same length; the seeding stages hold for good and are left
+                foreach (var stage in flowers[i].GrowthStates)
+                    if (stage.Length > 0f) stage.Length = Flowers[i].Seconds * multiplier;
+                if (flowers[i].PrefabName == Basil) flowers[i].LifeRequirementsId = "LifeRequirementsItemGardenBasilPnN";
+            }
+            _flowersTimed = true;
         }
 
         private static void Retime(Plant plant, float multiplier, params int[] seconds)
@@ -181,14 +244,16 @@ namespace Murk.Gardens
                 if (GardenPlants.GrowsTall(_plant)) cramped = Solid(Vector3.up, 0.3f, 2.2f, holder);
                 else if (GardenPlants.Trails(_plant)) cramped = holder.PrefabName == Content.BedName || Solid(Vector3.down, 0f, 1.05f, holder);
             }
-            Held = cramped && _plant.PrefabName == GardenPlants.Banana && _plant.Stage == 4;
+            Held = cramped && _plant.Stage == GardenPlants.HeldAt(_plant);
 
             // Walls, frames and the ground beside the plant: which form, and how far round it is turned.
             int sides = 0, turns = 0;
             if (holder != null)
             {
                 var walled = new bool[4];
-                for (int i = 0; i < 4; i++) walled[i] = Solid(Around[i], 0f, 0.45f, holder, 0.15f);
+                // a maple spreads a metre each way and a hydrangea half that, so they look further for a wall
+                float reach = _plant.PrefabName == GardenPlants.Maple ? 1f : _plant.PrefabName == GardenPlants.Hydrangea ? 0.6f : 0.45f;
+                for (int i = 0; i < 4; i++) walled[i] = Solid(Around[i], 0f, reach, holder, 0.15f);
                 for (int i = 0; i < 4 && sides < 2; i++)
                     if (walled[i] && walled[(i + 1) % 4]) { sides = 2; turns = i; }
                     else if (walled[i] && sides == 0) { sides = 1; turns = i; }
@@ -230,7 +295,7 @@ namespace Murk.Gardens
         }
     }
 
-    /// <summary>A held banana's stage clock is wound back, so it grows no further until there is headroom.</summary>
+    /// <summary>A held banana's or maple's stage clock is wound back, so it grows no further until there is headroom.</summary>
     [HarmonyPatch(typeof(Plant), nameof(Plant.OnLifeTick))]
     internal static class HeldGrowthPatch
     {
@@ -238,7 +303,7 @@ namespace Murk.Gardens
 
         private static void Postfix(Plant __instance)
         {
-            var shape = __instance.PrefabName == GardenPlants.Banana ? PlantShapeOf(__instance) : null;
+            var shape = GardenPlants.HeldAt(__instance) >= 0 ? PlantShapeOf(__instance) : null;
             if (shape != null && shape.Held) StageTime.SetValue(__instance, 0f);
         }
 

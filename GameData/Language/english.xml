@@ -90,6 +90,76 @@
 			<Description>Grow a {THING:ItemGardenNasturtium}. It trails where there is a metre of space below, and spreads along the ground where there is not.</Description>
 		</RecordThing>
 		<RecordThing>
+			<Key>ItemGardenIvy</Key>
+			<Value>Ivy</Value>
+			<Description>Trailing greenery, grown for its looks. Not to be eaten: ivy is poisonous.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenIvy</Key>
+			<Value>Ivy Seeds</Value>
+			<Description>Grow {THING:ItemGardenIvy}. It hangs where there is a metre of space below, and creeps along the ground where there is not. Slow, and hard to kill.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenLavender</Key>
+			<Value>Lavender</Value>
+			<Description>Grown for its purple flower spikes.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenLavender</Key>
+			<Value>Lavender Seeds</Value>
+			<Description>Grow {THING:ItemGardenLavender}. It gives seeds after flowering, and nothing else.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenMaple</Key>
+			<Value>Japanese Maple</Value>
+			<Description>A red-leaved feature tree.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenMaple</Key>
+			<Value>Japanese Maple Seeds</Value>
+			<Description>Grow a {THING:ItemGardenMaple}. Give it a room two storeys high; under a low ceiling it stays small.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenHydrangea</Key>
+			<Value>Hydrangea</Value>
+			<Description>Big round flower heads whose colour follows its water.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenHydrangea</Key>
+			<Value>Hydrangea Seeds</Value>
+			<Description>Grow a {THING:ItemGardenHydrangea}. It flowers pink; with Regolith, aluminium sulphate solution in its water turns it purple (from 1%) or blue (over 5%) at its next flowering. It still needs plain water to drink.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenPetunia</Key>
+			<Value>Trailing Petunia</Value>
+			<Description>Purple trumpets on long trailing stems.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenPetunia</Key>
+			<Value>Petunia Seeds</Value>
+			<Description>Grow a {THING:ItemGardenPetunia}. It hangs where there is a metre of space below, and spreads along the ground where there is not.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenSunflower</Key>
+			<Value>Sunflower</Value>
+			<Description>Tall, with a broad yellow head.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenSunflower</Key>
+			<Value>Sunflower Seeds</Value>
+			<Description>Grow a {THING:ItemGardenSunflower}.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenBasil</Key>
+			<Value>Basil</Value>
+			<Description>A fragrant herb, good to eat fresh.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenBasil</Key>
+			<Value>Basil Seeds</Value>
+			<Description>Grow {THING:ItemGardenBasil}.</Description>
+		</RecordThing>
+		<RecordThing>
 			<Key>ItemGardenLemon</Key>
 			<Value>Dwarf Lemon</Value>
 			<Description>Sharp, fresh and very welcome.</Description>
@@ -136,6 +206,34 @@
 		<Record>
 			<Key>SellDataGardenNasturtiumPack</Key>
 			<Value>Nasturtium Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenIvyPack</Key>
+			<Value>Ivy Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenLavenderPack</Key>
+			<Value>Lavender Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenMaplePack</Key>
+			<Value>Japanese Maple Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenHydrangeaPack</Key>
+			<Value>Hydrangea Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenPetuniaPack</Key>
+			<Value>Petunia Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenSunflowerPack</Key>
+			<Value>Sunflower Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenBasilPack</Key>
+			<Value>Basil Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenLemonPack</Key>

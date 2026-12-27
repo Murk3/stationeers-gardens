@@ -107,6 +107,265 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenNasturtium"/>
     </CustomSeed>
+    <CustomPlant Name="ItemGardenIvy" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenIvy">
+        <Mesh Path="Art/Plants/Ivy/ItemIvy.obj"/>
+        <Texture Path="Art/Plants/Ivy/ItemIvy_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Ivy/ItemIvy_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Seed Id="SeedBag_GardenIvy"/>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Ivy/IvyStage00.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Ivy/IvyStage01.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Ivy/IvyStage02.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Ivy/IvyStage03.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true">
+            <Mesh Path="Art/Plants/Ivy/IvyStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Ivy/IvyStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenIvy">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Ivy/SeedBagIvy_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Ivy/SeedBagIvy_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenIvy"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenLavender" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenLavender">
+        <Mesh Path="Art/Plants/Lavender/ItemLavender.obj"/>
+        <Texture Path="Art/Plants/Lavender/ItemLavender_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Lavender/ItemLavender_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenLavender"/>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage00.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage01.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage02.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage03.obj"/>
+        </Stage>
+        <Stage Length="900" Mature="true">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Lavender/LavenderStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Lavender/LavenderStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenLavender">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Lavender/SeedBagLavender_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Lavender/SeedBagLavender_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenLavender"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenMaple" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenMaple">
+        <Mesh Path="Art/Plants/JapaneseMaple/ItemMaple.obj"/>
+        <Texture Path="Art/Plants/JapaneseMaple/ItemMaple_Dif.png"/>
+        <Thumbnail Path="Art/Plants/JapaneseMaple/ItemMaple_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Seed Id="SeedBag_GardenMaple"/>
+        <Stage Length="2880">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage00.obj"/>
+        </Stage>
+        <Stage Length="2880">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage01.obj"/>
+        </Stage>
+        <Stage Length="2880">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage02.obj"/>
+        </Stage>
+        <Stage Length="2880">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage03.obj"/>
+        </Stage>
+        <Stage Length="2880">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage05.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/JapaneseMaple/MapleStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenMaple">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/JapaneseMaple/SeedBagMaple_Dif.png"/>
+        <Thumbnail Path="Art/Plants/JapaneseMaple/SeedBagMaple_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenMaple"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenHydrangea" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenHydrangea">
+        <Mesh Path="Art/Plants/Hydrangea/ItemHydrangea.obj"/>
+        <Texture Path="Art/Plants/Hydrangea/ItemHydrangea_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Hydrangea/ItemHydrangea_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenHydrangea"/>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage00.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage01.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage02.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage03.obj"/>
+        </Stage>
+        <Stage Length="1800" Mature="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04.obj"/>
+        </Stage>
+        <Stage Length="1800" Mature="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04Purple.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04Purple.obj"/>
+        </Stage>
+        <Stage Length="1800" Mature="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04Blue.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStage04Blue.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Hydrangea/HydrangeaStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenHydrangea">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Hydrangea/SeedBagHydrangea_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Hydrangea/SeedBagHydrangea_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenHydrangea"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenPetunia" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenPetunia">
+        <Mesh Path="Art/Plants/Petunia/ItemPetunia.obj"/>
+        <Texture Path="Art/Plants/Petunia/ItemPetunia_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Petunia/ItemPetunia_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenPetunia"/>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage00.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage01.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage02.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage03.obj"/>
+        </Stage>
+        <Stage Length="1800" Mature="true">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Petunia/PetuniaStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenPetunia">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Petunia/SeedBagPetunia_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Petunia/SeedBagPetunia_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenPetunia"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenSunflower" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenSunflower">
+        <Mesh Path="Art/Plants/Sunflower/ItemSunflower.obj"/>
+        <Texture Path="Art/Plants/Sunflower/ItemSunflower_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Sunflower/ItemSunflower_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenSunflower"/>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage00.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage01.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage02.obj"/>
+        </Stage>
+        <Stage Length="1800">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage03.obj"/>
+        </Stage>
+        <Stage Length="1800" Mature="true">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Sunflower/SunflowerStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenSunflower">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Sunflower/SeedBagSunflower_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Sunflower/SeedBagSunflower_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenSunflower"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenBasil" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBasil">
+        <Mesh Path="Art/Plants/Basil/ItemBasil.obj"/>
+        <Texture Path="Art/Plants/Basil/ItemBasil_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Basil/ItemBasil_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenBasil"/>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Basil/BasilStage00.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Basil/BasilStage01.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Basil/BasilStage02.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Basil/BasilStage03.obj"/>
+        </Stage>
+        <Stage Length="900" Mature="true">
+            <Mesh Path="Art/Plants/Basil/BasilStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Basil/BasilStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Basil/BasilStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenBasil">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Basil/SeedBagBasil_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Basil/SeedBagBasil_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenBasil"/>
+    </CustomSeed>
     <CustomPlant Name="ItemGardenLemon" StackQuantityMax="20" HarvestQuantityMax="4" Nutrition="5" LifeRequirementsId="LifeRequirementsItemGardenLemon">
         <Mesh Path="Art/Plants/DwarfLemon/ItemLemon.obj"/>
         <Texture Path="Art/Plants/DwarfLemon/ItemLemon_Dif.png"/>
