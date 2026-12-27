@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <CustomPlant Name="ItemGardenSweetPotato" StackQuantityMax="20" HarvestQuantityMax="3" Nutrition="10" MoodBonus="-0.5" LifeRequirementsId="LifeRequirementsItemPotato">
+        <Mesh Path="Art/Plants/SweetPotato/ItemSweetPotato.obj"/>
+        <Texture Path="Art/Plants/SweetPotato/ItemSweetPotato_Dif.png"/>
+        <Thumbnail Path="Art/Plants/SweetPotato/ItemSweetPotato_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Seed Id="SeedBag_GardenSweetPotato"/>
+        <Stage Length="1500">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStage00.obj"/>
+        </Stage>
+        <Stage Length="1500">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStage01.obj"/>
+        </Stage>
+        <Stage Length="1500">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStage02.obj"/>
+        </Stage>
+        <Stage Length="1500" Mature="true">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStage03.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/SweetPotato/SweetPotatoStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenSweetPotato">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/SweetPotato/SeedBagSweetPotato_Dif.png"/>
+        <Thumbnail Path="Art/Plants/SweetPotato/SeedBagSweetPotato_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenSweetPotato"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenBanana" StackQuantityMax="20" HarvestQuantityMax="6" Nutrition="10" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBanana">
+        <Mesh Path="Art/Plants/DwarfBanana/ItemBanana.obj"/>
+        <Texture Path="Art/Plants/DwarfBanana/ItemBanana_Dif.png"/>
+        <Thumbnail Path="Art/Plants/DwarfBanana/ItemBanana_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenBanana"/>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage00.obj"/>
+        </Stage>
+        <Stage Length="3300">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage01.obj"/>
+        </Stage>
+        <Stage Length="3900">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage02.obj"/>
+        </Stage>
+        <Stage Length="3900">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage03.obj"/>
+        </Stage>
+        <Stage Length="3600">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage04.obj"/>
+        </Stage>
+        <Stage Length="3600" Mature="true">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage05.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStage06.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/DwarfBanana/BananaStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenBanana">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/DwarfBanana/SeedBagBanana_Dif.png"/>
+        <Thumbnail Path="Art/Plants/DwarfBanana/SeedBagBanana_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenBanana"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenNasturtium" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenNasturtium">
+        <Mesh Path="Art/Plants/Nasturtium/ItemNasturtium.obj"/>
+        <Texture Path="Art/Plants/Nasturtium/ItemNasturtium_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Nasturtium/ItemNasturtium_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenNasturtium"/>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage00.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage01.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage02.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage03.obj"/>
+        </Stage>
+        <Stage Length="900" Mature="true">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Nasturtium/NasturtiumStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenNasturtium">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Nasturtium/SeedBagNasturtium_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Nasturtium/SeedBagNasturtium_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenNasturtium"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenLemon" StackQuantityMax="20" HarvestQuantityMax="4" Nutrition="5" LifeRequirementsId="LifeRequirementsItemGardenLemon">
+        <Mesh Path="Art/Plants/DwarfLemon/ItemLemon.obj"/>
+        <Texture Path="Art/Plants/DwarfLemon/ItemLemon_Dif.png"/>
+        <Thumbnail Path="Art/Plants/DwarfLemon/ItemLemon_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenLemon"/>
+        <Stage Length="5600">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage00.obj"/>
+        </Stage>
+        <Stage Length="5600">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage01.obj"/>
+        </Stage>
+        <Stage Length="5600">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage02.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage03.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage04.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage05.obj"/>
+        </Stage>
+        <Stage Length="2400" Mature="true">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage06.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStage06.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/DwarfLemon/LemonStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenLemon">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/DwarfLemon/SeedBagLemon_Dif.png"/>
+        <Thumbnail Path="Art/Plants/DwarfLemon/SeedBagLemon_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenLemon"/>
+    </CustomSeed>
+    <CustomPlant Name="ItemGardenBamboo" StackQuantityMax="20" HarvestQuantityMax="4" LifeRequirementsId="LifeRequirementsItemGardenBamboo">
+        <Mesh Path="Art/Plants/ClumpingBamboo/ItemBamboo.obj"/>
+        <Texture Path="Art/Plants/ClumpingBamboo/Bamboo_Dif.png"/>
+        <Thumbnail Path="Art/Plants/ClumpingBamboo/ItemBamboo_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenBamboo"/>
+        <Stage Length="700">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage00.obj"/>
+        </Stage>
+        <Stage Length="700">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage01.obj"/>
+        </Stage>
+        <Stage Length="700">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage02.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage03.obj"/>
+        </Stage>
+        <Stage Length="900" Mature="true">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/ClumpingBamboo/BambooStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenBamboo">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/ClumpingBamboo/SeedBagBamboo_Dif.png"/>
+        <Thumbnail Path="Art/Plants/ClumpingBamboo/SeedBagBamboo_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenBamboo"/>
+    </CustomSeed>
+</GameData>

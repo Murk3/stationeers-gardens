@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>English</Name>
+	<Code>EN</Code>
+	<Font>font_english</Font>
+	<Things>
+		<RecordThing>
+			<Key>StructureGardenBed</Key>
+			<Value>Planting Mound</Value>
+			<Description>A mound of gravel to plant in, built on flat gravel. Fill it with 15 gravel to finish. Its plant drinks the water lying in the same grid cell.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenBed</Key>
+			<Value>Kit (Planting Mound)</Value>
+			<Description>Places a planting mound.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGravel</Key>
+			<Value>Gravel Floor</Value>
+			<Description>Loose gravel laid over a floor. Fill it with 25 gravel to finish.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenGravel</Key>
+			<Value>Kit (Gravel Floor)</Value>
+			<Description>Lays gravel on a floor.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenSweetPotato</Key>
+			<Value>Sweet Potato</Value>
+			<Description>A trailing vine with edible tubers. Unpleasant to eat raw.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenSweetPotato</Key>
+			<Value>Sweet Potato Seeds</Value>
+			<Description>Grow a {THING:ItemGardenSweetPotato}. Its vines hang where there is a metre of space below, and run along the ground where there is not.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenBanana</Key>
+			<Value>Dwarf Banana</Value>
+			<Description>Fresh fruit, far from home.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenBanana</Key>
+			<Value>Banana Seeds</Value>
+			<Description>Grow a {THING:ItemGardenBanana}. It needs a room two storeys high to fruit; under a low ceiling it stays an ornamental plant.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenSprinkler</Key>
+			<Value>Sprinkler</Value>
+			<Description>Sprays water from a liquid pipe. Turn the dial for off, 1, 5 or 20 litres a minute. It stops at 50 litres lying below it and starts again under 40.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenSprinkler</Key>
+			<Value>Kit (Sprinkler)</Value>
+			<Description>Fits a sprinkler to a liquid pipe.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountain</Key>
+			<Value>Garden Fountain (Small)</Value>
+			<Description>A 1 m basin with a bubbler or a single jet, low or full: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet) from logic. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenFountain</Key>
+			<Value>Kit (Garden Fountain)</Value>
+			<Description>Builds a small garden fountain.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenNasturtium</Key>
+			<Value>Nasturtium</Value>
+			<Description>Peppery leaves and bright flowers, both edible.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenNasturtium</Key>
+			<Value>Nasturtium Seeds</Value>
+			<Description>Grow a {THING:ItemGardenNasturtium}. It trails where there is a metre of space below, and spreads along the ground where there is not.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenLemon</Key>
+			<Value>Dwarf Lemon</Value>
+			<Description>Sharp, fresh and very welcome.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenLemon</Key>
+			<Value>Lemon Seeds</Value>
+			<Description>Grow a {THING:ItemGardenLemon}. A small tree that flowers, fruits and fruits again.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenBamboo</Key>
+			<Value>Bamboo Cane</Value>
+			<Description>A cut cane of clumping bamboo.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenBamboo</Key>
+			<Value>Bamboo Seeds</Value>
+			<Description>Grow {THING:ItemGardenBamboo}. A fast screen 2.5 m tall; under a low ceiling it stays shorter and gives the same canes.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenScreen</Key>
+			<Value>Bamboo Screen</Value>
+			<Description>Canes in a frame. You can see between them, and air passes through.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenScreen</Key>
+			<Value>Kit (Bamboo Screen)</Value>
+			<Description>Puts up a frame on a wall face. Add 4 {THING:ItemGardenBamboo} by hand.</Description>
+		</RecordThing>
+	</Things>
+	<Interface>
+		<Record>
+			<Key>SellDataGardenSweetPotatoPack</Key>
+			<Value>Sweet Potato Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenBananaPack</Key>
+			<Value>Banana Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenNasturtiumPack</Key>
+			<Value>Nasturtium Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenLemonPack</Key>
+			<Value>Lemon Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenBambooPack</Key>
+			<Value>Bamboo Seed Pack</Value>
+		</Record>
+	</Interface>
+</Language>

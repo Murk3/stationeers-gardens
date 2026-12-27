@@ -1,0 +1,701 @@
+using Assets.Scripts.Objects.Motherboards;
+using Assets.Scripts.Localization2;
+using Assets.Scripts.Objects.Electrical;
+using Assets.Scripts.Objects.Items;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using Assets.Scripts;
+using Assets.Scripts.Atmospherics;
+using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Pipes;
+using HarmonyLib;
+using Objects.Pipes;
+using UnityEngine;
+
+namespace Murk.Gardens
+{
+    /// <summary>
+    /// The small garden fountain: a 1 x 1 m basin holding its own water, filled from a liquid pipe, with a 10 W pump
+    /// working a bubbler. It is a copy of the vanilla liquid volume pump (for its power, switch and pipe inlet) with an
+    /// internal tank. The basin is open: its headspace mixes with the room, so the game's own evaporation applies.
+    /// </summary>
+    internal static class Fountain
+    {
+        public const string Name = "StructureGardenFountain";
+        public const string KitName = "ItemKitGardenFountain";
+        public static readonly int Hash = Animator.StringToHash(Name);
+
+        public const double FillLitres = 100.0;
+        private const double TankLitres = 125.0;     // room above the water for the air it exchanges
+        private const double FillPerTick = 1.0;      // pipe litres a tick: full from empty in under a minute
+        public const double PumpNeedsLitres = 20.0;  // the pump stands in the water
+        public const float Watts = 10f;
+
+        public static void Register(List<Thing> sources, System.Func<List<Thing>, string, string, Thing> clone)
+        {
+            var pumps = sources.OfType<VolumePump>().Where(p => p.OpenEnds != null && p.OpenEnds.Any(c => c.ConnectionType == NetworkType.PipeLiquid)).ToList();
+            var donor = pumps.FirstOrDefault(p => p.PrefabName == "StructureLiquidVolumePump") ?? pumps.FirstOrDefault(p => !p.PrefabName.Contains("Turbo"));
+            var donorKit = donor == null ? null : sources.FirstOrDefault(p => p is Constructor c && c.BuildStructure == donor
+                                                                           || p is MultiConstructor m && m.Constructables.Contains(donor));
+            if (donorKit == null)
+            {
+                Plugin.Log.LogError($"[Gardens] No liquid volume pump and kit to build the fountain from (pump {donor?.PrefabName ?? "none"}).");
+                return;
+            }
+            var head = clone(sources, donor.PrefabName, Name) as VolumePump;
+            var kit = clone(sources, donorKit.PrefabName, KitName);
+            if (head == null || kit == null) return;
+            if (kit is Constructor single) single.BuildStructure = head;
+            else if (kit is MultiConstructor multi) multi.Constructables = new List<Structure> { head };
+            if (head.BuildStates != null && head.BuildStates.Count > 0 && head.BuildStates[0].Tool != null && kit is Item item)
+                head.BuildStates[0].Tool.ToolEntry = item;
+
+            Ports(head);
+            Switch(head);
+            Choice(head);
+            Unlit(head);
+            Art.Fountain(head, kit, sources, FountainArt.Button);
+            Sprinkler.AddSound(head, sources, FountainArt.Nozzle);
+            head.gameObject.AddComponent<FountainEffect>();
+            Plugin.Log.LogInfo($"[Gardens] Registered {Name} (from {donor.PrefabName}) and {KitName} (from {donorKit.PrefabName}).");
+        }
+
+        /// <summary>
+        /// The inlet on the -X face, one combined power and data port on the -Z face (so logic can switch it), no outlet. A
+        /// connection looks into the machine.
+        /// </summary>
+        private static void Ports(VolumePump head)
+        {
+            head.OpenEnds.RemoveAll(c => c.ConnectionRole == ConnectionRole.Output);
+            head.OutputConnection = null;
+            var electric = head.OpenEnds.Where(c => (c.ConnectionType & NetworkType.PowerAndData) != 0 && c.Transform != null).ToList();
+            var port = electric.FirstOrDefault(c => (c.ConnectionType & NetworkType.Power) != 0) ?? electric.FirstOrDefault();
+            if (port == null) Plugin.Log.LogError("[Gardens] The pump has no cable port: the fountain cannot be powered.");
+            else
+            {
+                head.OpenEnds.RemoveAll(c => c != port && electric.Contains(c));
+                port.ConnectionType = NetworkType.PowerAndData;
+                Place(port.Transform, FountainArt.Power, Vector3.forward);
+            }
+            foreach (var end in head.OpenEnds)
+                if (end.ConnectionType == NetworkType.PipeLiquid && end.Transform != null) Place(end.Transform, FountainArt.Inlet, Vector3.right);
+            Plugin.Log.LogInfo("[Gardens] Fountain ports: " + string.Join("; ", head.OpenEnds.Where(c => c.Transform != null)
+                .Select(c => $"{c.ConnectionType}/{c.ConnectionRole} at {head.transform.InverseTransformPoint(c.Transform.position):0.00}")) + ".");
+
+            void Place(Transform t, Vector3 at, Vector3 into)
+            {
+                t.position = head.transform.TransformPoint(at);
+                t.rotation = head.transform.rotation * Quaternion.LookRotation(into, Vector3.up);
+            }
+        }
+
+        /// <summary>
+        /// The centrepiece is the saved, networked "Mode" state, so logic can set it; by hand it takes a screwdriver on the
+        /// centrepiece.
+        /// </summary>
+        private static void Choice(VolumePump head)
+        {
+            var go = new GameObject("GardenCentrepiece");
+            go.layer = head.gameObject.layer;
+            go.transform.SetParent(head.transform, false);
+            var box = go.AddComponent<BoxCollider>();
+            // stands a little proud of the basin's box, or that would take every click
+            box.center = new Vector3(FountainArt.Nozzle.x, -0.06f + FountainArt.Lift, FountainArt.Nozzle.z);
+            box.size = new Vector3(0.3f, 0.16f, 0.3f);
+            head.Interactables.RemoveAll(i => i.Action == InteractableType.Mode || i.Action == InteractableType.Activate);
+            head.Interactables.Add(Sprinkler.State(head, InteractableType.Mode, box));
+            head.Interactables.Add(Sprinkler.State(head, InteractableType.Activate, null)); // frozen: see Fountain.Judge
+        }
+
+        /// <summary>
+        /// The pump lights its parts by swapping materials into places its own model has and ours does not, which threw as
+        /// the fountain was placed and left it half built: take those switchers off.
+        /// </summary>
+        private static void Unlit(VolumePump head)
+        {
+            foreach (var c in head.GetComponentsInChildren<Effects.MaterialChanger>(true)) UnityEngine.Object.DestroyImmediate(c);
+            foreach (var c in head.GetComponentsInChildren<Effects.StateMaterialChanger>(true)) UnityEngine.Object.DestroyImmediate(c);
+        }
+
+        /// <summary>The pump's own colliders give way to the basin's box and a click area on the on/off button.</summary>
+        private static void Switch(VolumePump head)
+        {
+            var ports = new HashSet<Collider>(head.OpenEnds.Where(c => c.Collider != null).Select(c => c.Collider));
+            foreach (var old in head.GetComponentsInChildren<Collider>(true))
+                if (!ports.Contains(old)) old.enabled = false;
+
+            Box("GardenBasin", new Vector3(0.25f, -0.14f + FountainArt.Lift, 0.25f), new Vector3(0.92f, 0.22f, 0.92f));
+            Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f, 0.32f));
+            var button = Box("GardenSwitch", FountainArt.Button, new Vector3(0.14f, 0.1f, 0.06f));
+            var onOff = head.Interactables.FirstOrDefault(i => i.Action == InteractableType.OnOff);
+            if (onOff != null) onOff.Collider = button;
+            else Plugin.Log.LogWarning("[Gardens] The pump has no on/off interactable: the fountain cannot be switched.");
+
+            BoxCollider Box(string name, Vector3 centre, Vector3 size)
+            {
+                var go = new GameObject(name);
+                go.layer = head.gameObject.layer;
+                go.transform.SetParent(head.transform, false);
+                var box = go.AddComponent<BoxCollider>();
+                box.center = centre;
+                box.size = size;
+                return box;
+            }
+        }
+
+        public static bool Is(Thing thing) => thing != null && thing.PrefabHash == Hash;
+
+        public static double Held(Thing head) => head.InternalAtmosphere?.TotalVolumeLiquids.ToDouble() ?? 0;
+
+        public static bool Running(Device head) => head.OnOff && head.Powered && Held(head) >= PumpNeedsLitres && !Frozen(head) && !Damaged(head);
+
+        /// <summary>Half health, taken by each freeze; it stays off until repaired, and a second freeze finishes it.</summary>
+        private const float FreezeDamage = 0.5f;
+
+        public static bool Damaged(Thing head) =>
+            head.IsBroken || (head.DamageState != null && head.DamageState.Total >= head.DamageState.MaxDamage * FreezeDamage - 0.01f);
+
+        /// <summary>
+        /// Frozen or not is decided by the host alone and kept in the "Activate" state, which is saved and sent to every player.
+        /// </summary>
+        public static bool Frozen(Thing head) => head.InteractActivate?.State == 1 && Held(head) > 0.01;
+
+        // the host's own note of its decision, as the state is only set a frame later: 0 not read back yet, 1 thawed, 2 frozen
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Thing, System.Runtime.CompilerServices.StrongBox<int>> Seen =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Thing, System.Runtime.CompilerServices.StrongBox<int>>();
+
+        /// <summary>
+        /// Once a tick on the host. Frozen at the liquid's own freezing point (the game's figure for whatever is in the basin);
+        /// once frozen it has to be 1 K above that to thaw, or evaporative cooling would flick it back and forth. Each fresh
+        /// freeze does its damage.
+        /// </summary>
+        private static bool Judge(Thing head, Atmosphere tank)
+        {
+            var water = tank.GasMixture; // a copy
+            double liquid = water.GetTotalMolesLiquids.ToDouble();
+            if (liquid <= 0.01) return false;
+            var flag = head.InteractActivate;
+            var seen = Seen.GetOrCreateValue(head);
+            if (seen.Value == 0) seen.Value = flag?.State == 1 ? 2 : 1;
+            bool was = seen.Value == 2;
+            if (was) water.RemoveEnergy(new MoleEnergy(water.HeatCapacity.ToDouble() * 1.0));
+            bool frozen = water.CheckForFreezing(Chemistry.ArmstrongLimit).GetTotalMolesLiquids.ToDouble() > liquid * 0.5;
+            if (frozen && !was && head.DamageState != null)
+                head.DamageState.Damage(ChangeDamageType.Increment, head.DamageState.MaxDamage * FreezeDamage, DamageUpdateType.Brute);
+            seen.Value = frozen ? 2 : 1;
+            if (flag != null && flag.State != (frozen ? 1 : 0)) OnServer.Interact(flag, frozen ? 1 : 0);
+            return frozen;
+        }
+
+        public static void Tick(VolumePump head)
+        {
+            var tank = head.InternalAtmosphere;
+            if (tank == null) return;
+
+            var pipe = head.InputNetwork?.Atmosphere;
+            double room = FillLitres - tank.TotalVolumeLiquids.ToDouble();
+            bool frozen = Judge(head, tank);
+            if (!frozen && pipe != null && room > 0.01 && pipe.GasMixture.GetTotalMolesLiquids > MoleQuantity.Zero)
+                AtmosphereHelper.MoveLiquidVolume(pipe, tank, new VolumeLitres(System.Math.Min(room, FillPerTick)));
+
+            bool gassy = pipe != null && pipe.GasMixture.GetTotalMolesGasses > MoleQuantity.Zero;
+            bool wet = tank.GasMixture.GetTotalMolesLiquids > MoleQuantity.Zero;
+            if (!gassy && !wet) return;
+            var air = AtmosphericsController.World.CloneGlobalAtmosphere(head.WorldGrid, 0L);
+            // gas caught in the liquid pipe bubbles out into the room, as far as the pipe is above the room's pressure
+            if (gassy) AtmosphereHelper.MoveToEqualize(pipe, air, VentPerTick, AtmosphereHelper.MatterState.Gas);
+            if (!wet) return;
+            AtmosphereHelper.Mix(tank, air, AtmosphereHelper.MatterState.Gas);
+
+            double day = OrbitalSimulation.GetDayLengthSeconds();
+            if (day <= 0) return;
+            Warm(tank, air, day);
+            if (!frozen) Evaporate(tank, air, (!frozen && Running(head) ? RunningTimes : 1.0) * StillLitresADay, day);
+        }
+
+        private static readonly PressurekPa VentPerTick = new PressurekPa(500.0);
+        /// <summary>Litres a game day from still water at 20 °C into dry air, and how much faster with the pump running.</summary>
+        private const double StillLitresADay = 3.0, RunningTimes = 1.5;
+        private const double MolesPerLitre = 55.5;
+        private static readonly TemperatureKelvin Reference = new TemperatureKelvin(293.15);
+        // still air over 0.6 m2 of water, about 10 W/m2K: per real second, so it is squeezed into the game's day as evaporation is
+        private const double WattsPerKelvin = 6.0;
+
+        /// <summary>The water and the room's air trade heat towards one temperature.</summary>
+        private static void Warm(Atmosphere tank, Atmosphere air, double day)
+        {
+            double difference = air.Temperature.ToDouble() - tank.Temperature.ToDouble();
+            if (air.Temperature.ToDouble() <= 0 || System.Math.Abs(difference) < 0.01) return;
+            double joules = WattsPerKelvin * (86400.0 / day) * difference * GameManager.GameTickSpeedSeconds;
+            air.GasMixture.TransferEnergyTo(ref tank.GasMixture, new MoleEnergy(joules)); // never past equal
+        }
+
+        /// <summary>
+        /// The game only evaporates water under a total pressure below its vapour pressure, so a basin in an ordinary room
+        /// would never lose any. The fountain does its own: the rate goes with how far the air's steam is short of the
+        /// vapour pressure at the water's temperature (the game's own water curve), so warm water goes faster and saturated
+        /// air takes none. The latent heat comes out of the water.
+        /// </summary>
+        private static void Evaporate(Atmosphere tank, Atmosphere air, double litresADay, double day)
+        {
+            double kelvin = air.Temperature.ToDouble();
+            if (kelvin <= 0) return;
+            double short_ = tank.GasMixture.Water.EvaporationPressureClamped(tank.Temperature).ToDouble() - air.PartialPressureSteam.ToDouble();
+            if (short_ <= 0) return; // saturated
+            double room = short_ * air.Volume.ToDouble() / (8.314 * kelvin); // kPa x L = J
+            litresADay *= short_ / tank.GasMixture.Water.EvaporationPressureClamped(Reference).ToDouble();
+            double moles = System.Math.Min(litresADay * MolesPerLitre * GameManager.GameTickSpeedSeconds / day,
+                System.Math.Min(room, tank.GasMixture.Water.Quantity.ToDouble()));
+            if (moles <= 0) return;
+
+            var water = tank.GasMixture.Water.Remove(new MoleQuantity(moles));
+            if (!water.IsValid) return;
+            var latent = new MoleEnergy(moles * tank.GasMixture.Water.LatentHeatOfVaporization());
+            var warmth = water.Energy * MoleHelper.EvaporationRatio(water.Type);
+            air.GasMixture.Add(new Mole(Chemistry.GasType.Steam, water.Quantity, warmth));
+            tank.GasMixture.RemoveEnergy(latent);
+        }
+
+        public static void MakeTank(Thing head)
+        {
+            if (Is(head) && !head.IsCursor && head.InternalAtmosphere == null)
+                head.InternalAtmosphere = new Atmosphere(head, new VolumeLitres(TankLitres), 0L);
+        }
+    }
+
+    [HarmonyPatch(typeof(Thing), nameof(Thing.InitInternalAtmosphere))]
+    internal static class FountainTankPatch
+    {
+        private static void Postfix(Thing __instance) => Fountain.MakeTank(__instance);
+    }
+
+    /// <summary>The game rebuilds a prefab's cells from its drawn shape after registration: give the basin its 2 x 2 again.</summary>
+    [HarmonyPatch(typeof(Structure), nameof(Structure.CachePrefabBounds))]
+    internal static class FountainCellsPatch
+    {
+        private static void Postfix(Structure __instance)
+        {
+            if (!Fountain.Is(__instance)) return;
+            __instance.Bounds = new Bounds(new Vector3(0.25f, 0f, 0.25f), new Vector3(1f, 0.5f, 1f));
+            __instance.GridBounds = new GridBounds(__instance);
+            Plugin.Log.LogInfo($"[Gardens] Fountain cells: {__instance.GridBounds._gridsSmall.Length} small.");
+        }
+    }
+
+    [HarmonyPatch(typeof(VolumePump), nameof(VolumePump.OnAtmosphericTick))]
+    internal static class FountainTickPatch
+    {
+        private static bool Prefix(VolumePump __instance)
+        {
+            if (!Fountain.Is(__instance)) return true;
+            Fountain.Tick(__instance);
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(VolumePump), nameof(VolumePump.GetUsedPower))]
+    internal static class FountainPowerPatch
+    {
+        private static void Postfix(VolumePump __instance, ref float __result)
+        {
+            if (Fountain.Is(__instance) && __result >= 0f) __result = __instance.OnOff && !Fountain.Frozen(__instance) && !Fountain.Damaged(__instance) ? Fountain.Watts : 0f;
+        }
+    }
+
+    [HarmonyPatch(typeof(VolumePump), nameof(VolumePump.UpdateAudio))]
+    internal static class FountainHumPatch
+    {
+        private static bool Prefix(VolumePump __instance) => !Fountain.Is(__instance); // no pipe pump's drone
+    }
+
+    [HarmonyPatch(typeof(DeviceInputOutput), nameof(DeviceInputOutput.AssessError))]
+    internal static class FountainErrorPatch
+    {
+        private static bool Prefix(DeviceInputOutput __instance) => !Fountain.Is(__instance); // it has no outlet on purpose
+    }
+
+    /// <summary>The pump calls itself broken for want of an outlet, which the fountain has none of.</summary>
+    [HarmonyPatch(typeof(DeviceInputOutput), "IsOperable", MethodType.Getter)]
+    internal static class FountainOperablePatch
+    {
+        private static bool Prefix(DeviceInputOutput __instance, ref bool __result)
+        {
+            if (!Fountain.Is(__instance)) return true;
+            __result = true;
+            return false;
+        }
+    }
+
+    [HarmonyPatch]
+    internal static class FountainTextPatch
+    {
+        private static MethodBase TargetMethod() => AccessTools.Method(typeof(VolumePump), "GetExtendedText");
+
+        private static void Postfix(object __instance, ref StringBuilder __result)
+        {
+            if (__instance is Thing thing && Fountain.Is(thing))
+                __result.AppendLine($"Water {Fountain.Held(thing):0} of {Fountain.FillLitres:0} L, {FountainCentre.Names[FountainCentre.Chosen(thing)]}{(Fountain.Frozen(thing) ? ", frozen" : "")}{(Fountain.Damaged(thing) ? ", damaged: repair with duct tape" : "")}");
+        }
+    }
+
+    /// <summary>The water lying in the basin, the bubbler over it and its sound.</summary>
+    public class FountainEffect : MonoBehaviour
+    {
+        private Device _self;
+        private Transform _water;
+        private Material _surface;
+        private readonly Matrix4x4[] _at = new Matrix4x4[1];
+        private readonly Vector4[] _tinted = new Vector4[1], _still = new Vector4[1];
+        private MaterialPropertyBlock _block;
+        private Color _liquid = new Color(0.2f, 0.4f, 0.8f, 0.5f);
+        private ParticleSystem _bubbles;
+        private bool _ownSound;
+        private int _centre = -1;
+        private ParticleSystem _ripples;
+        private static Material _ringMaterial;
+
+        private void Update()
+        {
+            if (_self == null) _self = GetComponent<Device>();
+            if (_self == null || _self.IsCursor || _self.ReferenceId == 0L) return;
+            // a save from before the outlet check was dropped can still carry the pump's error
+            if (GameManager.RunSimulation && _self.Error == 1) OnServer.Interact(_self.InteractError, 0);
+            if (GameManager.IsBatchMode) return; // a dedicated server has nobody to see or hear the rest
+            double held = Fountain.Held(_self);
+            bool running = Fountain.Running(_self);
+            var colour = new Color(0.8f, 0.9f, 1f, SprayEffect.DropAlpha);
+            var tank = _self.InternalAtmosphere;
+            if (tank != null && held > 0.01)
+            {
+                var liquid = Atmosphere.GetLiquidColor(tank.GasMixture);
+                if (!float.IsNaN(liquid.r + liquid.g + liquid.b)) { colour = SprayEffect.Drop(liquid); _liquid = liquid; }
+            }
+
+            Surface(held, colour);
+            int chosen = FountainCentre.Chosen(_self);
+            if (chosen != _centre)
+            {
+                _centre = chosen;
+                if (_bubbles != null) { Destroy(_bubbles.gameObject); _bubbles = null; _nextLook = 0f; }
+            }
+
+            if (_bubbles == null && running) _bubbles = Make();
+            if (_bubbles != null)
+            {
+                var main = _bubbles.main;
+                main.startColor = colour;
+                if (running && !_bubbles.isEmitting) _bubbles.Play();
+                else if (!running && _bubbles.isEmitting) _bubbles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
+            Ceiling();
+            Ripple(running, held);
+
+            var sound = _self.GetAudioEvent(Sprinkler.SoundHash);
+            if (sound == null) return;
+            if (!_ownSound) _ownSound = FountainSound.TryApply(sound);
+            sound.UpdatePlayState(running);
+            if (running) sound.SetVolumeMultiplier(0.7f);
+        }
+
+        private void Surface(double held, Color colour)
+        {
+            if (_water == null) _water = transform.Find(Art.WaterName);
+            if (_water == null) return;
+            var renderer = _water.GetComponent<MeshRenderer>();
+            renderer.enabled = held > 0.5;
+            if (!renderer.enabled) return;
+            float full = Mathf.Clamp01((float)(held / Fountain.FillLitres));
+            bool frozen = Fountain.Frozen(_self);
+            if (!frozen && RoomWater(Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), colour))
+            {
+                renderer.enabled = false;
+                return;
+            }
+            _water.localPosition = new Vector3(FountainArt.Nozzle.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full), FountainArt.Nozzle.z);
+            renderer.enabled = true;
+            if (_surface == null)
+            {
+                var droplets = SprayEffect.Droplets();
+                if (droplets == null) return;
+                _surface = new Material(droplets) { mainTexture = Texture2D.whiteTexture };
+                renderer.sharedMaterial = _surface;
+            }
+            // ice: a pale, nearly solid sheet (this shader doubles its tint)
+            var tint = frozen ? new Color(0.41f, 0.45f, 0.48f, 0.45f) : new Color(colour.r, colour.g, colour.b, 0.45f);
+            if (_surface.HasProperty("_Color")) _surface.SetColor("_Color", tint);
+            if (_surface.HasProperty("_TintColor")) _surface.SetColor("_TintColor", tint);
+        }
+
+        /// <summary>Rings on the water, spreading from the centrepiece and fading out before the basin's edge.</summary>
+        private void Ripple(bool running, double held)
+        {
+            if (_ripples == null)
+            {
+                if (!running) return;
+                _ripples = MakeRipples();
+                if (_ripples == null) return;
+            }
+            float full = Mathf.Clamp01((float)(held / Fountain.FillLitres));
+            _ripples.transform.localPosition = new Vector3(FountainArt.Nozzle.x, Mathf.Lerp(FountainArt.FloorY, FountainArt.FullY, full) + 0.004f, FountainArt.Nozzle.z);
+            if (running && !_ripples.isEmitting) _ripples.Play();
+            else if (!running && _ripples.isEmitting) _ripples.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        private ParticleSystem MakeRipples()
+        {
+            if (_ringMaterial == null)
+            {
+                var droplets = SprayEffect.Droplets();
+                if (droplets == null) return null;
+                _ringMaterial = new Material(droplets) { mainTexture = Ring() };
+            }
+            var go = new GameObject("GardenRipples");
+            go.layer = gameObject.layer;
+            go.transform.SetParent(transform, false);
+            var system = go.AddComponent<ParticleSystem>();
+            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = system.main;
+            main.loop = true;
+            main.playOnAwake = false;
+            main.startLifetime = 2.4f;
+            main.startSpeed = 0f;
+            main.startSize = FountainArt.Inside - 0.01f;
+            main.startColor = new Color(0.9f, 0.96f, 1f, 0.8f);
+            main.maxParticles = 12;
+            var emission = system.emission;
+            emission.rateOverTime = 1.6f;
+            var shape = system.shape;
+            shape.enabled = false;
+            var grow = system.sizeOverLifetime;
+            grow.enabled = true;
+            grow.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.12f, 1f, 1f));
+            var fade = system.colorOverLifetime;
+            fade.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.08f), new GradientAlphaKey(0f, 1f) });
+            fade.color = gradient;
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+            renderer.maxParticleSize = 10f; // or a ring seen close up is shrunk to half the screen
+            renderer.sharedMaterial = _ringMaterial;
+            return system;
+        }
+
+        /// <summary>A thin soft white circle, drawn here so that no picture file is needed.</summary>
+        private static Texture2D Ring()
+        {
+            const int n = 128;
+            var texture = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color[n * n];
+            float middle = (n - 1) * 0.5f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float r = Mathf.Sqrt((x - middle) * (x - middle) + (y - middle) * (y - middle)) / middle;
+                    pixels[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - Mathf.Abs(r - 0.93f) / 0.06f));
+                }
+            texture.SetPixels(pixels);
+            texture.Apply();
+            return texture;
+        }
+
+        private static readonly FieldInfo WaterMaterial = AccessTools.Field(typeof(LiquidSolver), "_waterMaterial");
+        private static readonly FieldInfo WaterMesh = AccessTools.Field(typeof(LiquidSolver), "_waterMesh");
+
+        /// <summary>
+        /// The water in the basin, drawn as the game draws water lying in a room (its own mesh and shader, a box filled to
+        /// the level). False if those cannot be had, and the plain sheet is shown instead.
+        /// </summary>
+        private bool RoomWater(float level, Color colour)
+        {
+            var solver = LiquidSolver.Instance;
+            var material = solver == null ? null : WaterMaterial?.GetValue(solver) as Material;
+            var mesh = solver == null ? null : WaterMesh?.GetValue(solver) as Mesh;
+            if (material == null || mesh == null) return false;
+            var size = new Vector3(FountainArt.Inside, Mathf.Max(0.005f, level - FountainArt.FloorY), FountainArt.Inside);
+            var centre = new Vector3(FountainArt.Nozzle.x, FountainArt.FloorY + size.y * 0.5f, FountainArt.Nozzle.z);
+            var own = mesh.bounds.size;
+            var scale = new Vector3(size.x / own.x, size.y / own.y, size.z / own.z);
+            _at[0] = transform.localToWorldMatrix * Matrix4x4.TRS(centre - Vector3.Scale(mesh.bounds.center, scale), Quaternion.identity, scale);
+            _tinted[0] = new Color(colour.r, colour.g, colour.b, _liquid.a);
+            if (_block == null) _block = new MaterialPropertyBlock();
+            _block.SetVectorArray("_Color", _tinted);
+            _block.SetVectorArray("_FlowDirection", _still);
+            Graphics.DrawMeshInstanced(mesh, 0, material, _at, 1, _block, UnityEngine.Rendering.ShadowCastingMode.Off, false);
+            return true;
+        }
+
+        private const float JetHeight = 0.35f;
+        private Transform _ceiling;
+        private float _nextLook;
+
+        /// <summary>
+        /// Drops end at whatever is overhead. A plane at its height, not collision with everything, or the fountain's own
+        /// click boxes round the nozzle would end every drop as it starts; a column in the middle of the basin meets no wall.
+        /// </summary>
+        private void Ceiling()
+        {
+            if (_bubbles == null || Time.time < _nextLook) return;
+            _nextLook = Time.time + 1f;
+            var collision = _bubbles.collision;
+            var from = transform.TransformPoint(FountainArt.JetTip + Vector3.up * 0.1f); // above its own boxes
+            if (!Physics.Raycast(from, Vector3.up, out var hit, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                collision.enabled = false;
+                return;
+            }
+            if (_ceiling == null)
+            {
+                _ceiling = new GameObject("GardenCeiling").transform;
+                _ceiling.SetParent(transform, false);
+            }
+            _ceiling.position = hit.point;
+            _ceiling.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.down);
+            collision.enabled = true;
+            collision.type = ParticleSystemCollisionType.Planes;
+            collision.SetPlane(0, _ceiling);
+            collision.lifetimeLoss = 1f;
+        }
+
+        private ParticleSystem Make()
+        {
+            var go = new GameObject("GardenBubbler");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = FountainArt.Nozzle;
+            go.transform.localRotation = Quaternion.LookRotation(Vector3.up);
+            var system = go.AddComponent<ParticleSystem>();
+            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = system.main;
+            main.loop = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.15f, 0.3f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 0.9f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.015f, 0.035f);
+            main.gravityModifier = 0.6f;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = 200;
+            var emission = system.emission;
+            emission.rateOverTime = 180f;
+            var shape = system.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 25f;
+            shape.radius = 0.03f;
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            var material = SprayEffect.Droplets();
+            if (material != null) renderer.sharedMaterial = material;
+            if (_centre != 0)
+            {
+                // one thin column, about 0.35 m high, falling back on itself
+                go.transform.localPosition = FountainArt.JetTip;
+                // full: the pump's one speed, so the height goes with the world's gravity (0.35 m in Earth's, 0.9 on Mars, 2 on the
+                // Moon). Low: throttled to reach 0.35 m anywhere. Either way the drops live as long as they take to fall back.
+                float g = Mathf.Max(1f, -Physics.gravity.y);
+                float speed = Mathf.Sqrt(2f * 9.81f * JetHeight);
+                if (_centre == FountainCentre.JetLow) speed = Mathf.Min(speed, Mathf.Sqrt(2f * g * JetHeight));
+                main.startSpeed = new ParticleSystem.MinMaxCurve(speed * 0.97f, speed * 1.03f);
+                main.startLifetime = 2f * speed / g;
+                main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.022f);
+                main.gravityModifier = 1f;
+                main.maxParticles = 1200;
+                emission.rateOverTime = 320f;
+                shape.angle = 2f;
+                shape.radius = 0.004f;
+                renderer.renderMode = ParticleSystemRenderMode.Stretch;
+                renderer.lengthScale = 2f;
+            }
+            return system;
+        }
+    }
+
+    /// <summary>How the water is set: 0 bubbler, 1 jet (low), 2 jet (full), as logic reads and writes Mode.</summary>
+    internal static class FountainCentre
+    {
+        public const int JetLow = 1, JetFull = 2;
+        public static readonly string[] Names = { "Bubbler", "Jet (low)", "Jet (full)" };
+
+        public static int Chosen(Thing head) => Mathf.Clamp(head.InteractMode?.State ?? 0, 0, Names.Length - 1);
+    }
+
+    /// <summary>The names logic and the tablet give the two Mode values.</summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.ModeStrings), MethodType.Getter)]
+    internal static class FountainModeNamesPatch
+    {
+        private static void Postfix(Thing __instance, ref string[] __result)
+        {
+            if (Fountain.Is(__instance)) __result = FountainCentre.Names;
+        }
+    }
+
+    /// <summary>"Activate" only holds whether it is frozen: logic neither reads nor writes it.</summary>
+    [HarmonyPatch]
+    internal static class FountainLogicPatch
+    {
+        private static IEnumerable<MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(Device), nameof(Device.CanLogicRead), new[] { typeof(LogicType) });
+            yield return AccessTools.Method(typeof(Device), nameof(Device.CanLogicWrite), new[] { typeof(LogicType) });
+        }
+
+        private static void Postfix(Device __instance, LogicType logicType, ref bool __result)
+        {
+            if (logicType == LogicType.Activate && Fountain.Is(__instance)) __result = false;
+        }
+    }
+
+    /// <summary>Duct tape mends it, asking and using what it does on a solar panel of the same damage.</summary>
+    [HarmonyPatch(typeof(Device), nameof(Device.AttackWith))]
+    internal static class FountainRepairPatch
+    {
+        private static bool Prefix(Device __instance, Attack attack, bool doAction, ref Thing.DelayedActionInstance __result)
+        {
+            if (!Fountain.Is(__instance) || !__instance.IsStructureCompleted || !(attack.SourceItem is DuctTape tape)) return true;
+            float amount = Mathf.Min(__instance.DamageState.TotalRatio, tape.Quantity);
+            __result = new Thing.DelayedActionInstance
+            {
+                Duration = amount * tape.GetRepairSpeed() * SolarPanel.RepairSpeedScale,
+                ActionMessage = "Patch fountain"
+            };
+            if (__instance.DamageState.TotalRatio <= float.Epsilon)
+                __result = __result.Fail(GameStrings.StructureIsNotDamaged, __instance.ToTooltip());
+            else if (doAction)
+                tape.Repair(__instance.ReferenceId, amount * attack.CompletedRatio);
+            return false;
+        }
+    }
+
+    /// <summary>A screwdriver on the centrepiece changes it over.</summary>
+    [HarmonyPatch(typeof(VolumePump), nameof(VolumePump.InteractWith))]
+    internal static class FountainCentrePatch
+    {
+        private static bool Prefix(VolumePump __instance, Interactable interactable, Interaction interaction, bool doAction, ref Thing.DelayedActionInstance __result)
+        {
+            if (!Fountain.Is(__instance) || interactable.Action != InteractableType.Mode) return true;
+            int next = (FountainCentre.Chosen(__instance) + 1) % FountainCentre.Names.Length;
+            __result = new Thing.DelayedActionInstance { Duration = 0f, ActionMessage = FountainCentre.Names[next] + " (screwdriver)" };
+            if (!(interaction.SourceSlot?.Get() is Screwdriver)) __result = __result.Fail();
+            else
+            {
+                if (doAction) OnServer.Interact(interactable, next);
+                __result = __result.Succeed();
+            }
+            return false;
+        }
+    }
+
+    /// <summary>Positions in the basin's own frame (origin: the centre of its first cell). Figures from the art pass.</summary>
+    internal static class FountainArt
+    {
+        public static readonly Vector3 Inlet = new Vector3(-0.5f, 0f, 0f);
+        public static readonly Vector3 Power = new Vector3(0f, 0f, -0.5f);
+        // The models are drawn with the floor at y -0.25, but the game's small grid points lie on the floor itself.
+        public const float Lift = 0.25f;
+        public static readonly Vector3 Button = new Vector3(0.5f, -0.1f + Lift, -0.24f);
+        public static readonly Vector3 Nozzle = new Vector3(0.25f, -0.03f + Lift, 0.25f);
+        public const float FloorY = -0.2f + Lift, FullY = -0.05f + Lift;
+        public const float Inside = 0.79f;
+        public static readonly Vector3 JetTip = new Vector3(0.25f, -0.02f + Lift, 0.25f);
+    }
+}

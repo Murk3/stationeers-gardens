@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Murk.Gardens</AssemblyName>
+    <RootNamespace>Murk.Gardens</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <StationeersDir Condition="'$(StationeersDir)' == ''">D:\SteamLibrary\steamapps\common\Stationeers</StationeersDir>
+    <Managed>$(StationeersDir)\rocketstation_Data\Managed</Managed>
+    <BepCore>$(StationeersDir)\BepInEx\core</BepCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Managed)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Managed)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Managed)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Managed)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(Managed)\UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(Managed)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UniTask"><HintPath>$(Managed)\UniTask.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(BepCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- dist/Gardens: DLL, About and GameData, ready to copy into the mods folder -->
+  <Target Name="Dist" AfterTargets="Build">
+    <ItemGroup>
+      <AboutFiles Include="$(MSBuildProjectDirectory)\About\**\*" />
+      <GameDataFiles Include="$(MSBuildProjectDirectory)\GameData\**\*" />
+      <ArtFiles Include="$(MSBuildProjectDirectory)\Art\out\Structures\*.obj;$(MSBuildProjectDirectory)\Art\out\Structures\*.png" />
+      <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Items\*.obj;$(MSBuildProjectDirectory)\Art\out\Items\*.png" />
+      <PlantFiles Include="$(MSBuildProjectDirectory)\Art\out\Plants\**\*.obj;$(MSBuildProjectDirectory)\Art\out\Plants\**\*.png" />
+      <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Sprinkler\ItemKit*.obj;$(MSBuildProjectDirectory)\Art\out\Sprinkler\ItemKit*.png" />
+      <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Fountain\ItemKit*.obj;$(MSBuildProjectDirectory)\Art\out\Fountain\ItemKit*.png" />
+      <FountainFiles Include="$(MSBuildProjectDirectory)\Art\out\Fountain\*.obj;$(MSBuildProjectDirectory)\Art\out\Fountain\*.png" />
+      <ArtFiles Include="$(MSBuildProjectDirectory)\Art\out\Screen\Screen*.obj;$(MSBuildProjectDirectory)\Art\out\Screen\Screen*.png;$(MSBuildProjectDirectory)\Art\out\Screen\StructureGarden*.png" />
+      <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Screen\ItemKit*.obj;$(MSBuildProjectDirectory)\Art\out\Screen\ItemKit*.png" />
+      <SoundFiles Include="$(MSBuildProjectDirectory)\Art\out\Sounds\*.ogg;$(MSBuildProjectDirectory)\Art\out\Sounds\*.txt" />
+      <SprinklerFiles Include="$(MSBuildProjectDirectory)\Art\out\Sprinkler\*.obj;$(MSBuildProjectDirectory)\Art\out\Sprinkler\*.png" />
+    </ItemGroup>
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\dist\Gardens" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens" />
+    <Copy SourceFiles="@(AboutFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\About" />
+    <Copy SourceFiles="@(GameDataFiles)" DestinationFiles="@(GameDataFiles->'$(MSBuildProjectDirectory)\dist\Gardens\GameData\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ArtFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Structures" />
+    <Copy SourceFiles="@(KitFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Items" />
+    <Copy SourceFiles="@(PlantFiles)" DestinationFiles="@(PlantFiles->'$(MSBuildProjectDirectory)\dist\Gardens\Art\Plants\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(SoundFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Sounds" />
+    <Copy SourceFiles="@(FountainFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Fountain" />
+    <Copy SourceFiles="@(SprinklerFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Sprinkler" />
+  </Target>
+
+</Project>

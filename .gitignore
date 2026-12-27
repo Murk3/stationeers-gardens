@@ -1,0 +1,6 @@
+# build output
+bin/
+obj/
+dist/
+# preview renders from the art pass (large; the models and textures in Art/out are tracked)
+Art/review/

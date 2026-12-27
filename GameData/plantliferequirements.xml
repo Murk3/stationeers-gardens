@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LifeRequirements Id="LifeRequirementsItemGardenBanana">
+        <LiquidPerTick Type="Water" Moles="0.00018"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="600" Invert="true"/>
+        <DarknessPerDay Base="300" Invert="true"/>
+        <GrowTemperatureC MidPoint="27" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenBananaPnN">
+        <LiquidPerTick Type="Water" Moles="0.0036"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="600" Invert="true"/>
+        <DarknessPerDay Base="300" Invert="true"/>
+        <GrowTemperatureC MidPoint="27" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenNasturtium">
+        <LiquidPerTick Type="Water" Moles="0.00006"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="300" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="18" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenNasturtiumPnN">
+        <LiquidPerTick Type="Water" Moles="0.00120"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="300" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="18" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenLemon">
+        <LiquidPerTick Type="Water" Moles="0.00012"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="600" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="22" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenLemonPnN">
+        <LiquidPerTick Type="Water" Moles="0.00240"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="600" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="22" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenBamboo">
+        <LiquidPerTick Type="Water" Moles="0.00018"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="300" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="25" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenBambooPnN">
+        <LiquidPerTick Type="Water" Moles="0.00360"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="1800"/>
+        <TimeUntilUndesiredGasDamage Base="300"/>
+        <UndesiredGasResistance Base="1"/>
+        <TimeUntilFrozenDamage Base="300"/>
+        <TimeUntilOverHeatedDamage Base="300"/>
+        <TimeUntilSuffocatedDamage Base="3600"/>
+        <TimeUntilLowPressureDamage Base="600"/>
+        <TimeUntilHighPressureDamage Base="600"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="300" Invert="true"/>
+        <DarknessPerDay Base="200" Invert="true"/>
+        <GrowTemperatureC MidPoint="25" CenterSize="10" LowSize="20" HighSize="20"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
+</GameData>
