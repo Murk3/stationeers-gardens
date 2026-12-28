@@ -356,6 +356,8 @@ namespace Murk.Gardens
             if (__instance.PrefabHash != Sprinkler.Hash && __instance.PrefabHash != Nozzle.Hash) return;
             __instance.Bounds = new Bounds(Vector3.zero, new Vector3(0.5f, 0.5f, 0.5f));
             __instance.GridBounds = new GridBounds(__instance);
+            // as the drain's own, the centre is up in the head (which cell it is in: see Cells)
+            __instance.Bounds.center = new Vector3(0f, 0.07f, 0f);
         }
     }
 

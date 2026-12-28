@@ -41,7 +41,7 @@ namespace Murk.Gardens
                 // a nozzle is running while water is coming out of it, and may be mounted any way up
                 bool nozzle = fountain.PrefabHash == Nozzle.Hash;
                 bool running = nozzle ? fountain.Activate == 1 : Fountain.Running(fountain);
-                var above = nozzle ? fountain.ThingTransformPosition + fountain.ThingTransform.up * 0.3f : fountain.Position + Vector3.up * 0.3f;
+                var above = nozzle ? fountain.ThingTransformPosition + fountain.ThingTransform.up * 0.3f + Vector3.up * 0.1f : fountain.Position + Vector3.up * 0.3f;
                 if (running && world.GetRoom(above) == room) { water = true; break; }
             }
             if (!water) return false;
