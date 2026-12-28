@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using Assets.Scripts;
+using Assets.Scripts.Sound;
 using Assets.Scripts.Atmospherics;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Pipes;
@@ -52,7 +53,8 @@ namespace Murk.Gardens
             public Vector2[] Outline;           // the water's edge about the middle; null for a square
             public Vector3[] Lilies;            // about the middle
             public float LowerRim, LowerHeight, UpperRim, UpperHeight, Finial; // the tiered bowls
-            public float Back => Size.y - 0.25f - Middle.z; // from the middle to the back edge
+            public float WallSide = 1f;         // which way along z the back edge and the spout's wall lie
+            public float Back => WallSide > 0f ? Size.y - 0.25f - Middle.z : Middle.z + 0.25f; // from the middle to it
         }
 
         private static readonly Vector3 SquareButton = FountainArt.Button, HousingButton = new Vector3(-0.085f, 0.25f, -0.252f);
@@ -99,39 +101,39 @@ namespace Murk.Gardens
             return Fit(shape, extra);
         }
 
-        // the front half of the large circle, its flat side at the back
+        // half the large circle, its flat side at the back (-Z) with the pump housing on it
         private static Shape Semi(Extra extra)
         {
             var shape = Sized(false, Name + "Semi", "Fountain_Semi_Basin", "Fountain_Semi_Water", 1.57f, 157);
-            shape.Middle = new Vector3(0.75f, 0f, 0.3f);
+            shape.Middle = new Vector3(0.75f, 0f, 0.2f);
             shape.StonesShift = shape.Middle - new Vector3(0.25f, 0f, 0.25f);
             shape.Size = new Vector2(2f, 1f);
             shape.Watts = 40f;
             shape.Kits = 2;
             shape.Inside = 0.69f;
             shape.Button = HousingButton;
-            // the flat side, 0.645 along z, and the curve about (0.75, 0.75), both seen from the middle
-            var centre = new Vector2(0f, 0.45f);
-            float flat = Mathf.Asin((0.75f - 0.645f) / 0.895f) * Mathf.Rad2Deg;
-            shape.Outline = Arc(centre, 0.895f, 180f + flat, 360f - flat, 24);
-            shape.Lilies = new[] { new Vector3(-0.45f, 0f, 0.1f), new Vector3(0.45f, 0f, 0.1f) };
+            shape.WallSide = -1f;
+            // the flat side, 0.105 past the curve's centre at (0.75, -0.25), both seen from the middle
+            float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
+            shape.Outline = Arc(new Vector2(0f, -0.45f), 0.895f, flat, 180f - flat, 24);
+            shape.Lilies = new[] { new Vector3(-0.45f, 0f, -0.1f), new Vector3(0.45f, 0f, -0.1f) };
             return Fit(shape, extra);
         }
 
-        // the front left quarter of the large circle, its flat sides at the back and right
+        // a quarter of the large circle, its right angle at the pump housing
         private static Shape Quarter()
         {
             var shape = Sized(false, Name + "Quarter", "Fountain_Quarter_Basin", "Fountain_Quarter_Water", 0.785f, 79);
-            shape.Middle = new Vector3(0.35f, 0f, 0.35f);
+            shape.Middle = new Vector3(0.23f, 0f, 0.23f);
             shape.StonesShift = shape.Middle - new Vector3(0.25f, 0f, 0.25f);
-            shape.Inside = 0.58f;
+            shape.Inside = 0.42f;
             shape.Button = HousingButton;
-            var centre = new Vector2(0.4f, 0.4f);
-            float flat = Mathf.Asin((0.75f - 0.645f) / 0.895f) * Mathf.Rad2Deg;
-            var edge = new List<Vector2> { new Vector2(0.295f, 0.295f) };
-            edge.AddRange(Arc(centre, 0.895f, 180f + flat, 270f - flat, 16));
+            shape.WallSide = -1f;
+            float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
+            var edge = new List<Vector2> { new Vector2(-0.375f, -0.375f) };
+            edge.AddRange(Arc(new Vector2(-0.48f, -0.48f), 0.895f, flat, 90f - flat, 16));
             shape.Outline = edge.ToArray();
-            shape.Lilies = new[] { new Vector3(0.15f, 0f, -0.15f) };
+            shape.Lilies = new[] { new Vector3(0.2f, 0f, -0.11f) };
             return Fit(shape, Extra.None);
         }
 
@@ -587,7 +589,23 @@ namespace Murk.Gardens
             if (sound == null) return;
             if (!_ownSound) _ownSound = FountainSound.TryApply(sound);
             sound.UpdatePlayState(running);
-            if (running) sound.SetVolumeMultiplier(0.7f);
+            if (running) Voice(sound);
+        }
+
+        // by setting (bubbler, low jet, full jet, bowls, spout): how loud, and how high
+        private static readonly float[] Loudness = { 0.8f, 0.85f, 1.15f, 1.1f, 1.05f }, Height = { 1f, 1.07f, 1.02f, 0.96f, 0.9f };
+
+        /// <summary>
+        /// More water sounds a little louder and deeper; a fine jet higher, a heavy pour lower. Each fountain is also tuned a
+        /// few per cent apart, so that several together do not sound like one recording.
+        /// </summary>
+        private void Voice(GameAudioEvent sound)
+        {
+            int setting = FountainCentre.Chosen(_self);
+            if (setting == FountainCentre.Spout && _wall == null) setting = FountainCentre.Bubbler;
+            float apart = 1f + ((int)(_self.ReferenceId * 7919L % 101L) - 50) * 0.0008f; // up to 4 % either way
+            sound.SetVolumeMultiplier(Mathf.Clamp01(0.7f * Mathf.Pow(_shape.Area, 0.2f) * Loudness[setting]));
+            sound.SetPitchMultiplier(Mathf.Pow(_shape.Area, -0.1f) * Height[setting] * apart);
         }
 
         private void Surface(double held, Color colour)
@@ -869,10 +887,10 @@ namespace Murk.Gardens
 
         private const float SpoutHeight = 0.65f, SpoutReach = 0.16f;
         // the model's mouth points 20 degrees below level, out from the wall
-        private static readonly Vector3 SpoutWay = new Vector3(0f, -0.342f, -0.940f);
+        private Vector3 SpoutWay => new Vector3(0f, -0.342f, -0.940f * _shape.WallSide);
 
         /// <summary>Seconds a drop takes from the spout to the water, already heading down as it leaves.</summary>
-        private static float SpoutFall(float drop)
+        private float SpoutFall(float drop)
         {
             float down = -SpoutWay.y * Flows.SpoutSpeed, gravity = Flows.Gravity;
             return (Mathf.Sqrt(down * down + 2f * gravity * Mathf.Max(0.02f, drop)) - down) / gravity;
@@ -880,7 +898,7 @@ namespace Murk.Gardens
 
         public bool HasWall => _wall != null;
 
-        private Vector3 SpoutMouth() => _wall.Value + new Vector3(0f, 0f, -SpoutReach);
+        private Vector3 SpoutMouth() => _wall.Value + new Vector3(0f, 0f, -SpoutReach * _shape.WallSide);
 
         /// <summary>The wall spout needs a wall (or frame) just behind the basin, on the side away from the switch; without one it bubbles.</summary>
         private void LookForWall()
@@ -890,7 +908,7 @@ namespace Murk.Gardens
             var from = transform.TransformPoint(new Vector3(_shape.Middle.x, SpoutHeight, _shape.Middle.z));
             float best = float.MaxValue;
             _wall = null;
-            foreach (var hit in Physics.RaycastAll(from, transform.forward, _shape.Back + 0.35f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            foreach (var hit in Physics.RaycastAll(from, transform.forward * _shape.WallSide, _shape.Back + 0.35f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (hit.distance >= best || hit.collider.GetComponentInParent<LargeStructure>() == null) continue;
                 best = hit.distance;
@@ -915,7 +933,7 @@ namespace Murk.Gardens
             else if (_centre == FountainCentre.Spout && _wall != null)
             {
                 if (_spout == null) _spout = Art.FountainModel("Fountain_Spout", 0f);
-                if (_spout != null) Graphics.DrawMesh(_spout, transform.localToWorldMatrix * Matrix4x4.Translate(_wall.Value), _lit, gameObject.layer);
+                if (_spout != null) Graphics.DrawMesh(_spout, transform.localToWorldMatrix * Matrix4x4.TRS(_wall.Value, Quaternion.Euler(0f, _shape.WallSide > 0f ? 0f : 180f, 0f), Vector3.one), _lit, gameObject.layer);
             }
         }
 
