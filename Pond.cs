@@ -37,10 +37,6 @@ namespace Murk.Gardens
             _feed = feed;
         }
 
-        private static Vector3[] Places(Fountain.Shape shape) => shape == Fountain.Large
-            ? new[] { new Vector3(0.55f, 0f, 0.55f), new Vector3(-0.55f, 0f, 0.55f), new Vector3(0.55f, 0f, -0.55f), new Vector3(-0.55f, 0f, -0.55f) }
-            : new[] { new Vector3(0.19f, 0f, 0.19f) };
-
         /// <summary>Gives the fountain prefab its slots and their click areas at the water's surface.</summary>
         public static void AddSlots(Structure piece, Fountain.Shape shape, List<Thing> sources)
         {
@@ -51,9 +47,9 @@ namespace Murk.Gardens
                 Plugin.Log.LogError("[Gardens] No planter to copy slots from: no water lilies.");
                 return;
             }
-            foreach (var offset in Places(shape))
+            foreach (var offset in shape.Lilies)
             {
-                var at = new Vector3(shape.Centre.x + offset.x, FountainArt.FullY, shape.Centre.z + offset.z);
+                var at = new Vector3(shape.Middle.x + offset.x, FountainArt.FullY, shape.Middle.z + offset.z);
                 var holder = new GameObject("GardenLily");
                 holder.layer = piece.gameObject.layer;
                 holder.transform.SetParent(piece.transform, false);

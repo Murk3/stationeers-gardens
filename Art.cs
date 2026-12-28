@@ -153,7 +153,7 @@ namespace Murk.Gardens
             return mesh;
         }
 
-        public static void Fountain(Structure head, Thing kit, List<Thing> sources, Vector3 buttonAt, Fountain.Shape shape)
+        public static void Fountain(Structure head, Thing kit, List<Thing> sources, Fountain.Shape shape)
         {
             var folder = Path.Combine(Path.GetDirectoryName(Folder), "Fountain");
             var basin = Path.Combine(folder, shape.Basin + ".obj");
@@ -182,11 +182,12 @@ namespace Murk.Gardens
                 placed = true;
             }
 
-            Part("GardenButton", Path.Combine(folder, "Fountain_Button.obj"), buttonAt, palette);
+            Part("GardenButton", Path.Combine(folder, "Fountain_Button.obj"), shape.Button, palette);
             // the stones and nozzle stay as they are whichever way the water is set
             var centre = new GameObject("GardenCentre");
             centre.layer = head.gameObject.layer;
             centre.transform.SetParent(root, false);
+            centre.transform.localPosition = shape.StonesShift;
             centre.AddComponent<MeshFilter>().sharedMesh = FountainModel(shape.Stones, FountainArt.Lift);
             centre.AddComponent<MeshRenderer>().sharedMaterial = palette;
             var water = Part(WaterName, Path.Combine(folder, shape.Water + ".obj"), Vector3.zero, palette);

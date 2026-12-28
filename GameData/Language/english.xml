@@ -67,7 +67,7 @@
 		<RecordThing>
 			<Key>StructureGardenFountain</Key>
 			<Value>Garden Fountain (Small)</Value>
-			<Description>A 1 m basin with a bubbler, a jet (low or full), tiered bowls or a wall spout: change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet, 3 bowls, 4 spout) from logic. The spout needs a wall behind the basin, on the side away from the switch. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off. Running in a room with four living plants it makes a refuge: being dirty takes no mood there, and mood comes back.</Description>
+			<Description>A 1 m basin with a bubbler or a jet (low or full): change between them with a screwdriver on the centrepiece, or set Mode (0 bubbler, 1 low jet, 2 full jet) from logic. Other shapes, tiered bowls and wall spouts are chosen with the mouse wheel when building. The full jet goes higher where gravity is weaker. It fills itself from a liquid pipe to 100 litres. The pump draws 10 W and needs at least 20 litres. Water evaporates into the room, faster when warm, in dry air or while it runs; the water trades heat with the air. Gas caught in its pipe bubbles out into the room. Freezing stops it and takes half its health: it stays off until repaired with duct tape, and a second freeze unrepaired destroys it. Its cable port carries data too, so logic can switch it on and off. Running in a room with four living plants it makes a refuge: being dirty takes no mood there, and mood comes back.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>StructureGardenFountainLarge</Key>
@@ -328,6 +328,61 @@
 			<Key>SeedBag_GardenWaterLily</Key>
 			<Value>Water Lily Seeds</Value>
 			<Description>Grow a {THING:ItemGardenWaterLily}.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainTiered</Key>
+			<Value>Garden Fountain, Tiered</Value>
+			<Description>Fill it from a liquid pipe and give it power. Its bowls are built in.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainLargeTiered</Key>
+			<Value>Large Garden Fountain, Tiered</Value>
+			<Description>Fill it from a liquid pipe and give it power. Its bowls are built in.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainSpout</Key>
+			<Value>Garden Fountain, Wall Spout</Value>
+			<Description>Fill it from a liquid pipe and give it power. Build it with its back to a wall for the spout to run; without one it bubbles.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainLargeSpout</Key>
+			<Value>Large Garden Fountain, Wall Spout</Value>
+			<Description>Fill it from a liquid pipe and give it power. Build it with its back to a wall for the spout to run; without one it bubbles.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainRound</Key>
+			<Value>Round Garden Fountain</Value>
+			<Description>Fill it from a liquid pipe and give it power. A screwdriver on the nozzle changes the water: bubbler, low jet or full jet.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainRoundLarge</Key>
+			<Value>Large Round Garden Fountain</Value>
+			<Description>Fill it from a liquid pipe and give it power. A screwdriver on the nozzle changes the water: bubbler, low jet or full jet.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainRoundTiered</Key>
+			<Value>Round Garden Fountain, Tiered</Value>
+			<Description>Fill it from a liquid pipe and give it power. Its bowls are built in.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainRoundLargeTiered</Key>
+			<Value>Large Round Garden Fountain, Tiered</Value>
+			<Description>Fill it from a liquid pipe and give it power. Its bowls are built in.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainSemi</Key>
+			<Value>Semicircle Garden Fountain</Value>
+			<Description>Fill it from a liquid pipe and give it power. A screwdriver on the nozzle changes the water: bubbler, low jet or full jet.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainSemiSpout</Key>
+			<Value>Semicircle Garden Fountain, Wall Spout</Value>
+			<Description>Fill it from a liquid pipe and give it power. Build it with its back to a wall for the spout to run; without one it bubbles.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenFountainQuarter</Key>
+			<Value>Quarter Circle Garden Fountain</Value>
+			<Description>Fill it from a liquid pipe and give it power. A screwdriver on the nozzle changes the water: bubbler, low jet or full jet.</Description>
 		</RecordThing>
 	</Things>
 	<Interface>
