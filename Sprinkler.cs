@@ -347,16 +347,30 @@ namespace Murk.Gardens
         }
     }
 
+    /// <summary>The raised head reaches past its cell: it still claims only the pipe's own.</summary>
+    [HarmonyPatch(typeof(Structure), nameof(Structure.CachePrefabBounds))]
+    internal static class SprinklerCellPatch
+    {
+        private static void Postfix(Structure __instance)
+        {
+            if (__instance.PrefabHash != Sprinkler.Hash && __instance.PrefabHash != Nozzle.Hash) return;
+            __instance.Bounds = new Bounds(Vector3.zero, new Vector3(0.5f, 0.5f, 0.5f));
+            __instance.GridBounds = new GridBounds(__instance);
+        }
+    }
+
     /// <summary>Where the art pass put the dial and the nozzle, in the head's own frame.</summary>
     internal static class SprinklerArt
     {
-        public static readonly Vector3 Knob = new Vector3(0.136f, 0.075f, 0f);
+        // the head stands this far up on a short riser, so that a floor laid round the pipe does not cover its dial
+        public const float Riser = 0.13f;
+        public static readonly Vector3 Knob = new Vector3(0.136f, 0.075f + Riser, 0f);
         /// <summary>The knob's turn about its axis for off, 1, 5 and 20 litres, pointing at the marks on the housing.</summary>
         public static readonly float[] KnobAngles = { -60f, -20f, 20f, 60f };
         // The click area reaches just past the head's own box (x 0.166), or the box would take every click.
-        public static readonly Vector3 DialCentre = new Vector3(0.158f, 0.075f, 0f);
+        public static readonly Vector3 DialCentre = new Vector3(0.158f, 0.075f + Riser, 0f);
         public static readonly Vector3 DialSize = new Vector3(0.046f, 0.1f, 0.1f);
-        public static readonly Vector3 Nozzle = new Vector3(0f, 0.25f, 0f);
+        public static readonly Vector3 Nozzle = new Vector3(0f, 0.25f + Riser, 0f);
         public static readonly Vector3 SprayDirection = Vector3.up;
     }
 }

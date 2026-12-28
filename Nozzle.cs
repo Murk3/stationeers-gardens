@@ -131,7 +131,7 @@ namespace Murk.Gardens
                 if (!on) return;
                 var mouth = SprinklerArt.Nozzle + Vector3.up * 0.03f; // just clear of the fitting's own collider
                 _flow = _shape == 0 ? Flows.Bubble(transform, mouth)
-                    : _shape == 3 ? Flows.Spout(transform, mouth, Vector3.left, Flows.FallTime(0.5f)) // away from the dial
+                    : _shape == 3 ? Flows.Spout(transform, mouth, Vector3.left, Flows.FallTime(0.63f)) // away from the dial
                     : Flows.Jet(transform, mouth, _shape == 1);
                 Flows.Collide(_flow);
             }

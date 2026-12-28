@@ -111,6 +111,20 @@ namespace Murk.Gardens
                 drawn++;
             }
 
+            // the drain's own box stays low round the pipe: the raised head gets one of its own, to be pointed at and taken down
+            var raised = mesh.vertices.Where(v => v.y > SprinklerArt.Riser).ToArray();
+            if (raised.Length > 0)
+            {
+                var bounds = new Bounds(raised[0], Vector3.zero);
+                foreach (var v in raised) bounds.Encapsulate(v);
+                var top = new GameObject("GardenHead");
+                top.layer = head.gameObject.layer;
+                top.transform.SetParent(root, false);
+                var box = top.AddComponent<BoxCollider>();
+                box.center = bounds.center;
+                box.size = bounds.size;
+            }
+
             var knob = new GameObject(KnobName);
             knob.layer = head.gameObject.layer;
             knob.transform.SetParent(root, false);
