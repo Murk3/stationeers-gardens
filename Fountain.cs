@@ -112,8 +112,8 @@ namespace Murk.Gardens
             shape.Kits = 2;
             shape.Inside = 0.69f;
             shape.WallSide = -1f;
-            // the flat side, 0.105 past the curve's centre at (0.75, -0.25), both seen from the middle
-            float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
+            // the flat side, 0.091 past the curve's centre at (0.75, -0.25), both seen from the middle
+            float flat = Mathf.Asin(0.091f / 0.895f) * Mathf.Rad2Deg;
             shape.Outline = Arc(new Vector2(0f, -0.45f), 0.895f, flat, 180f - flat, 24);
             shape.Lilies = new[] { new Vector3(-0.45f, 0f, -0.1f), new Vector3(0.45f, 0f, -0.1f) };
             return Fit(shape, extra);
@@ -127,8 +127,8 @@ namespace Murk.Gardens
             shape.StonesShift = shape.Middle - new Vector3(0.25f, 0f, 0.25f);
             shape.Inside = 0.42f;
             shape.WallSide = -1f;
-            float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
-            var edge = new List<Vector2> { new Vector2(-0.375f, -0.375f) };
+            float flat = Mathf.Asin(0.091f / 0.895f) * Mathf.Rad2Deg;
+            var edge = new List<Vector2> { new Vector2(-0.389f, -0.389f) };
             edge.AddRange(Arc(new Vector2(-0.48f, -0.48f), 0.895f, flat, 90f - flat, 16));
             shape.Outline = edge.ToArray();
             shape.Lilies = new[] { new Vector3(0.2f, 0f, -0.11f) };
