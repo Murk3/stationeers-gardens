@@ -294,7 +294,7 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenPetunia"/>
     </CustomSeed>
-    <CustomPlant Name="ItemGardenSunflower" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenSunflower">
+    <CustomPlant Name="ItemGardenSunflower" StackQuantityMax="20" HarvestQuantityMax="8" Nutrition="1" LifeRequirementsId="LifeRequirementsItemGardenSunflower">
         <Mesh Path="Art/Plants/Sunflower/ItemSunflower.obj"/>
         <Texture Path="Art/Plants/Sunflower/ItemSunflower_Dif.png"/>
         <Thumbnail Path="Art/Plants/Sunflower/ItemSunflower_Thumb.png"/>

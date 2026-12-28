@@ -247,6 +247,53 @@ namespace Murk.Gardens
             return null;
         }
 
+        public static bool HasStructureModel(string model) => File.Exists(Path.Combine(Folder, model + ".obj"));
+
+        /// <summary>A garden ornament: one model in one material over the copied table, with its own box, ghost and icon.</summary>
+        public static void Ornament(Structure piece, string model, Material material)
+        {
+            var mesh = ReadObj(Path.Combine(Folder, model + ".obj"), model);
+            mesh.RecalculateTangents();
+            var root = piece.transform;
+            // the table's material changers would fight ours, and throw when the piece is placed
+            foreach (var changer in piece.GetComponentsInChildren<Component>(true).Where(c => c != null && c.GetType().Name.Contains("MaterialChanger")).ToList())
+                UnityEngine.Object.DestroyImmediate(changer);
+            var filters = piece.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null).ToList();
+            foreach (var mf in filters)
+            {
+                var copy = UnityEngine.Object.Instantiate(mesh);
+                copy.name = model;
+                copy.vertices = mesh.vertices.Select(v => mf.transform.InverseTransformPoint(root.TransformPoint(v))).ToArray();
+                copy.RecalculateBounds();
+                copy.RecalculateTangents();
+                mf.sharedMesh = copy;
+                var renderer = mf.GetComponent<MeshRenderer>();
+                if (renderer != null) renderer.sharedMaterials = new[] { material };
+            }
+            foreach (var old in piece.GetComponentsInChildren<Collider>(true))
+            {
+                if (old.isTrigger) continue;
+                var go = old.gameObject;
+                var physics = old.sharedMaterial;
+                var corners = mesh.vertices.Select(v => go.transform.InverseTransformPoint(root.TransformPoint(v))).ToArray();
+                var bounds = new Bounds(corners[0], Vector3.zero);
+                foreach (var v in corners) bounds.Encapsulate(v);
+                UnityEngine.Object.DestroyImmediate(old);
+                var box = go.AddComponent<BoxCollider>();
+                box.center = bounds.center; box.size = bounds.size; box.sharedMaterial = physics;
+            }
+            Preview(piece, mesh);
+            var icon = Path.Combine(Folder, model + ".png");
+            if (File.Exists(icon))
+            {
+                var tex = Load(icon, false);
+                var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                piece.Thumbnail = sprite;
+                if (piece.Thumbnails != null)
+                    for (int i = 0; i < piece.Thumbnails.Length; i++) piece.Thumbnails[i] = sprite;
+            }
+        }
+
         /// <summary>The bamboo screen's model, texture, preview and icon over the copied cladding.</summary>
         public static void Screen(Structure piece)
         {

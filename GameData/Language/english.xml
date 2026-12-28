@@ -141,13 +141,13 @@
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenSunflower</Key>
-			<Value>Sunflower</Value>
-			<Description>Tall, with a broad yellow head.</Description>
+			<Value>Sunflower Kernels</Value>
+			<Description>Tall, with a broad yellow head. Its kernels can be eaten or planted.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>SeedBag_GardenSunflower</Key>
 			<Value>Sunflower Seeds</Value>
-			<Description>Grow a {THING:ItemGardenSunflower}.</Description>
+			<Description>Grow sunflowers. Their kernels can be eaten or planted.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenBasil</Key>
@@ -188,6 +188,116 @@
 			<Key>ItemKitGardenScreen</Key>
 			<Value>Kit (Bamboo Screen)</Value>
 			<Description>Puts up a frame on a wall face. Add 4 {THING:ItemGardenBamboo} by hand.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenOrnament</Key>
+			<Value>Kit (Garden Ornament)</Value>
+			<Description>A matt ornament, chosen with the mouse wheel. It can be spray painted once placed.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemKitGardenGazeOrnament</Key>
+			<Value>Kit (Gaze Ornament)</Value>
+			<Description>A polished silver ornament, chosen with the mouse wheel.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentBallSmall</Key>
+			<Value>Ornament (Small Ball)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeBallSmall</Key>
+			<Value>Gaze Ornament (Small Ball)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentBallMedium</Key>
+			<Value>Ornament (Medium Ball)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeBallMedium</Key>
+			<Value>Gaze Ornament (Medium Ball)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentBallLarge</Key>
+			<Value>Ornament (Large Ball)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeBallLarge</Key>
+			<Value>Gaze Ornament (Large Ball)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentDodecahedron</Key>
+			<Value>Ornament (Twelve-sided Solid)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeDodecahedron</Key>
+			<Value>Gaze Ornament (Twelve-sided Solid)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentFaceted</Key>
+			<Value>Ornament (Faceted Ball)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeFaceted</Key>
+			<Value>Gaze Ornament (Faceted Ball)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentCube</Key>
+			<Value>Ornament (Cube)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeCube</Key>
+			<Value>Gaze Ornament (Cube)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentCubes</Key>
+			<Value>Ornament (Stacked Cubes)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeCubes</Key>
+			<Value>Gaze Ornament (Stacked Cubes)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentFrames</Key>
+			<Value>Ornament (Nested Frames)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeFrames</Key>
+			<Value>Gaze Ornament (Nested Frames)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentRing</Key>
+			<Value>Ornament (Twisted Ring)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeRing</Key>
+			<Value>Gaze Ornament (Twisted Ring)</Value>
+			<Description>A garden ornament in polished silver.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenOrnamentMonolith</Key>
+			<Value>Ornament (Pierced Monolith)</Value>
+			<Description>A garden ornament. It takes spray paint.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>StructureGardenGazeMonolith</Key>
+			<Value>Gaze Ornament (Pierced Monolith)</Value>
+			<Description>A garden ornament in polished silver.</Description>
 		</RecordThing>
 	</Things>
 	<Interface>

@@ -46,6 +46,8 @@ namespace Murk.Gardens
             Timing.Mark("fountain");
             Screen.Register(sources, (list, from, to) => Clone<Thing>(list, from, to)); // needs no gravel either
             Timing.Mark("screen");
+            Ornaments.Register(sources, (list, from, to) => Clone<Thing>(list, from, to));
+            Timing.Mark("ornaments");
 
             if (!RegolithLink.Installed)
             {

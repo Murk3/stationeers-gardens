@@ -35,5 +35,21 @@
         <Copper>3</Copper>
       </Recipe>
     </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKitGardenOrnament</PrefabName>
+      <Recipe>
+        <Time>10</Time>
+        <Energy>500</Energy>
+        <Iron>10</Iron>
+      </Recipe>
+    </RecipeData>
+    <RecipeData>
+      <PrefabName>ItemKitGardenGazeOrnament</PrefabName>
+      <Recipe>
+        <Time>10</Time>
+        <Energy>500</Energy>
+        <Silver>50</Silver>
+      </Recipe>
+    </RecipeData>
   </AutolatheRecipes>
 </GameData>
