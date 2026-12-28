@@ -72,7 +72,7 @@
 		<RecordThing>
 			<Key>StructureGardenFountainLarge</Key>
 			<Value>Garden Fountain (Large)</Value>
-			<Description>A 2 m basin holding 400 litres, built from three fountain kits. Its pump draws 80 W and needs at least 80 litres. It is set and looked after as {THING:StructureGardenFountain} is.</Description>
+			<Description>A large basin holding 400 litres, built from three fountain kits, that just fits between the walls of one room cell. Its pump draws 80 W and needs at least 80 litres. It is set and looked after as {THING:StructureGardenFountain} is.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemKitGardenFountain</Key>

@@ -61,17 +61,17 @@ namespace Murk.Gardens
         private static readonly Vector3[] OneLily = { new Vector3(0.19f, 0f, 0.19f) };
         private static readonly Vector3[] FourLilies = { new Vector3(0.55f, 0f, 0.55f), new Vector3(-0.55f, 0f, 0.55f), new Vector3(0.55f, 0f, -0.55f), new Vector3(-0.55f, 0f, -0.55f) };
         private static readonly Vector3[] RoundOneLily = { new Vector3(0.14f, 0f, 0.14f) };
-        private static readonly Vector3[] RoundFourLilies = { new Vector3(0.45f, 0f, 0.45f), new Vector3(-0.45f, 0f, 0.45f), new Vector3(0.45f, 0f, -0.45f), new Vector3(-0.45f, 0f, -0.45f) };
+        private static readonly Vector3[] RoundFourLilies = { new Vector3(0.4f, 0f, 0.4f), new Vector3(-0.4f, 0f, 0.4f), new Vector3(0.4f, 0f, -0.4f), new Vector3(-0.4f, 0f, -0.4f) };
 
         // a size's pump and bowls, at a given area of water; depth is the same in all of them, so litres go with area
         private static Shape Sized(bool large, string name, string basin, string water, float area, double fill) => new Shape
         {
             Name = name, Basin = basin, Water = water, Area = area, Fill = fill, Tank = fill * 1.25, Needs = fill * 0.2,
             Stones = large ? "Fountain_Large_Bubbler" : "Fountain_Bubbler", Bowls = large ? "Fountain_Large_Bowls" : "Fountain_Bowls",
-            Middle = large ? new Vector3(0.75f, 0f, 0.75f) : new Vector3(0.25f, 0f, 0.25f), Size = large ? new Vector2(2f, 2f) : new Vector2(1f, 1f),
+            Middle = large ? new Vector3(0.5f, 0f, 0.5f) : new Vector3(0.25f, 0f, 0.25f), Size = large ? new Vector2(1.5f, 1.5f) : new Vector2(1f, 1f), // the cells claimed: the large basins run into the walls past them
             Watts = large ? 80f : 10f, Kits = large ? KitsForLarge : 1, Button = SquareButton, Lilies = large ? FourLilies : OneLily,
-            LowerRim = large ? 0.34f : 0.18f, LowerHeight = large ? 0.45f : 0.36f, UpperRim = large ? 0.20f : 0.10f,
-            UpperHeight = large ? 0.72f : 0.52f, Finial = large ? 0.80f : 0.58f
+            LowerRim = large ? 0.34f : 0.18f, LowerHeight = large ? 0.55f : 0.46f, UpperRim = large ? 0.20f : 0.10f,
+            UpperHeight = large ? 0.82f : 0.62f, Finial = large ? 0.90f : 0.68f
         };
 
         private static Shape Fit(Shape shape, Extra extra)
@@ -85,7 +85,7 @@ namespace Murk.Gardens
         {
             var shape = large ? Sized(true, LargeName, "Fountain_Large_Basin", "Fountain_Large_Water", 4f, 400)
                               : Sized(false, Name, "Fountain_Basin", "Fountain_Water", 1f, 100);
-            shape.Inside = large ? 1.79f : 0.79f;
+            shape.Inside = large ? 1.57f : 0.79f;
             shape.WallSide = -1f; // the pump is the back: the spout hangs on that side
             return Fit(shape, extra);
         }
@@ -94,7 +94,7 @@ namespace Murk.Gardens
         {
             var shape = large ? Sized(true, Name + "RoundLarge", "Fountain_Round_Large_Basin", "Fountain_Round_Large_Water", 3.14f, 314)
                               : Sized(false, Name + "Round", "Fountain_Round_Basin", "Fountain_Round_Water", 0.785f, 79);
-            float inner = large ? 0.895f : 0.395f;
+            float inner = large ? 0.785f : 0.395f;
             shape.Inside = inner * 2f;
             shape.Outline = Arc(Vector2.zero, inner, 0f, 360f, 40);
             shape.Lilies = large ? RoundFourLilies : RoundOneLily;
@@ -105,16 +105,16 @@ namespace Murk.Gardens
         private static Shape Semi(Extra extra)
         {
             var shape = Sized(false, Name + "Semi", "Fountain_Semi_Basin", "Fountain_Semi_Water", 1.57f, 157);
-            shape.Middle = new Vector3(0.75f, 0f, 0.2f);
+            shape.Middle = new Vector3(0.5f, 0f, 0.05f);
             shape.StonesShift = shape.Middle - new Vector3(0.25f, 0f, 0.25f);
-            shape.Size = new Vector2(2f, 1f);
+            shape.Size = new Vector2(1.5f, 1f);
             shape.Watts = 40f;
             shape.Kits = 2;
-            shape.Inside = 0.69f;
+            shape.Inside = 0.65f;
             shape.WallSide = -1f;
-            // the flat side, 0.091 past the curve's centre at (0.75, -0.25), both seen from the middle
-            float flat = Mathf.Asin(0.091f / 0.895f) * Mathf.Rad2Deg;
-            shape.Outline = Arc(new Vector2(0f, -0.45f), 0.895f, flat, 180f - flat, 24);
+            // the flat side, 0.09 past the curve's centre at (0.5, -0.375), both seen from the middle
+            float flat = Mathf.Asin(0.09f / 0.785f) * Mathf.Rad2Deg;
+            shape.Outline = Arc(new Vector2(0f, -0.425f), 0.785f, flat, 180f - flat, 24);
             shape.Lilies = new[] { new Vector3(-0.45f, 0f, -0.1f), new Vector3(0.45f, 0f, -0.1f) };
             return Fit(shape, extra);
         }
@@ -257,7 +257,7 @@ namespace Murk.Gardens
             {
                 box = go.AddComponent<BoxCollider>();
                 // stands a little proud of the basin's box, or that would take every click
-                box.center = new Vector3(shape.Middle.x, -0.06f + FountainArt.Lift, shape.Middle.z);
+                box.center = new Vector3(shape.Middle.x, -0.06f + FountainArt.Raise + FountainArt.Lift, shape.Middle.z);
                 box.size = new Vector3(0.3f, 0.16f, 0.3f);
             }
             head.Interactables.RemoveAll(i => i.Action == InteractableType.Mode || i.Action == InteractableType.Activate);
@@ -282,8 +282,8 @@ namespace Murk.Gardens
             foreach (var old in head.GetComponentsInChildren<Collider>(true))
                 if (!ports.Contains(old)) old.enabled = false;
 
-            Box("GardenBasin", new Vector3(shape.Size.x / 2f - 0.25f, -0.14f + FountainArt.Lift, shape.Size.y / 2f - 0.25f), new Vector3(shape.Size.x - 0.08f, 0.22f, shape.Size.y - 0.08f));
-            Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f, 0.32f));
+            Box("GardenBasin", new Vector3(shape.Size.x / 2f - 0.25f, -0.14f + FountainArt.Raise / 2f + FountainArt.Lift, shape.Size.y / 2f - 0.25f), new Vector3(shape.Size.x - 0.08f, 0.22f + FountainArt.Raise, shape.Size.y - 0.08f));
+            Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Raise / 2f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f + FountainArt.Raise, 0.32f));
             var button = Box("GardenSwitch", shape.Button, new Vector3(0.14f, 0.06f, 0.1f));
             var onOff = head.Interactables.FirstOrDefault(i => i.Action == InteractableType.OnOff);
             if (onOff != null) onOff.Collider = button;
@@ -1048,9 +1048,11 @@ namespace Murk.Gardens
         public static readonly Vector3 Power = new Vector3(0f, 0f, -0.5f);
         // The models are drawn with the floor at y -0.25, but the game's small grid points lie on the floor itself.
         public const float Lift = 0.25f;
-        public static readonly Vector3 Button = new Vector3(-0.085f, 0.105f + Lift, 0.03f); // on the pump housing, facing up
-        public static Vector3 Nozzle(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.03f + Lift, shape.Middle.z);
-        public const float FloorY = -0.2f + Lift, FullY = -0.05f + Lift;
-        public static Vector3 JetTip(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.02f + Lift, shape.Middle.z);
+        public static readonly Vector3 Button = new Vector3(-0.085f, 0.105f + Raise + Lift, 0.03f); // on the pump housing, facing up
+        public static Vector3 Nozzle(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.03f + Raise + Lift, shape.Middle.z);
+        // the basin's inside is held this far up, clear of a gravel floor laid where the fountain stands
+        public const float Raise = 0.1f;
+        public const float FloorY = -0.2f + Raise + Lift, FullY = -0.05f + Raise + Lift;
+        public static Vector3 JetTip(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.02f + Raise + Lift, shape.Middle.z);
     }
 }
