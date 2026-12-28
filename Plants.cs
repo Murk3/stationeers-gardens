@@ -122,7 +122,39 @@ namespace Murk.Gardens
                 if (Trails(plant) && stage >= 3) Forms(meshes, stage, true, drawn.Stem + drawn.Stages[i] + "Ground");
             }
             PlantShape.Meshes[plant.PrefabHash] = meshes;
+            if (plant.PrefabName == Maple || plant.PrefabName == Lemon || plant.PrefabName == Hydrangea) CutOut(plant);
             Plugin.Log.LogInfo($"[Gardens] {plant.PrefabName}: {plant.GrowthStates.Count} stages, {meshes.Count} alternative shape(s).");
+        }
+
+        /// <summary>
+        /// The maple's and lemon's leaves and the hydrangea's flowers are drawn on flat cards and cut out by the texture's transparency. The imported plants share a
+        /// solid material, so its stages get a copy that leaves out the see-through parts.
+        /// </summary>
+        private static void CutOut(Plant plant)
+        {
+            Material cut = null;
+            foreach (var stage in plant.GrowthStates)
+            {
+                var renderer = stage.Visualizer != null ? stage.Visualizer.GetComponent<MeshRenderer>() : null;
+                if (renderer == null || renderer.sharedMaterial == null) continue;
+                if (cut == null)
+                {
+                    var solid = renderer.sharedMaterial;
+                    cut = new Material(solid) { name = "GardenLeaves" };
+                    if (!cut.HasProperty("_Cutoff"))
+                    {
+                        var shader = Shader.Find("Legacy Shaders/Transparent/Cutout/Diffuse");
+                        if (shader != null) cut.shader = shader;
+                    }
+                    cut.SetFloat("_Mode", 1f);
+                    cut.SetFloat("_Cutoff", 0.5f);
+                    cut.SetOverrideTag("RenderType", "TransparentCutout");
+                    cut.EnableKeyword("_ALPHATEST_ON");
+                    cut.renderQueue = 2450;
+                    Plugin.Log.LogInfo($"[Gardens] {plant.PrefabName} leaves: {solid.shader.name} cut out with {cut.shader.name} (cutoff {cut.HasProperty("_Cutoff")}).");
+                }
+                renderer.sharedMaterial = cut;
+            }
         }
 
         public static bool Trails(Plant plant) => plant.PrefabName == SweetPotato || plant.PrefabName == Nasturtium || plant.PrefabName == Ivy || plant.PrefabName == Petunia;
