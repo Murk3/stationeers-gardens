@@ -37,7 +37,7 @@ namespace Murk.Gardens
 
         /// <summary>
         /// What differs between the fountains. All keep the pump, inlet and cable port in the same corner cell; the curved
-        /// ones have their button on the pump housing. Positions are in the fountain's own frame, floor level.
+        /// all have their button on top of the pump housing. Positions are in the fountain's own frame, floor level.
         /// </summary>
         internal sealed class Shape
         {
@@ -57,7 +57,7 @@ namespace Murk.Gardens
             public float Back => WallSide > 0f ? Size.y - 0.25f - Middle.z : Middle.z + 0.25f; // from the middle to it
         }
 
-        private static readonly Vector3 SquareButton = FountainArt.Button, HousingButton = new Vector3(-0.085f, 0.25f, -0.252f);
+        private static readonly Vector3 SquareButton = FountainArt.Button;
         private static readonly Vector3[] OneLily = { new Vector3(0.19f, 0f, 0.19f) };
         private static readonly Vector3[] FourLilies = { new Vector3(0.55f, 0f, 0.55f), new Vector3(-0.55f, 0f, 0.55f), new Vector3(0.55f, 0f, -0.55f), new Vector3(-0.55f, 0f, -0.55f) };
         private static readonly Vector3[] RoundOneLily = { new Vector3(0.14f, 0f, 0.14f) };
@@ -86,6 +86,7 @@ namespace Murk.Gardens
             var shape = large ? Sized(true, LargeName, "Fountain_Large_Basin", "Fountain_Large_Water", 4f, 400)
                               : Sized(false, Name, "Fountain_Basin", "Fountain_Water", 1f, 100);
             shape.Inside = large ? 1.79f : 0.79f;
+            shape.WallSide = -1f; // the pump is the back: the spout hangs on that side
             return Fit(shape, extra);
         }
 
@@ -96,7 +97,6 @@ namespace Murk.Gardens
             float inner = large ? 0.895f : 0.395f;
             shape.Inside = inner * 2f;
             shape.Outline = Arc(Vector2.zero, inner, 0f, 360f, 40);
-            shape.Button = HousingButton;
             shape.Lilies = large ? RoundFourLilies : RoundOneLily;
             return Fit(shape, extra);
         }
@@ -111,7 +111,6 @@ namespace Murk.Gardens
             shape.Watts = 40f;
             shape.Kits = 2;
             shape.Inside = 0.69f;
-            shape.Button = HousingButton;
             shape.WallSide = -1f;
             // the flat side, 0.105 past the curve's centre at (0.75, -0.25), both seen from the middle
             float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
@@ -127,7 +126,6 @@ namespace Murk.Gardens
             shape.Middle = new Vector3(0.23f, 0f, 0.23f);
             shape.StonesShift = shape.Middle - new Vector3(0.25f, 0f, 0.25f);
             shape.Inside = 0.42f;
-            shape.Button = HousingButton;
             shape.WallSide = -1f;
             float flat = Mathf.Asin(0.105f / 0.895f) * Mathf.Rad2Deg;
             var edge = new List<Vector2> { new Vector2(-0.375f, -0.375f) };
@@ -286,7 +284,7 @@ namespace Murk.Gardens
 
             Box("GardenBasin", new Vector3(shape.Size.x / 2f - 0.25f, -0.14f + FountainArt.Lift, shape.Size.y / 2f - 0.25f), new Vector3(shape.Size.x - 0.08f, 0.22f, shape.Size.y - 0.08f));
             Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f, 0.32f));
-            var button = Box("GardenSwitch", shape.Button, new Vector3(0.14f, 0.1f, 0.06f));
+            var button = Box("GardenSwitch", shape.Button, new Vector3(0.14f, 0.06f, 0.1f));
             var onOff = head.Interactables.FirstOrDefault(i => i.Action == InteractableType.OnOff);
             if (onOff != null) onOff.Collider = button;
             else Plugin.Log.LogWarning("[Gardens] The pump has no on/off interactable: the fountain cannot be switched.");
@@ -1050,7 +1048,7 @@ namespace Murk.Gardens
         public static readonly Vector3 Power = new Vector3(0f, 0f, -0.5f);
         // The models are drawn with the floor at y -0.25, but the game's small grid points lie on the floor itself.
         public const float Lift = 0.25f;
-        public static readonly Vector3 Button = new Vector3(0.5f, -0.1f + Lift, -0.24f);
+        public static readonly Vector3 Button = new Vector3(-0.085f, 0.105f + Lift, 0.03f); // on the pump housing, facing up
         public static Vector3 Nozzle(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.03f + Lift, shape.Middle.z);
         public const float FloorY = -0.2f + Lift, FullY = -0.05f + Lift;
         public static Vector3 JetTip(Fountain.Shape shape) => new Vector3(shape.Middle.x, -0.02f + Lift, shape.Middle.z);

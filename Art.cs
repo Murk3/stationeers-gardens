@@ -182,7 +182,8 @@ namespace Murk.Gardens
                 placed = true;
             }
 
-            Part("GardenButton", Path.Combine(folder, "Fountain_Button.obj"), shape.Button, palette);
+            var button = Part("GardenButton", Path.Combine(folder, "Fountain_Button.obj"), shape.Button, palette);
+            if (button != null) button.transform.localRotation = Quaternion.Euler(90f, 0f, 0f); // drawn facing -Z: turned to face up
             // the stones and nozzle stay as they are whichever way the water is set
             var centre = new GameObject("GardenCentre");
             centre.layer = head.gameObject.layer;
