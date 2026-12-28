@@ -282,8 +282,11 @@ namespace Murk.Gardens
             foreach (var old in head.GetComponentsInChildren<Collider>(true))
                 if (!ports.Contains(old)) old.enabled = false;
 
-            Box("GardenBasin", new Vector3(shape.Size.x / 2f - 0.25f, -0.14f + FountainArt.Raise / 2f + FountainArt.Lift, shape.Size.y / 2f - 0.25f), new Vector3(shape.Size.x - 0.08f, 0.22f + FountainArt.Raise, shape.Size.y - 0.08f));
-            Box("GardenPumpHousing", new Vector3(-0.085f, -0.075f + FountainArt.Raise / 2f + FountainArt.Lift, -0.085f), new Vector3(0.32f, 0.34f + FountainArt.Raise, 0.32f));
+            // solid where it is drawn: the basin's own model, rim, walls, floor and pump housing
+            var basin = new GameObject("GardenBasin");
+            basin.layer = head.gameObject.layer;
+            basin.transform.SetParent(head.transform, false);
+            basin.AddComponent<MeshCollider>().sharedMesh = Art.FountainModel(shape.Basin, FountainArt.Lift);
             var button = Box("GardenSwitch", shape.Button, new Vector3(0.14f, 0.06f, 0.1f));
             var onOff = head.Interactables.FirstOrDefault(i => i.Action == InteractableType.OnOff);
             if (onOff != null) onOff.Collider = button;
