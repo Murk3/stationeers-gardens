@@ -92,7 +92,7 @@
 		<RecordThing>
 			<Key>ItemGardenIvy</Key>
 			<Value>Ivy</Value>
-			<Description>Trailing greenery, grown for its looks. Not to be eaten: ivy is poisonous.</Description>
+			<Description>Trailing greenery, grown for its looks. Beside a bamboo screen it climbs it. It slowly takes pollutant out of the air. Not to be eaten: ivy is poisonous.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>SeedBag_GardenIvy</Key>
@@ -299,6 +299,36 @@
 			<Value>Gaze Ornament (Pierced Monolith)</Value>
 			<Description>A garden ornament in polished silver.</Description>
 		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenSamphire</Key>
+			<Value>Samphire</Value>
+			<Description>Crisp salt-marsh shoots. With Regolith installed it draws sodium and chloride salts out of its water, stands very salty water, and grows slowly in fresh.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenSamphire</Key>
+			<Value>Samphire Seeds</Value>
+			<Description>Grow {THING:ItemGardenSamphire}.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenPassionFruit</Key>
+			<Value>Passion Fruit</Value>
+			<Description>A vine. Planted in a planting mound next to a bamboo screen it climbs the screen and fruits; without one it sprawls and gives nothing.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenPassionFruit</Key>
+			<Value>Passion Fruit Seeds</Value>
+			<Description>Grow {THING:ItemGardenPassionFruit}.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenWaterLily</Key>
+			<Value>Water Lily</Value>
+			<Description>Plant it in a garden fountain. Lilies dislike spray: they only grow while the fountain is off or bubbling.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenWaterLily</Key>
+			<Value>Water Lily Seeds</Value>
+			<Description>Grow a {THING:ItemGardenWaterLily}.</Description>
+		</RecordThing>
 	</Things>
 	<Interface>
 		<Record>
@@ -340,6 +370,18 @@
 		<Record>
 			<Key>SellDataGardenSunflowerPack</Key>
 			<Value>Sunflower Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenSamphirePack</Key>
+			<Value>Samphire Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenPassionFruitPack</Key>
+			<Value>Passion Fruit Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenWaterLilyPack</Key>
+			<Value>Water Lily Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenBasilPack</Key>

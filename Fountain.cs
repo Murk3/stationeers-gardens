@@ -105,6 +105,8 @@ namespace Murk.Gardens
                 Art.Fountain(piece, shape == Small ? kit : null, sources, FountainArt.Button, shape);
                 Sprinkler.AddSound(piece, sources, FountainArt.Nozzle(shape));
                 piece.gameObject.AddComponent<FountainEffect>();
+                Pond.AddSlots(piece, shape, sources);
+                piece.gameObject.AddComponent<PondLights>();
             }
             Plugin.Log.LogInfo($"[Gardens] Registered {string.Join(" and ", built.Select(b => b.PrefabName))} (from {donor.PrefabName}) and {KitName} (from {donorKit.PrefabName}, {kit.GetType().Name}).");
         }

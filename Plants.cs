@@ -29,9 +29,12 @@ namespace Murk.Gardens
         public const string Petunia = "ItemGardenPetunia";
         public const string Sunflower = "ItemGardenSunflower";
         public const string Basil = "ItemGardenBasil";
+        public const string Samphire = "ItemGardenSamphire";
+        public const string PassionFruit = "ItemGardenPassionFruit";
+        public const string WaterLily = "ItemGardenWaterLily";
 
         /// <summary>The later flowers, and the seconds each of their timed stages takes.</summary>
-        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900) };
+        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900), (Samphire, 900), (PassionFruit, 1800), (WaterLily, 900) };
 
         // The mesh of each growth stage in the order of plants.xml; a plant seeds with its mature shape.
         private static readonly Dictionary<string, (string Stem, string[] Stages)> Drawn = new Dictionary<string, (string, string[])>
@@ -46,6 +49,9 @@ namespace Murk.Gardens
             { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Basil, ("Art/Plants/Basil/BasilStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Samphire, ("Art/Plants/Samphire/SamphireStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { PassionFruit, ("Art/Plants/PassionFruit/PassionFruitStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { WaterLily, ("Art/Plants/WaterLily/WaterLilyStage", new[] { "00", "01", "02", "03", "04", "Dead" }) },
             { Bamboo, ("Art/Plants/ClumpingBamboo/BambooStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Lemon, ("Art/Plants/DwarfLemon/LemonStage", new[] { "00", "01", "02", "03", "04", "05", "06", "06", "Dead" }) },
         };
@@ -117,12 +123,18 @@ namespace Murk.Gardens
                     Forms(meshes, stage, true, drawn.Stem + "02Low");
                 if (plant.PrefabName == Maple && stage > MapleSmall && drawn.Stages[i] != "Dead")
                     Forms(meshes, stage, true, drawn.Stem + "02");
+                // beside a bamboo screen a passion vine climbs it, from the stage that would start to
+                if (plant.PrefabName == PassionFruit && stage >= 3)
+                    Forms(meshes, stage, true, drawn.Stem + (drawn.Stages[i] == "Dead" ? "DeadClimb" : drawn.Stages[i] + "Climb"));
+                // ivy beside a screen climbs too; its "Ground" shapes already hold the mound's key, so these have their own
+                if (plant.PrefabName == Ivy && stage >= 3)
+                    Forms(meshes, stage, true, drawn.Stem + (drawn.Stages[i] == "Dead" ? "DeadClimb" : drawn.Stages[i] + "Climb"), PlantShape.Climbing);
                 if (GrowsTall(plant) && drawn.Stages[i] == "Dead") Forms(meshes, stage, true, drawn.Stem + "DeadLow");
                 // the trailing plants run along the ground from the stage that would start to hang
                 if (Trails(plant) && stage >= 3) Forms(meshes, stage, true, drawn.Stem + drawn.Stages[i] + "Ground");
             }
             PlantShape.Meshes[plant.PrefabHash] = meshes;
-            if (plant.PrefabName == Maple || plant.PrefabName == Lemon || plant.PrefabName == Hydrangea) CutOut(plant);
+            if (plant.PrefabName == Maple || plant.PrefabName == Lemon || plant.PrefabName == Hydrangea || plant.PrefabName == PassionFruit) CutOut(plant);
             Plugin.Log.LogInfo($"[Gardens] {plant.PrefabName}: {plant.GrowthStates.Count} stages, {meshes.Count} alternative shape(s).");
         }
 
@@ -165,13 +177,13 @@ namespace Murk.Gardens
         public static int HeldAt(Plant plant) => plant.PrefabName == Banana ? BananaCrown : plant.PrefabName == Maple ? MapleSmall : -1;
 
         /// <summary>A shape's open form (the stage's own mesh when not cramped), and its wall and corner forms where drawn.</summary>
-        private static void Forms(Dictionary<(int, bool, int), Mesh> meshes, int stage, bool cramped, string stem)
+        private static void Forms(Dictionary<(int, bool, int), Mesh> meshes, int stage, bool cramped, string stem, int key = 0)
         {
             var suffixes = new[] { "", "Wall", "Corner" };
-            for (int sides = cramped ? 0 : 1; sides < suffixes.Length; sides++)
+            for (int sides = cramped ? 0 : 1; sides < (key == 0 ? suffixes.Length : 1); sides++)
             {
                 var mesh = StreamingAssetLoader.LoadMesh(new MeshReference { Path = stem + suffixes[sides] + ".obj" }, 1f);
-                if (mesh != null) meshes[(stage, cramped, sides)] = mesh;
+                if (mesh != null) meshes[(stage, cramped, key + sides)] = mesh;
                 else if (sides == 0) Plugin.Log.LogWarning($"[Gardens] {stem}.obj not found.");
             }
         }
@@ -257,6 +269,13 @@ namespace Murk.Gardens
         /// <summary>Read by the growth tick, which may run off the main thread.</summary>
         internal volatile bool Held;
 
+        /// <summary>The key, in place of a wall count, of a climbing shape that is not also the plant's cramped one.</summary>
+        internal const int Climbing = 9;
+
+        /// <summary>A passion vine or ivy with a bamboo screen to climb.</summary>
+        internal volatile bool OnScreen;
+        private readonly Dictionary<int, Vector3> _home = new Dictionary<int, Vector3>();
+
         private readonly Dictionary<int, Mesh> _own = new Dictionary<int, Mesh>();
         private readonly Dictionary<int, Quaternion> _turn = new Dictionary<int, Quaternion>();
         private Plant _plant;
@@ -278,6 +297,18 @@ namespace Murk.Gardens
             }
             Held = cramped && _plant.Stage == GardenPlants.HeldAt(_plant);
 
+            // a passion vine on a mound beside a bamboo screen climbs it: turned to it and moved up against it
+            bool passion = _plant.PrefabName == GardenPlants.PassionFruit;
+            Vector3 toScreen = Vector3.zero;
+            int screenTurns = 0;
+            float gap = 0f;
+            bool ivy = _plant.PrefabName == GardenPlants.Ivy, climber = passion || ivy;
+            if (climber && holder != null && holder.PrefabName == Content.BedName)
+                for (int i = 0; i < 4 && toScreen == Vector3.zero; i++)
+                    if (ScreenWithin(Around[i], 0.8f, out gap)) { toScreen = Around[i]; screenTurns = i; }
+            if (climber) OnScreen = toScreen != Vector3.zero;
+            if (passion) cramped = OnScreen;
+
             // Walls, frames and the ground beside the plant: which form, and how far round it is turned.
             int sides = 0, turns = 0;
             if (holder != null)
@@ -285,7 +316,7 @@ namespace Murk.Gardens
                 var walled = new bool[4];
                 // a maple spreads a metre each way and a hydrangea half that, so they look further for a wall
                 float reach = _plant.PrefabName == GardenPlants.Maple ? 1f : _plant.PrefabName == GardenPlants.Hydrangea ? 0.6f : 0.45f;
-                for (int i = 0; i < 4; i++) walled[i] = Solid(Around[i], 0f, reach, holder, 0.15f);
+                for (int i = 0; i < 4; i++) walled[i] = !OnScreen && Solid(Around[i], 0f, reach, holder, 0.15f);
                 for (int i = 0; i < 4 && sides < 2; i++)
                     if (walled[i] && walled[(i + 1) % 4]) { sides = 2; turns = i; }
                     else if (walled[i] && sides == 0) { sides = 1; turns = i; }
@@ -296,22 +327,44 @@ namespace Murk.Gardens
                 var visual = _plant.GrowthStates[stage].Visualizer;
                 var filter = visual != null ? visual.GetComponent<MeshFilter>() : null;
                 if (filter == null) continue;
-                if (!_own.ContainsKey(stage)) { _own[stage] = filter.sharedMesh; _turn[stage] = filter.transform.localRotation; }
+                if (!_own.ContainsKey(stage)) { _own[stage] = filter.sharedMesh; _turn[stage] = filter.transform.localRotation; _home[stage] = filter.transform.localPosition; }
 
                 bool low = cramped && others.ContainsKey((stage, true, 0));
                 Mesh want = low ? others[(stage, true, 0)] : _own[stage];
+                bool climbing = ivy && OnScreen && others.ContainsKey((stage, true, Climbing));
+                if (climbing) want = others[(stage, true, Climbing)];
+                else if (passion) climbing = low;
                 bool turned = sides > 0 && others.ContainsKey((stage, low, sides));
                 if (turned) want = others[(stage, low, sides)];
 
                 if (filter.sharedMesh != want) filter.sharedMesh = want;
                 if (turned) filter.transform.rotation = Quaternion.Euler(0f, 90f * turns, 0f);
                 else filter.transform.localRotation = _turn[stage];
+                if (!climber) continue;
+                filter.transform.localPosition = _home[stage];
+                if (climbing)
+                {
+                    // the game mirrors a loaded model left to right, so the screen drawn on -X stands on +X: half a turn more
+                    filter.transform.rotation = Quaternion.Euler(0f, 90f * screenTurns + 180f, 0f);
+                    filter.transform.position += toScreen * (gap - 0.25f); // the climbing shapes are drawn with the screen 0.25 m off
+                }
             }
         }
 
         private void OnDestroy()
         {
             if ((object)_plant != null) ByPlant.TryRemove(_plant, out _);
+        }
+
+        private bool ScreenWithin(Vector3 direction, float length, out float distance)
+        {
+            distance = float.MaxValue;
+            foreach (var hit in Physics.RaycastAll(_plant.transform.position + Vector3.up * 0.3f, direction, length, ~0, QueryTriggerInteraction.Ignore))
+            {
+                var thing = hit.collider.GetComponentInParent<Thing>();
+                if (thing != null && thing.PrefabName == Screen.Name) distance = Mathf.Min(distance, hit.distance);
+            }
+            return distance < float.MaxValue;
         }
 
         /// <summary>Whether a floor, ceiling, frame or the ground lies that way, past whatever holds the plant.</summary>

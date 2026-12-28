@@ -4,22 +4,33 @@
   <Author>Murk</Author>
   <Version>0.0.1</Version>
   <Description>[h1]Somewhere green, a long way from home[/h1]
-Build garden spaces inside your base: plants that trail and tower, water you can hear, and screens to walk behind.
+Build garden spaces inside your base: plants that trail and tower, water you can hear, screens to walk behind and ornaments to find among the leaves.
 
 [h2]Plants[/h2]
-Twelve new plants, with seed packs sold by the Hydroponics Trader:
+Fifteen new plants, with seed packs sold by the Hydroponics Trader:
 [list]
 [*][b]Sweet potato[/b]: a trailing vine. Its vines hang where there is a metre of space below, and run along the ground where there is not. Don't eat it raw.
 [*][b]Dwarf banana[/b]: give it a room two storeys high and it grows big and fruits. Under a low ceiling it stays an ornamental plant.
 [*][b]Nasturtium[/b]: trailing or spreading, with edible leaves and flowers.
-[*][b]Ivy[/b]: a slow, hardy trailer grown for its looks.
+[*][b]Ivy[/b]: a slow, hardy trailer grown for its looks. It can also climb a bamboo screen, and it slowly takes pollutant out of the air.
 [*][b]Lavender[/b]: purple flower spikes.
 [*][b]Japanese maple[/b]: a red-leaved feature tree for a room two storeys high; under a low ceiling it stays small.
-[*][b]Hydrangea[/b]: pink, or purple and blue with Regolith's aluminium sulphate solution in its water.
-[*][b]Trailing petunia[/b] and [b]sunflower[/b]: more colour, hanging and tall.
+[*][b]Hydrangea[/b]: pink. With Regolith installed it takes aluminium out of its water, unharmed, and flowers purple or blue once it has absorbed enough. It clears the water for the plants sharing it.
+[*][b]Trailing petunia[/b]: more colour, hanging.
+[*][b]Sunflower[/b]: tall. Once it has gone to seed, pick its kernels to eat or plant.
+[*][b]Passion fruit[/b]: climbs a bamboo screen from a planting mound (needs Regolith), and fruits there.
+[*][b]Water lily[/b]: floats in the garden fountain.
 [*][b]Basil[/b]: a small fragrant herb.
+[*][b]Samphire[/b]: edible shoots that like salt. With Regolith it cleans salt out of shared water.
 [*][b]Dwarf lemon[/b]: a small tree that flowers, fruits and fruits again.
 [*][b]Clumping bamboo[/b]: a fast green screen up to 2.5 m tall, harvested for canes.
+[/list]
+
+[h2]Ornaments[/h2]
+Ten shapes, chosen with the mouse wheel: balls in three sizes, a twelve-sided solid, a faceted ball, a cube, stacked cubes, nested frames, a twisted ring and a pierced monolith.
+[list]
+[*][b]Garden ornament[/b] (10 iron): grey, ready for any spray paint.
+[*][b]Gaze ornament[/b] (50 silver): mirror-polished, reflecting the room around it. The reflections cost some frame rate, more with many of them in view.
 [/list]
 
 [h2]Water[/h2]
@@ -40,7 +51,7 @@ Running water (a fountain or an open nozzle) and four living plants in one room 
 
 [h2]Works with[/h2]
 [list]
-[*][b]Regolith[/b] (optional): adds the gravel floor and planting mound.
+[*][b]Regolith[/b] (optional): adds the gravel floor and planting mound, and the hydrangea's colours.
 [*][b]Plants and Nutrition[/b] (optional): the new plants take on its longer growth times and its needs.
 [/list]
 
@@ -57,5 +68,5 @@ Running water (a fountain or an open nozzle) and four living plants in one room 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
   <ChangeLog>First release.</ChangeLog>
   <IsBetaProgramMod>false</IsBetaProgramMod>
-  <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain and bamboo screens. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
+  <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
 </ModMetadata>
