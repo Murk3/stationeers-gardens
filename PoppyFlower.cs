@@ -22,8 +22,9 @@ namespace Murk.Gardens
         public static void Register(List<Thing> sources, Func<List<Thing>, string, string, Stackable> clone)
         {
             // a plain stack with no behaviour of its own, so nothing comes with the copy
-            var source = sources.Where(p => p != null && p.GetType() == typeof(Stackable))
-                .OrderByDescending(p => p.PrefabName == "ItemElectronicParts").FirstOrDefault();
+            // (ItemElectronicParts is an empty subclass of Stackable, so an exact type test would reject it)
+            var source = sources.Where(p => p != null && (p.GetType() == typeof(Stackable) || p is ItemElectronicParts))
+                .OrderByDescending(p => p is ItemElectronicParts).FirstOrDefault();
             if (source == null)
             {
                 Plugin.Log.LogError("[Gardens] No plain stackable item to copy: poppies give seeds only.");
