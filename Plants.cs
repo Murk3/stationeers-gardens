@@ -28,13 +28,14 @@ namespace Murk.Gardens
         public const string Hydrangea = "ItemGardenHydrangea";
         public const string Petunia = "ItemGardenPetunia";
         public const string Sunflower = "ItemGardenSunflower";
+        public const string Poppy = "ItemGardenPoppy";
         public const string Basil = "ItemGardenBasil";
         public const string Samphire = "ItemGardenSamphire";
         public const string PassionFruit = "ItemGardenPassionFruit";
         public const string WaterLily = "ItemGardenWaterLily";
 
         /// <summary>The later flowers, and the seconds each of their timed stages takes.</summary>
-        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900), (Samphire, 900), (PassionFruit, 1800), (WaterLily, 900) };
+        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900), (Samphire, 900), (PassionFruit, 1800), (WaterLily, 900), (Poppy, 900) };
 
         // The mesh of each growth stage in the order of plants.xml; a plant seeds with its mature shape.
         private static readonly Dictionary<string, (string Stem, string[] Stages)> Drawn = new Dictionary<string, (string, string[])>
@@ -48,6 +49,7 @@ namespace Murk.Gardens
             { Hydrangea, ("Art/Plants/Hydrangea/HydrangeaStage", new[] { "00", "01", "02", "03", "04", "04", "04Purple", "04Purple", "04Blue", "04Blue", "Dead" }) },
             { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
+            { Poppy, ("Art/Plants/Poppy/PoppyStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
             { Basil, ("Art/Plants/Basil/BasilStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Samphire, ("Art/Plants/Samphire/SamphireStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { PassionFruit, ("Art/Plants/PassionFruit/PassionFruitStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },

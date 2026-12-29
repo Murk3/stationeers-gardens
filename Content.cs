@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Items;
 using Assets.Scripts.Objects.Pipes;
 using HarmonyLib;
 using UnityEngine;
@@ -48,6 +49,7 @@ namespace Murk.Gardens
             Timing.Mark("screen");
             Ornaments.Register(sources, (list, from, to) => Clone<Thing>(list, from, to));
             Timing.Mark("ornaments");
+            PoppyFlower.Register(sources, (list, from, to) => Clone<Stackable>(list, from, to));
 
             if (!RegolithLink.Installed)
             {

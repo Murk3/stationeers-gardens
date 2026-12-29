@@ -330,6 +330,42 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenSunflower"/>
     </CustomSeed>
+    <CustomPlant Name="ItemGardenPoppy" StackQuantityMax="100" HarvestQuantityMax="8" Nutrition="0.5" LifeRequirementsId="LifeRequirementsItemGardenPoppy">
+        <Mesh Path="Art/Plants/Poppy/ItemPoppy.obj"/>
+        <Texture Path="Art/Plants/Poppy/ItemPoppy_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Poppy/ItemPoppy_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenPoppy"/>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage00.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage01.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage02.obj"/>
+        </Stage>
+        <Stage Length="900">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage03.obj"/>
+        </Stage>
+        <Stage Length="900" Mature="true">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Poppy/PoppyStage04Seed.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Poppy/PoppyStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenPoppy">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Poppy/SeedBagPoppy_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Poppy/SeedBagPoppy_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenPoppy"/>
+    </CustomSeed>
     <CustomPlant Name="ItemGardenBasil" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBasil">
         <Mesh Path="Art/Plants/Basil/ItemBasil.obj"/>
         <Texture Path="Art/Plants/Basil/ItemBasil_Dif.png"/>

@@ -27,15 +27,6 @@
       </Recipe>
     </RecipeData>
     <RecipeData>
-      <PrefabName>ItemKitGardenFountain</PrefabName>
-      <Recipe>
-        <Time>10</Time>
-        <Energy>500</Energy>
-        <Iron>10</Iron>
-        <Copper>3</Copper>
-      </Recipe>
-    </RecipeData>
-    <RecipeData>
       <PrefabName>ItemKitGardenOrnament</PrefabName>
       <Recipe>
         <Time>10</Time>

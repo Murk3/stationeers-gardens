@@ -150,6 +150,21 @@
 			<Description>Grow sunflowers. Their kernels can be eaten or planted.</Description>
 		</RecordThing>
 		<RecordThing>
+			<Key>ItemGardenPoppy</Key>
+			<Value>Poppy Seeds</Value>
+			<Description>From a bright red poppy. They can be eaten or planted.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenPoppyFlower</Key>
+			<Value>Poppy</Value>
+			<Description>A bright red flower.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenPoppy</Key>
+			<Value>Poppy Seed Packet</Value>
+			<Description>Grow red poppies. Their seeds can be eaten or planted.</Description>
+		</RecordThing>
+		<RecordThing>
 			<Key>ItemGardenBasil</Key>
 			<Value>Basil</Value>
 			<Description>A fragrant herb, good to eat fresh.</Description>
@@ -425,6 +440,10 @@
 		<Record>
 			<Key>SellDataGardenSunflowerPack</Key>
 			<Value>Sunflower Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenPoppyPack</Key>
+			<Value>Poppy Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenSamphirePack</Key>
