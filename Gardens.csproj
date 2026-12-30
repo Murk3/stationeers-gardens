@@ -34,6 +34,7 @@
     <ItemGroup>
       <AboutFiles Include="$(MSBuildProjectDirectory)\About\**\*" />
       <GameDataFiles Include="$(MSBuildProjectDirectory)\GameData\**\*" />
+      <GasCoreFiles Include="$(MSBuildProjectDirectory)\GasCore\**\*.json" />
       <ArtFiles Include="$(MSBuildProjectDirectory)\Art\out\Structures\*.obj;$(MSBuildProjectDirectory)\Art\out\Structures\*.png" />
       <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Items\*.obj;$(MSBuildProjectDirectory)\Art\out\Items\*.png" />
       <PlantFiles Include="$(MSBuildProjectDirectory)\Art\out\Plants\**\*.obj;$(MSBuildProjectDirectory)\Art\out\Plants\**\*.png" />
@@ -49,6 +50,7 @@
     <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens" />
     <Copy SourceFiles="@(AboutFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\About" />
     <Copy SourceFiles="@(GameDataFiles)" DestinationFiles="@(GameDataFiles->'$(MSBuildProjectDirectory)\dist\Gardens\GameData\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(GasCoreFiles)" DestinationFiles="@(GasCoreFiles->'$(MSBuildProjectDirectory)\dist\Gardens\GasCore\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(ArtFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Structures" />
     <Copy SourceFiles="@(KitFiles)" DestinationFolder="$(MSBuildProjectDirectory)\dist\Gardens\Art\Items" />
     <Copy SourceFiles="@(PlantFiles)" DestinationFiles="@(PlantFiles->'$(MSBuildProjectDirectory)\dist\Gardens\Art\Plants\%(RecursiveDir)%(Filename)%(Extension)')" />

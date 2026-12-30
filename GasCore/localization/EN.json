@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "language": "EN",
+  "gases": {
+    "gardens:poppy_acid_extract_solution": {
+      "name": "Acidified Poppy Extract",
+      "description": "Poppy straw leached in sulphuric acid, with as much acid again left free. Neutralise it with a base to make poppy extract solution. It freezes to ice below 270 K."
+    },
+    "gardens:poppy_extract_solution": {
+      "name": "Poppy Extract Solution",
+      "description": "The acid-free extract of poppy straw. Add soda ash solution or ammonia solution in a Precipitation Tank to precipitate it. It freezes to ice below 270 K."
+    }
+  }
+}

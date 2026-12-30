@@ -1,0 +1,144 @@
+[
+  {
+    "schemaVersion": 9,
+    "key": "gardens:poppy_acid_extract_solution",
+    "requires": [],
+    "display": {
+      "name": "Acidified Poppy Extract",
+      "symbol": "(BH)2SO4.H2SO4",
+      "descriptionKey": "Gardens_poppy_acid_extract_solution_Description",
+      "color": "#C98A2B",
+      "thumbnail": null
+    },
+    "identity": {
+      "vanillaGasType": null,
+      "vanillaGasTypeValue": null,
+      "gasMixtureField": null,
+      "xmlAliases": [],
+      "legacyAliases": [],
+      "matterState": "Liquid",
+      "phaseFamily": "gardens:poppy_acid_extract_solution"
+    },
+    "thermo": {
+      "specificHeatJPerMolK": 5760.0,
+      "molarMassGPerMol": 2237.344,
+      "molarVolumeLiquidLPerMol": 2.0339,
+      "latentHeatVaporizationJPerMol": 640000,
+      "latentHeatFusionJPerMol": 54000,
+      "heatCapacityRatio": 1.33,
+      "thermalEfficiency": 0,
+      "freezingTemperatureK": 270,
+      "minLiquidPressurePa": 6016,
+      "maxLiquidTemperatureK": 647.066664,
+      "minimumLiquidPressureAtMaxTemperaturePa": 6000000,
+      "vaporPressureCoefficientA": 3.72226792409e-19,
+      "vaporPressureCoefficientB": 7.90030107708,
+      "inWorldLiquidVolumeMultiplier": 1.0
+    },
+    "phaseChange": {
+      "evaporatesTo": "stationeers:steam",
+      "evaporationRatio": 0.0125,
+      "condensesTo": null,
+      "freezesToIcePrefab": null,
+      "genericIceAllowed": true,
+      "solidForm": "Ice"
+    },
+    "combustion": {
+      "roles": [],
+      "autoIgnitionTemperatureK": null,
+      "autoIgnitionPressurePa": null,
+      "reactions": []
+    },
+    "biology": {
+      "breathable": false,
+      "humanToxicPartialPressureKPa": null,
+      "plantHarmfulPartialPressureKPa": null,
+      "potableLiquid": false
+    },
+    "gameplay": {
+      "waterEquivalentLiquid": false,
+      "filterable": false,
+      "genericFilterAllowed": false,
+      "canisterAllowed": false,
+      "stationpedia": false,
+      "icVisible": false,
+      "spaceMineable": false,
+      "terrainOreDensity": 0
+    },
+    "trading": {
+      "traderBuyPricePer100Moles": null,
+      "traderSellPricePer100Moles": null
+    }
+  },
+  {
+    "schemaVersion": 9,
+    "key": "gardens:poppy_extract_solution",
+    "requires": [],
+    "display": {
+      "name": "Poppy Extract Solution",
+      "symbol": "(BH)2SO4",
+      "descriptionKey": "Gardens_poppy_extract_solution_Description",
+      "color": "#A8782E",
+      "thumbnail": null
+    },
+    "identity": {
+      "vanillaGasType": null,
+      "vanillaGasTypeValue": null,
+      "gasMixtureField": null,
+      "xmlAliases": [],
+      "legacyAliases": [],
+      "matterState": "Liquid",
+      "phaseFamily": "gardens:poppy_extract_solution"
+    },
+    "thermo": {
+      "specificHeatJPerMolK": 2880.0,
+      "molarMassGPerMol": 1418.672,
+      "molarVolumeLiquidLPerMol": 1.2897,
+      "latentHeatVaporizationJPerMol": 320000,
+      "latentHeatFusionJPerMol": 54000,
+      "heatCapacityRatio": 1.33,
+      "thermalEfficiency": 0,
+      "freezingTemperatureK": 270,
+      "minLiquidPressurePa": 6016,
+      "maxLiquidTemperatureK": 647.066664,
+      "minimumLiquidPressureAtMaxTemperaturePa": 6000000,
+      "vaporPressureCoefficientA": 3.72226792409e-19,
+      "vaporPressureCoefficientB": 7.90030107708,
+      "inWorldLiquidVolumeMultiplier": 1.0
+    },
+    "phaseChange": {
+      "evaporatesTo": "stationeers:steam",
+      "evaporationRatio": 0.025,
+      "condensesTo": null,
+      "freezesToIcePrefab": null,
+      "genericIceAllowed": true,
+      "solidForm": "Ice"
+    },
+    "combustion": {
+      "roles": [],
+      "autoIgnitionTemperatureK": null,
+      "autoIgnitionPressurePa": null,
+      "reactions": []
+    },
+    "biology": {
+      "breathable": false,
+      "humanToxicPartialPressureKPa": null,
+      "plantHarmfulPartialPressureKPa": null,
+      "potableLiquid": false
+    },
+    "gameplay": {
+      "waterEquivalentLiquid": false,
+      "filterable": false,
+      "genericFilterAllowed": false,
+      "canisterAllowed": false,
+      "stationpedia": false,
+      "icVisible": false,
+      "spaceMineable": false,
+      "terrainOreDensity": 0
+    },
+    "trading": {
+      "traderBuyPricePer100Moles": null,
+      "traderSellPricePer100Moles": null
+    }
+  }
+]
