@@ -30,7 +30,7 @@ Sixteen new plants, with seed packs sold by the Hydroponics Trader:
 [h2]Ornaments[/h2]
 Ten shapes, chosen with the mouse wheel: balls in three sizes, a twelve-sided solid, a faceted ball, a cube, stacked cubes, nested frames, a twisted ring and a pierced monolith.
 [list]
-[*][b]Garden ornament[/b] (10 iron): grey, paintable... try my paint blender mod for some really cool colours :).
+[*][b]Garden ornament[/b] (10 iron): grey, paintable... try my [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3840652818]Paint Blender[/url] mod for some really cool colours :).
 [*][b]Gaze ornament[/b] (50 silver): mirror-polished, reflecting the room around it. The reflections cost some frame rate, more with many of them in view so they are intentionally expensive to build and have a reduced refresh rate (still being balanced).
 [/list]
 
@@ -56,8 +56,8 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 
 [h2]Works with[/h2]
 [list]
-[*][b]Regolith[/b] (optional): adds the gravel floor and planting mound, and the hydrangea's colours.
-[*][b]Missions and Objectives[/b] (optional): new missions to grow particular plants, or to create garden spaces for colonists to enjoy, and the seeds available in appropriate reward tiers.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849313987][b]Regolith[/b][/url] (optional): adds the gravel floor and planting mound, and the hydrangea's colours.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866796782][b]Missions and Contracts[/b][/url] (optional): new missions to grow particular plants, or to create garden spaces for colonists to enjoy, and the seeds available in appropriate reward tiers.
 [*][b]Plants and Nutrition[/b] (optional): the new plants take on its longer growth times and its needs.
 [/list]
 
@@ -73,6 +73,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
   <ChangeLog>First release.</ChangeLog>
+  <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
 </ModMetadata>
