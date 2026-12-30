@@ -2,9 +2,9 @@
 <ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>Gardens</Name>
   <Author>Murk</Author>
-  <Version>0.0.1</Version>
+  <Version>0.1.0</Version>
   <Description>[h1]Somewhere green, a long way from home[/h1]
-Build garden spaces inside your base: plants that trail and tower, water you can hear, screens to walk behind and ornaments to find among the leaves.
+It seems obvious to me that for the psychological wellbeing of a colonist on another world, surrounded by sterile environments and machinery, a green space is essential for much more than just food and oxygen. Since the early days of Stationeers I've always felt it would be amazing to have a truly vibrant green space, which I've wished I could create and this mod is my attempt to build that with options for softer surfaces, tall, climbing and trailing plants, water features and zen garden ornaments.
 
 [h2]Plants[/h2]
 Sixteen new plants, with seed packs sold by the Hydroponics Trader:
@@ -30,8 +30,8 @@ Sixteen new plants, with seed packs sold by the Hydroponics Trader:
 [h2]Ornaments[/h2]
 Ten shapes, chosen with the mouse wheel: balls in three sizes, a twelve-sided solid, a faceted ball, a cube, stacked cubes, nested frames, a twisted ring and a pierced monolith.
 [list]
-[*][b]Garden ornament[/b] (10 iron): grey, ready for any spray paint.
-[*][b]Gaze ornament[/b] (50 silver): mirror-polished, reflecting the room around it. The reflections cost some frame rate, more with many of them in view.
+[*][b]Garden ornament[/b] (10 iron): grey, paintable... try my paint blender mod for some really cool colours :).
+[*][b]Gaze ornament[/b] (50 silver): mirror-polished, reflecting the room around it. The reflections cost some frame rate, more with many of them in view so they are intentionally expensive to build and have a reduced refresh rate (still being balanced).
 [/list]
 
 [h2]Water[/h2]
@@ -46,13 +46,18 @@ Running water (a fountain or an open nozzle) and four living plants in one room 
 
 [h2]Building[/h2]
 [list]
-[*][b]Bamboo screen[/b]: your own canes in a frame. You can see between them, and air passes through.
+[*][b]Bamboo screen[/b]: cladding made from your own canes in a frame. Place the frame and fill it with harvested bamboo canes. You can see between them, and air passes through. Some plants can climb it if it is correctly placed.
+[*][b]Sprinkler[/b]: intended for watering a space (but you'll probably find other uses for it too)
 [*][b]Gravel floor and planting mound[/b] (needs Regolith): spread gravel over a floor, in your world's stone colour, and pile mounds on it to plant in. A mound's plant drinks the water lying in its grid cell.
 [/list]
+
+[h2]To do[/h2]
+Many of the plants could be used in new kitchen recipes. I haven't built these yet but intend to.
 
 [h2]Works with[/h2]
 [list]
 [*][b]Regolith[/b] (optional): adds the gravel floor and planting mound, and the hydrangea's colours.
+[*][b]Missions and Objectives[/b] (optional): new missions to grow particular plants, or to create garden spaces for colonists to enjoy, and the seeds available in appropriate reward tiers.
 [*][b]Plants and Nutrition[/b] (optional): the new plants take on its longer growth times and its needs.
 [/list]
 
