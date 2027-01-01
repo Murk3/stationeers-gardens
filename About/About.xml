@@ -2,7 +2,7 @@
 <ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>Gardens</Name>
   <Author>Murk</Author>
-  <Version>0.2.0</Version>
+  <Version>0.3.0</Version>
   <Description>[h1]Somewhere green, a long way from home[/h1]
 It seems obvious to me that for the psychological wellbeing of a colonist on another world, surrounded by sterile environments and machinery, a green space is essential for much more than just food and oxygen. Since the early days of Stationeers I've always felt it would be amazing to have a truly vibrant green space, which I've wished I could create and this mod is my attempt to build that with options for softer surfaces, tall, climbing and trailing plants, water features and zen garden ornaments.
 
@@ -18,7 +18,7 @@ Seventeen new plants, with seed packs sold by the Hydroponics Trader:
 [*][b]Hydrangea[/b]: pink. With Regolith installed it takes aluminium out of its water, unharmed, and flowers purple or blue once it has absorbed enough. It clears the water for the plants sharing it.
 [*][b]Trailing petunia[/b]: more colour, hanging.
 [*][b]Sunflower[/b]: tall. Once it has gone to seed, pick its kernels to eat or plant.
-[*][b]Poppy[/b]: bright red. Once the pods have formed, pick its seeds to eat or plant, and three flowers.
+[*][b]Poppy[/b]: bright red. Once the pods have formed, pick its seeds to eat or plant, and three flowers. Its seeds carry genes, so you can breed other colours, and some kinds are hard to find.
 [*][b]Rose[/b]: a slow, medium bush with thorns that can catch the suit of a colonist in an Eva Suit. Genetics drive the flower colour so with selective planting you can breed your own varieties.
 [*][b]Passion fruit[/b]: climbs a bamboo screen from a planting mound (needs Regolith), and fruits there.
 [*][b]Water lily[/b]: floats in the garden fountain.
@@ -75,7 +75,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.2.0: a new plant, the rose. A slow, medium bush with thorns that can catch the suit of a colonist in an Eva Suit. Its seeds carry its genes, which decide the colour of its petals, so you can breed new ones; stress on the parent (cold, heat, thin or thick air, polluted air) pushes them on, and some colours are hard to find. It gives four seed packets, and after you pick them it grows back and has to flower again. The poppy, the sunflower and the picked poppy have clearer names.</ChangeLog>
+  <ChangeLog>0.3.0: poppies can be bred for colour too, like roses. A poppy starts red with a dark blotch at the base of its petals, and stress on the parent (heat, cold, thick or thin air) changes its seeds' flowers in sharp steps: pink and white, plum and violet, orange and yellow, or a blotch that fades away. Some rarer kinds are hard to find. The poppy has new petal models.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
