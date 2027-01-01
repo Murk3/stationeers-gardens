@@ -77,7 +77,7 @@ namespace Murk.Gardens
                 set++;
             }
             Report(stages);
-            Plugin.Log.LogInfo($"[Gardens] Rose {_plant.ReferenceId}: cold {values.Cold:0.00}, heat {values.Heat:0.00}, pressure {values.LowPressure:0.00}/{values.HighPressure:0.00}, gas {values.GasResistance:0.00}/{values.GasProduction:0.00}, suffocation {values.Suffocation:0.00}, light {values.LightPerDay:0.00}/{values.LightTolerance:0.00}/{values.DarknessTolerance:0.00}: body {Hex(look.Body)}, edge {Hex(look.Edge)} x{look.EdgeStrength:0.00}, heart {Hex(look.Heart)} x{look.HeartStrength:0.00}, stripes {Hex(look.Stripe)} x{look.StripeStrength:0.00}, hidden {(look.HiddenName ?? "none")} {look.HiddenNearness:0.00}; set on {set} stage renderer(s).");
+            Plugin.Log.LogInfo($"[Gardens] Rose {_plant.ReferenceId}: cold {values.Cold:0.00}, heat {values.Heat:0.00}, pressure {values.LowPressure:0.00}/{values.HighPressure:0.00}, gas {values.GasResistance:0.00}/{values.GasProduction:0.00}, suffocation {values.Suffocation:0.00}, light {values.LightPerDay:0.00}/{values.LightTolerance:0.00}/{values.DarknessTolerance:0.00}, tolerances low-pressure {values.LowPressureTolerance:0.00}, high-pressure {values.HighPressureTolerance:0.00}, low-temperature {values.LowTemperatureTolerance:0.00}, high-temperature {values.HighTemperatureTolerance:0.00}: body {Hex(look.Body)}, edge {Hex(look.Edge)} x{look.EdgeStrength:0.00}, heart {Hex(look.Heart)} x{look.HeartStrength:0.00}, stripes {Hex(look.Stripe)} x{look.StripeStrength:0.00}, hidden {(look.HiddenName ?? "none")} {look.HiddenNearness:0.00}; set on {set} stage renderer(s).");
         }
 
         /// <summary>A gene's value, exaggerated by the play testing setting.</summary>
