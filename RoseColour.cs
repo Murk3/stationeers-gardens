@@ -48,15 +48,7 @@ namespace Murk.Gardens
 
             var genes = _plant.Genes;
             if (genes == null) return;
-            var values = new RoseGenes
-            {
-                Cold = Read(genes, Gene.LowTemperatureResistance), Heat = Read(genes, Gene.HighTemperatureResistance),
-                LowPressure = Read(genes, Gene.LowPressureResistance), HighPressure = Read(genes, Gene.HighPressureResistance),
-                GasResistance = Read(genes, Gene.UndesiredGasResistance), GasProduction = Read(genes, Gene.GasProduction),
-                Suffocation = Read(genes, Gene.SuffocationTolerance), LightPerDay = Read(genes, Gene.LightPerDay), LightTolerance = Read(genes, Gene.LightTolerance), DarknessTolerance = Read(genes, Gene.DarknessTolerance),
-                LowPressureTolerance = Read(genes, Gene.LowPressureTolerance), HighPressureTolerance = Read(genes, Gene.HighPressureTolerance),
-                LowTemperatureTolerance = Read(genes, Gene.LowTemperatureTolerance), HighTemperatureTolerance = Read(genes, Gene.HighTemperatureTolerance),
-            };
+            var values = Values(genes);
             var look = RoseColours.From(values);
             var colour = new Color(look.Body.R, look.Body.G, look.Body.B, 1f);
             if (colour == _last) return;
@@ -80,11 +72,23 @@ namespace Murk.Gardens
             Plugin.Log.LogInfo($"[Gardens] Rose {_plant.ReferenceId}: cold {values.Cold:0.00}, heat {values.Heat:0.00}, pressure {values.LowPressure:0.00}/{values.HighPressure:0.00}, gas {values.GasResistance:0.00}/{values.GasProduction:0.00}, suffocation {values.Suffocation:0.00}, light {values.LightPerDay:0.00}/{values.LightTolerance:0.00}/{values.DarknessTolerance:0.00}, tolerances low-pressure {values.LowPressureTolerance:0.00}, high-pressure {values.HighPressureTolerance:0.00}, low-temperature {values.LowTemperatureTolerance:0.00}, high-temperature {values.HighTemperatureTolerance:0.00}: body {Hex(look.Body)}, edge {Hex(look.Edge)} x{look.EdgeStrength:0.00}, heart {Hex(look.Heart)} x{look.HeartStrength:0.00}, stripes {Hex(look.Stripe)} x{look.StripeStrength:0.00}, hidden {(look.HiddenName ?? "none")} {look.HiddenNearness:0.00}; set on {set} stage renderer(s).");
         }
 
+        /// <summary>The gene values the rose's and the poppy's colours are read from (each exaggerated by the play testing setting).</summary>
+        internal static RoseGenes Values(GeneCollection genes) => new RoseGenes
+        {
+            Cold = Read(genes, Gene.LowTemperatureResistance), Heat = Read(genes, Gene.HighTemperatureResistance),
+            LowPressure = Read(genes, Gene.LowPressureResistance), HighPressure = Read(genes, Gene.HighPressureResistance),
+            GasResistance = Read(genes, Gene.UndesiredGasResistance), GasProduction = Read(genes, Gene.GasProduction),
+            Suffocation = Read(genes, Gene.SuffocationTolerance), LightPerDay = Read(genes, Gene.LightPerDay), LightTolerance = Read(genes, Gene.LightTolerance), DarknessTolerance = Read(genes, Gene.DarknessTolerance),
+            LowPressureTolerance = Read(genes, Gene.LowPressureTolerance), HighPressureTolerance = Read(genes, Gene.HighPressureTolerance),
+            LowTemperatureTolerance = Read(genes, Gene.LowTemperatureTolerance), HighTemperatureTolerance = Read(genes, Gene.HighTemperatureTolerance),
+            DarkPerDay = Read(genes, Gene.DarkPerDay), UndesiredGasTolerance = Read(genes, Gene.UndesiredGasTolerance),
+        };
+
         /// <summary>A gene's value, exaggerated by the play testing setting.</summary>
         private static float Read(GeneCollection genes, Gene gene) =>
             genes.Lookup.TryGetValue(gene, out var wrapper) ? Mathf.Clamp(wrapper.Value * Plugin.ColourGeneGain.Value, -1f, 1f) : 0f;
 
-        private static string Hex(Rgb c) => "#" + Mathf.RoundToInt(c.R * 255f).ToString("X2") + Mathf.RoundToInt(c.G * 255f).ToString("X2") + Mathf.RoundToInt(c.B * 255f).ToString("X2");
+        internal static string Hex(Rgb c) => "#" + Mathf.RoundToInt(c.R * 255f).ToString("X2") + Mathf.RoundToInt(c.G * 255f).ToString("X2") + Mathf.RoundToInt(c.B * 255f).ToString("X2");
 
         /// <summary>The art's texture with the four zones filled with the rose's colours (an inactive edge, heart or stripe takes the body colour).</summary>
         private static Texture2D Composite(RoseLook look)

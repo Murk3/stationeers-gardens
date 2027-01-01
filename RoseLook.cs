@@ -30,6 +30,7 @@ namespace Murk.Gardens
         public float LightTolerance;    // LightTolerance: the heart's colour
         public float DarknessTolerance; // DarknessTolerance: how strong the heart shows
         public float LowPressureTolerance, HighPressureTolerance, LowTemperatureTolerance, HighTemperatureTolerance; // for the hidden roses only
+        public float DarkPerDay, UndesiredGasTolerance; // used by the poppy only
     }
 
     /// <summary>What a rose looks like: its colours by zone, and how strongly the edge, heart and stripes show.</summary>

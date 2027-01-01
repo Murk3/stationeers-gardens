@@ -50,7 +50,7 @@ namespace Murk.Gardens
             { Hydrangea, ("Art/Plants/Hydrangea/HydrangeaStage", new[] { "00", "01", "02", "03", "04", "04", "04Purple", "04Purple", "04Blue", "04Blue", "Dead" }) },
             { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
-            { Poppy, ("Art/Plants/Poppy/PoppyStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
+            { Poppy, ("Art/Plants/PoppyNew/PoppyStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
             { Rose, ("Art/Plants/Rose/RoseStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
             { Basil, ("Art/Plants/Basil/BasilStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Samphire, ("Art/Plants/Samphire/SamphireStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
@@ -116,6 +116,7 @@ namespace Murk.Gardens
         {
             if (plant.GetComponent<PlantShape>() == null) plant.gameObject.AddComponent<PlantShape>();
             if (plant.PrefabName == Rose && plant.GetComponent<RoseColour>() == null) plant.gameObject.AddComponent<RoseColour>();
+            if (plant.PrefabName == Poppy && plant.GetComponent<PoppyColour>() == null) plant.gameObject.AddComponent<PoppyColour>();
             if (PlantShape.Meshes.ContainsKey(plant.PrefabHash)) return;
             var meshes = new Dictionary<(int Stage, bool Cramped, int Sides), Mesh>();
             var drawn = Drawn[plant.PrefabName];

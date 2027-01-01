@@ -17,7 +17,7 @@ namespace Murk.Gardens
         private void Awake()
         {
             Log = Logger;
-            ColourGeneGain = Config.Bind("Rose", "ColourGeneGain", 1f, "Play testing only: multiplies the rose's gene values before its colour is worked out. 1 is the real thing.");
+            ColourGeneGain = Config.Bind("Rose", "ColourGeneGain", 1f, "Play testing only: multiplies the rose's and the poppy's gene values before their colours are worked out. 1 is the real thing.");
             var harmony = new Harmony(Guid);
             foreach (var type in AccessTools.GetTypesFromAssembly(typeof(Plugin).Assembly))
             {
