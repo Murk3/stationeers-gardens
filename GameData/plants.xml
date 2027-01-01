@@ -366,6 +366,42 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenPoppy"/>
     </CustomSeed>
+    <CustomPlant Name="ItemGardenRose" StackQuantityMax="100" HarvestQuantityMax="4" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenRose">
+        <Mesh Path="Art/Plants/Rose/ItemRose.obj"/>
+        <Texture Path="Art/Plants/Rose/ItemRose_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Rose/ItemRose_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenRose"/>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/Rose/RoseStage00.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/Rose/RoseStage01.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/Rose/RoseStage02.obj"/>
+        </Stage>
+        <Stage Length="2400">
+            <Mesh Path="Art/Plants/Rose/RoseStage03.obj"/>
+        </Stage>
+        <Stage Length="2400" Mature="true">
+            <Mesh Path="Art/Plants/Rose/RoseStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Rose/RoseStage04Seed.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Rose/RoseStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenRose">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Rose/SeedBagRose_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Rose/SeedBagRose_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenRose"/>
+    </CustomSeed>
     <CustomPlant Name="ItemGardenBasil" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBasil">
         <Mesh Path="Art/Plants/Basil/ItemBasil.obj"/>
         <Texture Path="Art/Plants/Basil/ItemBasil_Dif.png"/>

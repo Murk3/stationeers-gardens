@@ -29,13 +29,14 @@ namespace Murk.Gardens
         public const string Petunia = "ItemGardenPetunia";
         public const string Sunflower = "ItemGardenSunflower";
         public const string Poppy = "ItemGardenPoppy";
+        public const string Rose = "ItemGardenRose"; // colour from its genes; a test version until the user has calibrated it
         public const string Basil = "ItemGardenBasil";
         public const string Samphire = "ItemGardenSamphire";
         public const string PassionFruit = "ItemGardenPassionFruit";
         public const string WaterLily = "ItemGardenWaterLily";
 
         /// <summary>The later flowers, and the seconds each of their timed stages takes.</summary>
-        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900), (Samphire, 900), (PassionFruit, 1800), (WaterLily, 900), (Poppy, 900) };
+        private static readonly (string Plant, int Seconds)[] Flowers = { (Hydrangea, 1800), (Petunia, 1800), (Sunflower, 1800), (Basil, 900), (Samphire, 900), (PassionFruit, 1800), (WaterLily, 900), (Poppy, 900), (Rose, 2400) };
 
         // The mesh of each growth stage in the order of plants.xml; a plant seeds with its mature shape.
         private static readonly Dictionary<string, (string Stem, string[] Stages)> Drawn = new Dictionary<string, (string, string[])>
@@ -50,6 +51,7 @@ namespace Murk.Gardens
             { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Poppy, ("Art/Plants/Poppy/PoppyStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
+            { Rose, ("Art/Plants/Rose/RoseStage", new[] { "00", "01", "02", "03", "04", "04Seed", "Dead" }) },
             { Basil, ("Art/Plants/Basil/BasilStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Samphire, ("Art/Plants/Samphire/SamphireStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { PassionFruit, ("Art/Plants/PassionFruit/PassionFruitStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
@@ -113,6 +115,7 @@ namespace Murk.Gardens
         private static void Shape(Plant plant)
         {
             if (plant.GetComponent<PlantShape>() == null) plant.gameObject.AddComponent<PlantShape>();
+            if (plant.PrefabName == Rose && plant.GetComponent<RoseColour>() == null) plant.gameObject.AddComponent<RoseColour>();
             if (PlantShape.Meshes.ContainsKey(plant.PrefabHash)) return;
             var meshes = new Dictionary<(int Stage, bool Cramped, int Sides), Mesh>();
             var drawn = Drawn[plant.PrefabName];
@@ -136,7 +139,7 @@ namespace Murk.Gardens
                 if (Trails(plant) && stage >= 3) Forms(meshes, stage, true, drawn.Stem + drawn.Stages[i] + "Ground");
             }
             PlantShape.Meshes[plant.PrefabHash] = meshes;
-            if (plant.PrefabName == Maple || plant.PrefabName == Lemon || plant.PrefabName == Hydrangea || plant.PrefabName == PassionFruit) CutOut(plant);
+            if (plant.PrefabName == Maple || plant.PrefabName == Lemon || plant.PrefabName == Hydrangea || plant.PrefabName == PassionFruit || plant.PrefabName == Rose) CutOut(plant);
             Plugin.Log.LogInfo($"[Gardens] {plant.PrefabName}: {plant.GrowthStates.Count} stages, {meshes.Count} alternative shape(s).");
         }
 
@@ -243,7 +246,7 @@ namespace Murk.Gardens
             switch (bag.Substring("SeedBag_Garden".Length))
             {
                 case "Banana": case "Lemon": return 250;
-                case "PassionFruit": case "Maple": return 200;
+                case "PassionFruit": case "Maple": case "Rose": return 200;
                 case "Samphire": case "Ivy": case "Bamboo": case "Hydrangea": case "Sunflower": case "Poppy": return 100;
                 default: return 50; // sweet potato, nasturtium, basil, lavender, petunia, water lily
             }

@@ -11,11 +11,21 @@ namespace Murk.Gardens
     [HarmonyPatch(typeof(Plant), nameof(Plant.SetNextStage))]
     internal static class SunflowerHead
     {
+        private const int SeedsPerRose = 4;
+        private static readonly System.Reflection.MethodBase SetSeeds = AccessTools.PropertySetter(typeof(Plant), "SeedQuantity");
+
         private static void Postfix(Plant __instance)
         {
-            if (__instance.PrefabName != GardenPlants.Sunflower && __instance.PrefabName != GardenPlants.Poppy || !GameManager.RunSimulation || !__instance.IsMature) return;
+            if (__instance.PrefabName != GardenPlants.Sunflower && __instance.PrefabName != GardenPlants.Poppy && __instance.PrefabName != GardenPlants.Rose || !GameManager.RunSimulation || !__instance.IsMature) return;
             if (__instance.IsSeeding)
             {
+                // a rose gives four seed packets and nothing else (the game gives one and then the crop, so the crop is set to none)
+                if (__instance.PrefabName == GardenPlants.Rose)
+                {
+                    SetSeeds.Invoke(__instance, new object[] { SeedsPerRose });
+                    __instance.HarvestQuantity = 0;
+                    return;
+                }
                 __instance.lifeRequirements.SetHarvestQuantityOnMature();
                 // the flowers come on top of the seeds
                 if (__instance.PrefabName == GardenPlants.Poppy && PoppyFlower.Ready) __instance.HarvestQuantity += PoppyFlower.PerPlant;

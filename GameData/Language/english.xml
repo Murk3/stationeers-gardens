@@ -141,7 +141,7 @@
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenSunflower</Key>
-			<Value>Sunflower Kernels</Value>
+			<Value>Sunflower</Value>
 			<Description>Tall, with a broad yellow head. Its kernels can be eaten or planted.</Description>
 		</RecordThing>
 		<RecordThing>
@@ -151,18 +151,28 @@
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenPoppy</Key>
-			<Value>Poppy Seeds</Value>
-			<Description>From a bright red poppy. They can be eaten or planted.</Description>
+			<Value>Poppy</Value>
+			<Description>A bright red poppy. Its seeds can be eaten or planted.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenPoppyFlower</Key>
-			<Value>Poppy</Value>
+			<Value>Poppy Flower</Value>
 			<Description>A bright red flower.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>SeedBag_GardenPoppy</Key>
 			<Value>Poppy Seed Packet</Value>
 			<Description>Grow red poppies. Their seeds can be eaten or planted.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ItemGardenRose</Key>
+			<Value>Rose</Value>
+			<Description>A rose bush. Its colours come from its genes.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenRose</Key>
+			<Value>Rose Seed Packet</Value>
+			<Description>Grow roses. Harvest seeds from one in seed and breed new colours.</Description>
 		</RecordThing>
 		<RecordThing>
 			<Key>ItemGardenBasil</Key>
@@ -444,6 +454,10 @@
 		<Record>
 			<Key>SellDataGardenPoppyPack</Key>
 			<Value>Poppy Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenRosePack</Key>
+			<Value>Rose Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenSamphirePack</Key>
