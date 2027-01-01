@@ -228,9 +228,11 @@ namespace Murk.Gardens
             float multiplier = value is float f && f > 0f ? f : 1f;
             for (int i = 0; i < flowers.Count; i++)
             {
-                // every timed stage is the same length; the seeding stages hold for good and are left
-                foreach (var stage in flowers[i].GrowthStates)
-                    if (stage.Length > 0f) stage.Length = Flowers[i].Seconds * multiplier;
+                // every drawn, timed stage is the same length; the seeding stages hold for good and are left. Stage 0 is the game's own
+                // one-second "seed" stage (the item's model, no shoot), so it is left too.
+                var states = flowers[i].GrowthStates;
+                for (int stage = 1; stage < states.Count; stage++)
+                    if (states[stage].Length > 0f) states[stage].Length = Flowers[i].Seconds * multiplier;
                 if (flowers[i].PrefabName == Basil) flowers[i].LifeRequirementsId = "LifeRequirementsItemGardenBasilPnN";
             }
             _flowersTimed = true;
