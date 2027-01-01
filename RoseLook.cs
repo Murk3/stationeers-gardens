@@ -153,7 +153,7 @@ namespace Murk.Gardens
         /// <summary>The rose for these genes.</summary>
         internal static RoseLook From(RoseGenes g)
         {
-            float red = Pigment(g.Cold), yellow = Pigment(g.Heat);
+            float red = Pigment(g.Cold, 0.12f), yellow = Pigment(g.Heat, 0.05f); // a starting seed is a light pink with a trace of yellow
             var body = Rgb.Lerp(Rgb.White, YellowPigment, yellow);
             body = Rgb.Lerp(body, RedPigment, red * 0.9f);
 
@@ -201,8 +201,8 @@ namespace Murk.Gardens
             return light < 0f ? Rgb.Lerp(c, new Rgb(0.70f, 0.20f, 0.65f), t) : Rgb.Lerp(c, new Rgb(1.00f, 0.50f, 0.12f), t);
         }
 
-        /// <summary>A pigment from its gene: a trace at a starting seed's zero, none below -0.05, all from +0.55.</summary>
-        private static float Pigment(float gene) => Rgb.Clamp01((gene + 0.05f) / 0.6f);
+        /// <summary>A pigment from its gene: none at or below -start, all from 0.6 - start. Red starts at 0.12 (a light pink at a starting seed's zero), yellow at 0.05 (a trace).</summary>
+        private static float Pigment(float gene, float start) => Rgb.Clamp01((gene + start) / 0.6f);
 
         private static Rgb Stops((float G, Rgb C)[] stops, float at)
         {
