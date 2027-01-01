@@ -33,4 +33,23 @@ namespace Murk.Gardens
             else __instance.HarvestQuantity = 0;
         }
     }
+
+    /// <summary>
+    /// The game puts a perennial plant back to the stage before its first mature one, which for the rose is the flowering stage. After its seeds
+    /// are picked the rose goes back one further, to the leafy bush without flowers, and has to flower again before it seeds.
+    /// </summary>
+    [HarmonyPatch(typeof(Plant), "ResetPerennialStage")]
+    internal static class RoseRegrowth
+    {
+        private const int BeforeFlowering = 3; // the leafy bush: the seed stage is index 0, then the drawn stages 00, 01, 02
+        private static readonly System.Reflection.MethodBase SetStage = AccessTools.PropertySetter(typeof(Plant), "Stage");
+        private static readonly System.Reflection.FieldInfo StageTime = AccessTools.Field(typeof(Plant), "_stageTime");
+
+        private static void Postfix(Plant __instance)
+        {
+            if (__instance.PrefabName != GardenPlants.Rose || !GameManager.RunSimulation) return;
+            SetStage.Invoke(__instance, new object[] { BeforeFlowering });
+            StageTime.SetValue(__instance, 0f);
+        }
+    }
 }

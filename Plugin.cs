@@ -7,7 +7,7 @@ namespace Murk.Gardens
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "com.murk.gardens";
-        public const string Version = "0.1.1"; // keep in step with About.xml
+        public const string Version = "0.2.0"; // keep in step with About.xml
 
         internal static BepInEx.Logging.ManualLogSource Log;
 

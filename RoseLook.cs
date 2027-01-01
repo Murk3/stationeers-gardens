@@ -23,9 +23,12 @@ namespace Murk.Gardens
         public float Heat;          // HighTemperatureResistance: yellow pigment
         public float LowPressure;   // LowPressureResistance: depth, with the next
         public float HighPressure;  // HighPressureResistance
-        public float GasResistance; // UndesiredGasResistance: edge above zero, heart below
+        public float GasResistance; // UndesiredGasResistance: the edge
         public float GasProduction; // GasProduction: the colour of the edge, heart and stripes
         public float Suffocation;   // SuffocationTolerance: stripes
+        public float LightPerDay;   // LightPerDay: tilts the edge, heart and stripe colours, cool to warm
+        public float LightTolerance;    // LightTolerance: the heart's colour
+        public float DarknessTolerance; // DarknessTolerance: how strong the heart shows
         public float LowPressureTolerance, HighPressureTolerance, LowTemperatureTolerance, HighTemperatureTolerance; // for the hidden roses only
     }
 
@@ -62,6 +65,12 @@ namespace Murk.Gardens
         {
             (-0.3f, new Rgb(1.00f, 1.00f, 1.00f)), (0.0f, new Rgb(1.00f, 0.93f, 0.70f)),
             (0.3f, new Rgb(1.00f, 0.85f, 0.15f)), (0.5f, new Rgb(1.00f, 0.55f, 0.10f)),
+        };
+        // the heart colour by the light tolerance gene
+        private static readonly (float G, Rgb C)[] HeartStops =
+        {
+            (-0.3f, new Rgb(1.00f, 1.00f, 1.00f)), (0.0f, new Rgb(1.00f, 0.93f, 0.70f)),
+            (0.25f, new Rgb(1.00f, 0.75f, 0.40f)), (0.5f, new Rgb(1.00f, 0.50f, 0.12f)),
         };
         // the purple family by depth (the average of the two pressure genes; high is pale)
         private static readonly (float D, Rgb C)[] PurpleStops =
@@ -156,9 +165,10 @@ namespace Murk.Gardens
             var look = new RoseLook
             {
                 Body = body,
-                Edge = Stops(EdgeStops, g.GasProduction), Heart = Stops(EdgeStops, g.GasProduction), Stripe = Stops(StripeStops, g.GasProduction),
+                // the light gene tilts all three from cool (violet) to warm (orange)
+                Edge = Tilt(Stops(EdgeStops, g.GasProduction), g.LightPerDay), Heart = Tilt(Stops(HeartStops, g.LightTolerance), g.LightPerDay), Stripe = Tilt(Stops(StripeStops, g.GasProduction), g.LightPerDay),
                 EdgeStrength = Rgb.Clamp01((g.GasResistance - 0.2f) / 0.3f),
-                HeartStrength = Rgb.Clamp01((-g.GasResistance - 0.2f) / 0.3f),
+                HeartStrength = Rgb.Clamp01((g.DarknessTolerance - 0.2f) / 0.3f),
                 StripeStrength = Rgb.Clamp01((g.Suffocation - 0.4f) / 0.3f),
             };
             look.EdgeStrength *= 1f - look.StripeStrength; // stripes take the place of an edge
@@ -182,6 +192,13 @@ namespace Murk.Gardens
                 look.HiddenNearness = bestWeight;
             }
             return look;
+        }
+
+        /// <summary>A colour leaned toward violet (light gene below zero) or orange (above), up to 60% by +-0.5.</summary>
+        private static Rgb Tilt(Rgb c, float light)
+        {
+            float t = Math.Min(1f, Math.Abs(light) / 0.5f) * 0.6f;
+            return light < 0f ? Rgb.Lerp(c, new Rgb(0.70f, 0.20f, 0.65f), t) : Rgb.Lerp(c, new Rgb(1.00f, 0.50f, 0.12f), t);
         }
 
         /// <summary>A pigment from its gene: a trace at a starting seed's zero, none below -0.05, all from +0.55.</summary>

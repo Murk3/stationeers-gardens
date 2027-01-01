@@ -2,7 +2,7 @@
 <ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>Gardens</Name>
   <Author>Murk</Author>
-  <Version>0.1.1</Version>
+  <Version>0.2.0</Version>
   <Description>[h1]Somewhere green, a long way from home[/h1]
 It seems obvious to me that for the psychological wellbeing of a colonist on another world, surrounded by sterile environments and machinery, a green space is essential for much more than just food and oxygen. Since the early days of Stationeers I've always felt it would be amazing to have a truly vibrant green space, which I've wished I could create and this mod is my attempt to build that with options for softer surfaces, tall, climbing and trailing plants, water features and zen garden ornaments.
 
@@ -75,7 +75,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.1.1: fountains evaporate a quarter as fast as before. Seed packs at the Hydroponics Trader are now priced by what the plant gives, from 50 to 250 credits, instead of all 50. The description links the source code and the other mods.</ChangeLog>
+  <ChangeLog>0.2.0: a new plant, the rose. A slow, medium bush with thorns that can catch the suit of a colonist in an Eva Suit. Its colours come from its genes, so you can breed new ones, and some are hard to find. It gives four seed packets, and after you pick them it grows back and has to flower again. The poppy, the sunflower and the picked poppy have clearer names.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
