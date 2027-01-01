@@ -378,7 +378,7 @@ namespace Murk.Gardens
 
         private static readonly PressurekPa VentPerTick = new PressurekPa(500.0);
         /// <summary>Litres a game day from still water at 20 °C into dry air, and how much faster with the pump running.</summary>
-        private const double StillLitresADay = 3.0; // a square metre of basin
+        private const double StillLitresADay = 0.75; // a square metre of basin (a quarter of the first figure, 3.0)
         private static readonly double[] Times = { 1.5, 1.5, 1.5, 2.0, 1.2 }; // running, by setting
         private const double MolesPerLitre = 55.5;
         private static readonly TemperatureKelvin Reference = new TemperatureKelvin(293.15);

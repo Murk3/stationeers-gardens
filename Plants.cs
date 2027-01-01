@@ -238,12 +238,23 @@ namespace Murk.Gardens
                 plant.GrowthStates[i].Length = seconds[i] * multiplier;
         }
 
+        private static int Price(string bag)
+        {
+            switch (bag.Substring("SeedBag_Garden".Length))
+            {
+                case "Banana": case "Lemon": return 250;
+                case "PassionFruit": case "Maple": return 200;
+                case "Samphire": case "Ivy": case "Bamboo": case "Hydrangea": case "Sunflower": case "Poppy": return 100;
+                default: return 50; // sweet potato, nasturtium, basil, lavender, petunia, water lily
+            }
+        }
+
         private static void Sell(string bag, string nameKey)
         {
             var trader = TraderData.AllTraderData.Find(t => t.Id == "HydroponicsTrader");
             if (trader == null || trader.SellData.Exists(s => s.SellingItem?.PrefabName == bag)) return;
-            // the price of the potato seed pack, three to a pack as that is
-            var xml = $"<Sell Value=\"50\" DebugId=\"{bag}\"><Name Key=\"{nameKey}\"/><Stock Min=\"1\" Max=\"1\"/><Item Id=\"{bag}\"><Quantity Value=\"3\"/></Item></Sell>";
+            // three to a pack, as in the game; the price by what the plant gives
+            var xml = $"<Sell Value=\"{Price(bag)}\" DebugId=\"{bag}\"><Name Key=\"{nameKey}\"/><Stock Min=\"1\" Max=\"1\"/><Item Id=\"{bag}\"><Quantity Value=\"3\"/></Item></Sell>";
             var sell = (SellData)new XmlSerializer(typeof(SellData), new XmlRootAttribute("Sell")).Deserialize(new StringReader(xml));
             sell.Initialize(null);
             trader.SellData.Add(sell);
