@@ -616,4 +616,32 @@
         <GrowTemperatureC MidPoint="25" CenterSize="10" LowSize="20" HighSize="20"/>
         <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
     </LifeRequirements>
+    <LifeRequirements Id="LifeRequirementsItemGardenLichen">
+        <LiquidPerTick Type="Water" Moles="0.00002"/>
+        <Inhaled Type="CarbonDioxide" Moles="0.0012" Ratio="0.01"/>
+        <Exhaled Type="Oxygen" Moles="0.0012"/>
+        <HarmfulGas Type="Pollutant" PartialPressure="1"/>
+        <HarmfulGas Type="Volatiles" PartialPressure="1"/>
+        <HarmfulGas Type="Silanol" PartialPressure="1"/>
+        <HarmfulGas Type="HydrochloricAcid" PartialPressure="0.1"/>
+        <HarmfulGas Type="Hydrazine" PartialPressure="0.1"/>
+        
+        <WaterUsage Base="1"/>
+        <GasProduction Base="1"/>
+        <GrowthSpeedMultiplier Base="1"/>
+        <TimeUntilDehydrationDamage Base="3600"/>
+        <TimeUntilUndesiredGasDamage Base="1800"/>
+        <UndesiredGasResistance Base="0.25"/>
+        <TimeUntilFrozenDamage Base="120"/>
+        <TimeUntilOverHeatedDamage Base="120"/>
+        <TimeUntilSuffocatedDamage Base="1200"/>
+        <TimeUntilLowPressureDamage Base="120"/>
+        <TimeUntilHighPressureDamage Base="120"/>
+        <TimeUntilLightDamage Base="3600"/>
+        <TimeUntilDarknessDamage Base="3600"/>
+        <LightPerDay Base="240" Invert="true"/>
+        <DarknessPerDay Base="400" Invert="true"/>
+        <GrowTemperatureC MidPoint="10" CenterSize="20" LowSize="30" HighSize="15"/>
+        <GrowPressure MidPoint="75" CenterSize="50" LowSize="25" HighSize="100" Clamp="true"/>
+    </LifeRequirements>
 </GameData>

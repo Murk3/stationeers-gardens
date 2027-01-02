@@ -7,7 +7,7 @@
 It seems obvious to me that for the psychological wellbeing of a colonist on another world, surrounded by sterile environments and machinery, a green space is essential for much more than just food and oxygen. Since the early days of Stationeers I've always felt it would be amazing to have a truly vibrant green space, which I've wished I could create and this mod is my attempt to build that with options for softer surfaces, tall, climbing and trailing plants, water features and zen garden ornaments.
 
 [h2]Plants[/h2]
-Eighteen new plants, with seed packs sold by the Hydroponics Trader:
+Nineteen new plants, with seed packs sold by the Hydroponics Trader:
 [list]
 [*][b]Sweet potato[/b]: a trailing vine. Its vines hang where there is a metre of space below, and run along the ground where there is not. Don't eat it raw.
 [*][b]Dwarf banana[/b]: give it a room two storeys high and it grows big and fruits. Under a low ceiling it stays an ornamental plant.
@@ -26,6 +26,7 @@ Eighteen new plants, with seed packs sold by the Hydroponics Trader:
 [*][b]Basil[/b]: a small fragrant herb.
 [*][b]Samphire[/b]: edible shoots that like salt. With Regolith it cleans salt out of shared water.
 [*][b]Dwarf lemon[/b]: a small tree that flowers, fruits and fruits again.
+[*][b]Lichen[/b]: a slow, low crust of lichen that bleaches in polluted air and recovers in clean air. Its seeds carry genes, so you can breed its colours and how readily it shows bad air. Decorative.
 [*][b]Clumping bamboo[/b]: a fast green screen up to 2.5 m tall, harvested for canes.
 [/list]
 
@@ -76,7 +77,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage. Japanese maples make seeds, turn their leaves in cool air, and can be bred for leaf colour. The fountain is quieter and carries less far. Our plants now show their own shape, not a potato, when you hold one to place it.</ChangeLog>
+  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage. A new plant, the lichen, a decorative patch that bleaches in polluted air; it can be bred for colour and for how strongly it reacts. Japanese maples make seeds, turn their leaves in cool air, and can be bred for leaf colour. The fountain is quieter and carries less far. Our plants now show their own shape, not a potato, when you hold one to place it.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>

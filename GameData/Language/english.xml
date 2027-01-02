@@ -185,6 +185,16 @@
 			<Description>Grow chillies. Pick ripe fruit and breed new colours, shapes and strengths.</Description>
 		</RecordThing>
 		<RecordThing>
+			<Key>ItemGardenLichen</Key>
+			<Value>Lichen</Value>
+			<Description>A slow, hardy crust of lichen. It bleaches in polluted air.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenLichen</Key>
+			<Value>Lichen Seed Packet</Value>
+			<Description>Grow lichen. It is bred for colour, and for how readily it shows bad air.</Description>
+		</RecordThing>
+		<RecordThing>
 			<Key>ItemGardenBasil</Key>
 			<Value>Basil</Value>
 			<Description>A fragrant herb, good to eat fresh.</Description>
@@ -500,6 +510,10 @@
 		<Record>
 			<Key>SellDataGardenChilliPack</Key>
 			<Value>Chilli Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenLichenPack</Key>
+			<Value>Lichen Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenSamphirePack</Key>

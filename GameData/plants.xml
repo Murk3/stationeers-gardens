@@ -457,6 +457,42 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenChilli"/>
     </CustomSeed>
+    <CustomPlant Name="ItemGardenLichen" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenLichen">
+        <Mesh Path="Art/Plants/Lichen/ItemLichen.obj"/>
+        <Texture Path="Art/Plants/Lichen/ItemLichen_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Lichen/ItemLichen_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenLichen"/>
+        <Stage Length="5400">
+            <Mesh Path="Art/Plants/Lichen/LichenStage00.obj"/>
+        </Stage>
+        <Stage Length="5400">
+            <Mesh Path="Art/Plants/Lichen/LichenStage01.obj"/>
+        </Stage>
+        <Stage Length="5400">
+            <Mesh Path="Art/Plants/Lichen/LichenStage02.obj"/>
+        </Stage>
+        <Stage Length="5400">
+            <Mesh Path="Art/Plants/Lichen/LichenStage03.obj"/>
+        </Stage>
+        <Stage Length="5400" Mature="true">
+            <Mesh Path="Art/Plants/Lichen/LichenStage03.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Lichen/LichenStage03.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Lichen/LichenStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenLichen">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Lichen/SeedBagLichen_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Lichen/SeedBagLichen_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenLichen"/>
+    </CustomSeed>
     <CustomPlant Name="ItemGardenBasil" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBasil">
         <Mesh Path="Art/Plants/Basil/ItemBasil.obj"/>
         <Texture Path="Art/Plants/Basil/ItemBasil_Dif.png"/>
