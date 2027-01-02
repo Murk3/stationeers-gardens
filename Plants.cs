@@ -47,7 +47,7 @@ namespace Murk.Gardens
             { Nasturtium, ("Art/Plants/Nasturtium/NasturtiumStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Ivy, ("Art/Plants/Ivy/IvyStage", new[] { "00", "01", "02", "03", "04", "Dead" }) },
             { Lavender, ("Art/Plants/Lavender/LavenderStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
-            { Maple, ("Art/Plants/JapaneseMaple/MapleStage", new[] { "00", "01", "02", "03", "04", "05", "Dead" }) },
+            { Maple, ("Art/Plants/JapaneseMapleNew/MapleStage", new[] { "00", "01", "02", "03", "04", "05", "05Seed", "05", "05Seed", "05", "05Seed", "Dead" }) },
             { Hydrangea, ("Art/Plants/Hydrangea/HydrangeaStage", new[] { "00", "01", "02", "03", "04", "04", "04Purple", "04Purple", "04Blue", "04Blue", "Dead" }) },
             { Petunia, ("Art/Plants/Petunia/PetuniaStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
             { Sunflower, ("Art/Plants/Sunflower/SunflowerStage", new[] { "00", "01", "02", "03", "04", "04", "Dead" }) },
@@ -121,6 +121,7 @@ namespace Murk.Gardens
             if (plant.PrefabName == Rose && plant.GetComponent<RoseColour>() == null) plant.gameObject.AddComponent<RoseColour>();
             if (plant.PrefabName == Poppy && plant.GetComponent<PoppyColour>() == null) plant.gameObject.AddComponent<PoppyColour>();
             if (plant.PrefabName == Chilli && plant.GetComponent<ChilliPlant>() == null) plant.gameObject.AddComponent<ChilliPlant>();
+            if (plant.PrefabName == Maple && plant.GetComponent<MapleColour>() == null) plant.gameObject.AddComponent<MapleColour>();
             if (PlantShape.Meshes.ContainsKey(plant.PrefabHash)) return;
             var meshes = new Dictionary<(int Stage, bool Cramped, int Sides), Mesh>();
             var drawn = Drawn[plant.PrefabName];
@@ -213,6 +214,8 @@ namespace Murk.Gardens
             Retime(ivy, multiplier, 1, 1800, 1800, 1800, 1800);
             Retime(lavender, multiplier, 1, 900, 900, 900, 900, 900);
             Retime(maple, multiplier, 1, 2880, 2880, 2880, 2880, 2880);
+            // the grown stages of each colour step are timed too (the seeding ones hold for good)
+            for (int i = 6; i < maple.GrowthStates.Count - 1; i += 2) maple.GrowthStates[i].Length = 2880 * multiplier;
             Retime(bamboo, multiplier, 1, 1400, 1400, 1400, 1800, 1800);
             bamboo.LifeRequirementsId = "LifeRequirementsItemGardenBambooPnN";
             banana.LifeRequirementsId = "LifeRequirementsItemGardenBananaPnN";

@@ -176,37 +176,53 @@
         <Plant Id="ItemGardenLavender"/>
     </CustomSeed>
     <CustomPlant Name="ItemGardenMaple" StackQuantityMax="20" HarvestQuantityMax="0" Nutrition="0" LifeRequirementsId="LifeRequirementsItemGardenMaple">
-        <Mesh Path="Art/Plants/JapaneseMaple/ItemMaple.obj"/>
-        <Texture Path="Art/Plants/JapaneseMaple/ItemMaple_Dif.png"/>
-        <Thumbnail Path="Art/Plants/JapaneseMaple/ItemMaple_Thumb.png"/>
+        <Mesh Path="Art/Plants/JapaneseMapleNew/ItemMaple.obj"/>
+        <Texture Path="Art/Plants/JapaneseMapleNew/ItemMaple_Dif.png"/>
+        <Thumbnail Path="Art/Plants/JapaneseMapleNew/ItemMaple_Thumb.png"/>
         <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="6"/>
         <Seed Id="SeedBag_GardenMaple"/>
         <Stage Length="2880">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage00.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage00.obj"/>
         </Stage>
         <Stage Length="2880">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage01.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage01.obj"/>
         </Stage>
         <Stage Length="2880">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage02.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage02.obj"/>
         </Stage>
         <Stage Length="2880">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage03.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage03.obj"/>
         </Stage>
         <Stage Length="2880">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage04.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage04.obj"/>
         </Stage>
-        <Stage Length="-1" Mature="true">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStage05.obj"/>
+        <Stage Length="2880" Mature="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05Seed.obj"/>
+        </Stage>
+        <Stage Length="2880" Mature="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05Seed.obj"/>
+        </Stage>
+        <Stage Length="2880" Mature="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStage05Seed.obj"/>
         </Stage>
         <Stage Length="0" Dead="true">
-            <Mesh Path="Art/Plants/JapaneseMaple/MapleStageDead.obj"/>
+            <Mesh Path="Art/Plants/JapaneseMapleNew/MapleStageDead.obj"/>
         </Stage>
     </CustomPlant>
     <CustomSeed Name="SeedBag_GardenMaple">
         <Mesh Path="Meshes/Plants/SeedBag.obj"/>
-        <Texture Path="Art/Plants/JapaneseMaple/SeedBagMaple_Dif.png"/>
-        <Thumbnail Path="Art/Plants/JapaneseMaple/SeedBagMaple_Thumb.png"/>
+        <Texture Path="Art/Plants/JapaneseMapleNew/SeedBagMaple_Dif.png"/>
+        <Thumbnail Path="Art/Plants/JapaneseMapleNew/SeedBagMaple_Thumb.png"/>
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenMaple"/>
     </CustomSeed>

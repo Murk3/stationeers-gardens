@@ -14,7 +14,7 @@ Eighteen new plants, with seed packs sold by the Hydroponics Trader:
 [*][b]Nasturtium[/b]: trailing or spreading, with edible leaves and flowers.
 [*][b]Ivy[/b]: a slow, hardy trailer grown for its looks. It can also climb a bamboo screen, and it slowly takes pollutant out of the air.
 [*][b]Lavender[/b]: purple flower spikes.
-[*][b]Japanese maple[/b]: a red-leaved feature tree for a room two storeys high; under a low ceiling it stays small.
+[*][b]Japanese maple[/b]: a feature tree for a room two storeys high; under a low ceiling it stays small. It starts green and turns in cool air, it makes seeds, and its seeds carry genes, so you can breed the leaf colours.
 [*][b]Hydrangea[/b]: pink. With Regolith installed it takes aluminium out of its water, unharmed, and flowers purple or blue once it has absorbed enough. It clears the water for the plants sharing it.
 [*][b]Trailing petunia[/b]: more colour, hanging.
 [*][b]Sunflower[/b]: tall. Once it has gone to seed, pick its kernels to eat or plant.
@@ -76,7 +76,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage. The fountain is quieter and carries less far. Our plants now show their own shape, not a potato, when you hold one to place it.</ChangeLog>
+  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage. Japanese maples make seeds, turn their leaves in cool air, and can be bred for leaf colour. The fountain is quieter and carries less far. Our plants now show their own shape, not a potato, when you hold one to place it.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>
