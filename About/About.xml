@@ -76,7 +76,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage.</ChangeLog>
+  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage. The fountain is quieter and carries less far. Our plants now show their own shape, not a potato, when you hold one to place it.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>

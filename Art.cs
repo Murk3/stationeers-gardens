@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Items;
 using Assets.Scripts.UI;
 using UnityEngine;
 
@@ -240,6 +241,21 @@ namespace Murk.Gardens
             thing.Thumbnail = sprite;
             if (thing.Thumbnails != null)
                 for (int i = 0; i < thing.Thumbnails.Length; i++) thing.Thumbnails[i] = sprite;
+        }
+
+        private static readonly HashSet<string> PlantGhosts = new HashSet<string>();
+
+        /// <summary>
+        /// Our plants were given the potato's placement ghost; a picked plant's ghost is its own item model instead (for the chilli, whose model follows
+        /// each fruit's genes, the prefab's own heap of long chillies).
+        /// </summary>
+        internal static void PlantPreview(Plant plant)
+        {
+            if (plant == null || plant.GrowthStates.Count == 0 || !PlantGhosts.Add(plant.PrefabName)) return;
+            var visual = plant.GrowthStates[0].Visualizer;
+            var filter = visual != null ? visual.GetComponent<MeshFilter>() : null;
+            if (filter == null || filter.sharedMesh == null) { Plugin.Log.LogWarning($"[Gardens] {plant.PrefabName}: no item model to make its placement ghost from."); return; }
+            Preview(plant, InRoot(plant.transform, filter, filter.sharedMesh));
         }
 
         private static Mesh InRoot(Transform root, MeshFilter filter, Mesh mesh)

@@ -593,6 +593,10 @@ namespace Murk.Gardens
             if (running) Voice(sound);
         }
 
+        // a little quieter than before, and heard over less of the distance (draft shares, for the user to set)
+        private const float Quieter = 0.7f, Nearer = 0.5f;
+        private bool _distanceSet;
+
         // by setting (bubbler, low jet, full jet, bowls, spout): how loud, and how high
         private static readonly float[] Loudness = { 0.8f, 0.85f, 1.15f, 1.1f, 1.05f }, Height = { 1f, 1.07f, 1.02f, 0.96f, 0.9f };
 
@@ -605,7 +609,16 @@ namespace Murk.Gardens
             int setting = FountainCentre.Chosen(_self);
             if (setting == FountainCentre.Spout && _wall == null) setting = FountainCentre.Bubbler;
             float apart = 1f + ((int)(_self.ReferenceId * 7919L % 101L) - 50) * 0.0008f; // up to 4 % either way
-            sound.SetVolumeMultiplier(Mathf.Clamp01(0.7f * Mathf.Pow(_shape.Area, 0.2f) * Loudness[setting]));
+            sound.SetVolumeMultiplier(Mathf.Clamp01(Quieter * 0.7f * Mathf.Pow(_shape.Area, 0.2f) * Loudness[setting]));
+            // the shower's sound carries a long way: this fountain's is heard over a shorter distance (its own source, so no other sound changes)
+            var source = sound.AudioSource;
+            if (!_distanceSet && source != null)
+            {
+                _distanceSet = true;
+                float was = source.maxDistance;
+                source.maxDistance = Mathf.Max(source.minDistance + 1f, was * Nearer);
+                Plugin.Log.LogInfo($"[Gardens] Fountain sound range: {was:0.0} m (min {source.minDistance:0.0} m) cut to {source.maxDistance:0.0} m, volume x{Quieter:0.00}.");
+            }
             sound.SetPitchMultiplier(Mathf.Pow(_shape.Area, -0.1f) * Height[setting] * apart);
         }
 

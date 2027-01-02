@@ -19,6 +19,7 @@ namespace Murk.Gardens
         private static Color32[] _base;
         private static int _width, _height;
         private static bool _tried;
+        private static int _logged;
         private static readonly Dictionary<int, Sprite> Sprites = new Dictionary<int, Sprite>();
 
         private static void Postfix(Thing __instance, ref Sprite __result)
@@ -27,6 +28,12 @@ namespace Murk.Gardens
             if (look == null) return;
             var sprite = For(look.Value.Ripe);
             if (sprite != null) __result = sprite;
+            // for finding why a just-picked fruit's icon can show the painted red (the first requests only)
+            if (_logged < 60 && __instance is Plant plant)
+            {
+                _logged++;
+                Plugin.Log.LogInfo($"[Gardens] Chilli icon asked for {plant.ReferenceId}: {plant.StackedGeneCollections.Count} gene set(s), ripe {RoseColour.Hex(look.Value.Ripe)} ({look.Value.RipeName}), sprite {(sprite != null ? "recoloured" : "painted")}, thread {System.Threading.Thread.CurrentThread.ManagedThreadId}.");
+            }
         }
 
         private static Sprite For(Rgb ripe)

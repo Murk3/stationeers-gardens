@@ -50,6 +50,20 @@ namespace Murk.Gardens
             }
         }
 
+        /// <summary>
+        /// A harvested fruit is made in the hand or slot first and given its genes after, so the slot's picture was drawn from a gene-less fruit (the
+        /// painted red). The slot is drawn again once the harvest, with its genes and any merge into a stack, is done.
+        /// </summary>
+        [HarmonyPatch(typeof(Plant), "HarvestPlant")]
+        private static class HarvestRefresh
+        {
+            private static void Postfix(Plant __instance, Slot sourceSlot)
+            {
+                if (__instance == null || __instance.PrefabName != GardenPlants.Chilli || sourceSlot == null) return;
+                sourceSlot.RefreshSlotDisplay();
+            }
+        }
+
         [HarmonyPatch(typeof(Human), nameof(Human.OnConsumeFood))]
         private static class Eaten
         {

@@ -116,6 +116,7 @@ namespace Murk.Gardens
 
         private static void Shape(Plant plant)
         {
+            Art.PlantPreview(plant);
             if (plant.GetComponent<PlantShape>() == null) plant.gameObject.AddComponent<PlantShape>();
             if (plant.PrefabName == Rose && plant.GetComponent<RoseColour>() == null) plant.gameObject.AddComponent<RoseColour>();
             if (plant.PrefabName == Poppy && plant.GetComponent<PoppyColour>() == null) plant.gameObject.AddComponent<PoppyColour>();
