@@ -81,7 +81,7 @@ namespace Murk.Gardens
             Suffocation = Read(genes, Gene.SuffocationTolerance), LightPerDay = Read(genes, Gene.LightPerDay), LightTolerance = Read(genes, Gene.LightTolerance), DarknessTolerance = Read(genes, Gene.DarknessTolerance),
             LowPressureTolerance = Read(genes, Gene.LowPressureTolerance), HighPressureTolerance = Read(genes, Gene.HighPressureTolerance),
             LowTemperatureTolerance = Read(genes, Gene.LowTemperatureTolerance), HighTemperatureTolerance = Read(genes, Gene.HighTemperatureTolerance),
-            DarkPerDay = Read(genes, Gene.DarkPerDay), UndesiredGasTolerance = Read(genes, Gene.UndesiredGasTolerance),
+            DarkPerDay = Read(genes, Gene.DarkPerDay), UndesiredGasTolerance = Read(genes, Gene.UndesiredGasTolerance), DroughtTolerance = Read(genes, Gene.DroughtTolerance), WaterUsage = Read(genes, Gene.WaterUsage), GrowthSpeed = Read(genes, Gene.GrowthSpeedMultiplier),
         };
 
         /// <summary>A gene's value, exaggerated by the play testing setting.</summary>

@@ -402,6 +402,45 @@
         <Blueprint Id="BlueprintItemSeedBag"/>
         <Plant Id="ItemGardenRose"/>
     </CustomSeed>
+    <CustomPlant Name="ItemGardenChilli" StackQuantityMax="20" HarvestQuantityMax="6" Nutrition="2" MoodBonus="0" LifeRequirementsId="LifeRequirementsItemGardenChilli">
+        <Mesh Path="Art/Plants/Chilli/ItemChilli.obj"/>
+        <Texture Path="Art/Plants/Chilli/ChilliItem_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Chilli/ItemChilli_Thumb.png"/>
+        <Blueprint Id="BlueprintItemPotato"/>
+        <Perennial RevertToStage="4"/>
+        <Seed Id="SeedBag_GardenChilli"/>
+        <Stage Length="2700">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage00.obj"/>
+        </Stage>
+        <Stage Length="2700">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage01.obj"/>
+        </Stage>
+        <Stage Length="2700">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage02.obj"/>
+        </Stage>
+        <Stage Length="2700">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage03.obj"/>
+        </Stage>
+        <Stage Length="2700" Mature="true">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage04.obj"/>
+        </Stage>
+        <Stage Length="2700" Mature="true">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage04.obj"/>
+        </Stage>
+        <Stage Length="-1" Mature="true" Seeding="true">
+            <Mesh Path="Art/Plants/Chilli/ChilliStage04.obj"/>
+        </Stage>
+        <Stage Length="0" Dead="true">
+            <Mesh Path="Art/Plants/Chilli/ChilliStageDead.obj"/>
+        </Stage>
+    </CustomPlant>
+    <CustomSeed Name="SeedBag_GardenChilli">
+        <Mesh Path="Meshes/Plants/SeedBag.obj"/>
+        <Texture Path="Art/Plants/Chilli/SeedBagChilli_Dif.png"/>
+        <Thumbnail Path="Art/Plants/Chilli/SeedBagChilli_Thumb.png"/>
+        <Blueprint Id="BlueprintItemSeedBag"/>
+        <Plant Id="ItemGardenChilli"/>
+    </CustomSeed>
     <CustomPlant Name="ItemGardenBasil" StackQuantityMax="20" HarvestQuantityMax="2" Nutrition="2" MoodBonus="0.1" LifeRequirementsId="LifeRequirementsItemGardenBasil">
         <Mesh Path="Art/Plants/Basil/ItemBasil.obj"/>
         <Texture Path="Art/Plants/Basil/ItemBasil_Dif.png"/>

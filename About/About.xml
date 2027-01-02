@@ -2,12 +2,12 @@
 <ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>Gardens</Name>
   <Author>Murk</Author>
-  <Version>0.3.0</Version>
+  <Version>0.4.0</Version>
   <Description>[h1]Somewhere green, a long way from home[/h1]
 It seems obvious to me that for the psychological wellbeing of a colonist on another world, surrounded by sterile environments and machinery, a green space is essential for much more than just food and oxygen. Since the early days of Stationeers I've always felt it would be amazing to have a truly vibrant green space, which I've wished I could create and this mod is my attempt to build that with options for softer surfaces, tall, climbing and trailing plants, water features and zen garden ornaments.
 
 [h2]Plants[/h2]
-Seventeen new plants, with seed packs sold by the Hydroponics Trader:
+Eighteen new plants, with seed packs sold by the Hydroponics Trader:
 [list]
 [*][b]Sweet potato[/b]: a trailing vine. Its vines hang where there is a metre of space below, and run along the ground where there is not. Don't eat it raw.
 [*][b]Dwarf banana[/b]: give it a room two storeys high and it grows big and fruits. Under a low ceiling it stays an ornamental plant.
@@ -20,6 +20,7 @@ Seventeen new plants, with seed packs sold by the Hydroponics Trader:
 [*][b]Sunflower[/b]: tall. Once it has gone to seed, pick its kernels to eat or plant.
 [*][b]Poppy[/b]: bright red. Once the pods have formed, pick its seeds to eat or plant, and three flowers. Its seeds carry genes, so you can breed other colours, and some kinds are hard to find.
 [*][b]Rose[/b]: a slow, medium bush with thorns that can catch the suit of a colonist in an Eva Suit. Genetics drive the flower colour so with selective planting you can breed your own varieties.
+[*][b]Chilli[/b]: a tall bush that fruits in shapes from long and thin to round, in every colour from green to red, cream and brown, and in strengths from mild to blistering. Its seeds carry genes, so you can breed your own. The fruit shows its heat in Scoville units, and the hotter it is the more it lifts your mood and the thirstier it makes you.
 [*][b]Passion fruit[/b]: climbs a bamboo screen from a planting mound (needs Regolith), and fruits there.
 [*][b]Water lily[/b]: floats in the garden fountain.
 [*][b]Basil[/b]: a small fragrant herb.
@@ -75,7 +76,7 @@ Many of the plants could be used in new kitchen recipes. I haven't built these y
 The source code is on [url=https://github.com/Murk3/stationeers-gardens]GitHub[/url].
 
 The fountain's sound is "Fountain of a Japanese Temple" from BigSoundBank (CC0).</Description>
-  <ChangeLog>0.3.0: poppies can be bred for colour too, like roses. A poppy starts red with a dark blotch at the base of its petals, and stress on the parent (heat, cold, thick or thin air) changes its seeds' flowers in sharp steps: pink and white, plum and violet, orange and yellow, or a blotch that fades away. Some rarer kinds are hard to find. The poppy has new petal models.</ChangeLog>
+  <ChangeLog>0.4.0: new plant, the chilli. Its fruit varies in colour, shape, size and heat, all from its genes, and its seeds can be bred. Picked fruit shows its heat in Scoville units; eating a hot one lifts your mood and makes you thirsty for a while. Poppies can be bred for colour too, in sharp steps, and have new petal models. Flower plants such as the poppy and sunflower now show their first shoot at once instead of staying a seed heap for the first stage.</ChangeLog>
   <WorkshopHandle>3866796465</WorkshopHandle>
   <IsBetaProgramMod>false</IsBetaProgramMod>
   <InGameDescription><![CDATA[Garden spaces for your base: new plants, a sprinkler, a fountain, bamboo screens and ornaments. Gravel floors and planting mounds with Regolith installed.]]></InGameDescription>

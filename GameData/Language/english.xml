@@ -175,6 +175,16 @@
 			<Description>Grow roses. Harvest seeds from one in seed and breed new colours.</Description>
 		</RecordThing>
 		<RecordThing>
+			<Key>ItemGardenChilli</Key>
+			<Value>Chilli</Value>
+			<Description>A chilli. Its colour, shape, size and heat come from its genes.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>SeedBag_GardenChilli</Key>
+			<Value>Chilli Seed Packet</Value>
+			<Description>Grow chillies. Pick ripe fruit and breed new colours, shapes and strengths.</Description>
+		</RecordThing>
+		<RecordThing>
 			<Key>ItemGardenBasil</Key>
 			<Value>Basil</Value>
 			<Description>A fragrant herb, good to eat fresh.</Description>
@@ -412,6 +422,34 @@
 	</Things>
 	<Interface>
 		<Record>
+			<Key>GardenChilliHeat</Key>
+			<Value>Heat: {0}</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliNone</Key>
+			<Value>none</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliScoville</Key>
+			<Value>{0} ({1} Scoville)</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliMild</Key>
+			<Value>mild</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliMedium</Key>
+			<Value>medium</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliHot</Key>
+			<Value>hot</Value>
+		</Record>
+		<Record>
+			<Key>GardenChilliExtreme</Key>
+			<Value>extreme</Value>
+		</Record>
+		<Record>
 			<Key>GardenRefuge</Key>
 			<Value>Resting in a garden</Value>
 		</Record>
@@ -458,6 +496,10 @@
 		<Record>
 			<Key>SellDataGardenRosePack</Key>
 			<Value>Rose Seed Pack</Value>
+		</Record>
+		<Record>
+			<Key>SellDataGardenChilliPack</Key>
+			<Value>Chilli Seed Pack</Value>
 		</Record>
 		<Record>
 			<Key>SellDataGardenSamphirePack</Key>

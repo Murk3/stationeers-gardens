@@ -37,7 +37,7 @@
       <GasCoreFiles Include="$(MSBuildProjectDirectory)\GasCore\**\*.json" />
       <ArtFiles Include="$(MSBuildProjectDirectory)\Art\out\Structures\*.obj;$(MSBuildProjectDirectory)\Art\out\Structures\*.png" />
       <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Items\*.obj;$(MSBuildProjectDirectory)\Art\out\Items\*.png" />
-      <PlantFiles Include="$(MSBuildProjectDirectory)\Art\out\Plants\**\*.obj;$(MSBuildProjectDirectory)\Art\out\Plants\**\*.png" />
+      <PlantFiles Include="$(MSBuildProjectDirectory)\Art\out\Plants\**\*.obj;$(MSBuildProjectDirectory)\Art\out\Plants\**\*.png;$(MSBuildProjectDirectory)\Art\out\Plants\**\*.txt" />
       <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Sprinkler\ItemKit*.obj;$(MSBuildProjectDirectory)\Art\out\Sprinkler\ItemKit*.png" />
       <KitFiles Include="$(MSBuildProjectDirectory)\Art\out\Fountain\ItemKit*.obj;$(MSBuildProjectDirectory)\Art\out\Fountain\ItemKit*.png" />
       <FountainFiles Include="$(MSBuildProjectDirectory)\Art\out\Fountain\*.obj;$(MSBuildProjectDirectory)\Art\out\Fountain\*.png" />
